@@ -16,7 +16,7 @@ Status: 💡 Idee · 📄 Blatt (setzt der Schreiber) · ✅ fertig (setzt die P
 
 | Nr | Use Case | Wer? | Ziel | Status |
 |---|---|---|---|---|
-| UC-01 | Anmelden | alle | sich ausweisen und ein Zugangstoken erhalten | 📄 |
+| UC-01 | Anmelden | alle | sich ausweisen und ein Zugangstoken erhalten | ✅ |
 | UC-02 | Konten und Rollen verwalten | Administration | Konten anlegen, ändern, deaktivieren und Rollen vergeben | 💡 |
 | UC-03 | Fachstellen verwalten | Administration | Fachstellen mit Fachgebiet anlegen und Mitglieder zuordnen | 💡 |
 | UC-04 | Bauantrag einreichen | Entwurfsverfasser | einen Bauantrag mit erster Fassung der Bauvorlagen einreichen | 💡 |

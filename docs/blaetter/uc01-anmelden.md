@@ -136,4 +136,4 @@ Keine.
 
 ## Abnahme
 
-**Durchlauf (Person):**
+**Durchlauf (Person):** Abnahme ok
