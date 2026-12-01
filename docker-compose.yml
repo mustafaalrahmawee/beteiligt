@@ -1,0 +1,42 @@
+# Lokale Umgebung für Beteiligt: API (Laravel) und MySQL.
+# Start:  docker compose up -d     (vom Projektordner aus)
+# API:    http://localhost:8000/api
+# MySQL:  localhost:3306, Datenbank "beteiligt", Benutzer "beteiligt" / "secret"
+
+services:
+  api:
+    image: serversideup/php:8.4-cli
+    # Läuft mit der Benutzer-ID des Hosts, damit storage/ und vendor/ beschreibbar bleiben.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /var/www/html
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    volumes:
+      - ./api:/var/www/html
+    ports:
+      - "8000:8000"
+    environment:
+      # Überschreibt DB_HOST aus api/.env: im Container heißt der Datenbank-Host "mysql".
+      DB_HOST: mysql
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: beteiligt
+      MYSQL_USER: beteiligt
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - beteiligt_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  beteiligt_mysql:
