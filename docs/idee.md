@@ -16,7 +16,7 @@ Status: 💡 Idee · 📄 Blatt (setzt der Schreiber) · ✅ fertig (setzt die P
 
 | Nr | Use Case | Wer? | Ziel | Status |
 |---|---|---|---|---|
-| UC-01 | Anmelden | alle | sich ausweisen und ein Zugangstoken erhalten | 💡 |
+| UC-01 | Anmelden | alle | sich ausweisen und ein Zugangstoken erhalten | 📄 |
 | UC-02 | Konten und Rollen verwalten | Administration | Konten anlegen, ändern, deaktivieren und Rollen vergeben | 💡 |
 | UC-03 | Fachstellen verwalten | Administration | Fachstellen mit Fachgebiet anlegen und Mitglieder zuordnen | 💡 |
 | UC-04 | Bauantrag einreichen | Entwurfsverfasser | einen Bauantrag mit erster Fassung der Bauvorlagen einreichen | 💡 |
@@ -38,6 +38,8 @@ Neue Zeilen trägt der Schreiber beim Erstellen eines Blatts ein. -->
 
 | ID | Regel | Zuerst in |
 |---|---|---|
+| BR-001 | Nur wer die zum Konto gehörende E-Mail-Adresse und das passende Passwort angibt, darf ein Zugangstoken erhalten. | → UC-01 |
+| BR-002 | Nur ein aktives Konto darf ein neues Zugangstoken erhalten. | → UC-01 |
 
 ## Glossar
 
