@@ -54,6 +54,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Last Used Timestamp
+    |--------------------------------------------------------------------------
+    |
+    | Abgelehnte Anfragen dürfen vorhandene Token nicht verändern. Darum
+    | speichert die Authentifizierung keinen Zeitpunkt der letzten Nutzung.
+    |
+    */
+
+    'last_used_at' => false,
+
+    /*
+    |--------------------------------------------------------------------------
     | Token Prefix
     |--------------------------------------------------------------------------
     |
