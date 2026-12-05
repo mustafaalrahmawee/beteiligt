@@ -1,72 +1,33 @@
 # UC-NN — <Titel>
 
-- **Use Case:** UC-NN · <Titel> · <Release>
-- **Baut auf:** <UC-IDs> | nichts
-- **Risiko:** niedrig | mittel | hoch
+- **Wer:** <Rolle aus „Akteure“ in docs/idee.md>
+- **Ziel:** <ein Satz: was der Akteur erreichen will>
+- **Vorher:** <was gelten muss, bevor es losgeht> | –
+- **Nachher:** <was danach gespeichert oder geändert ist>
+- **Bei Fehler:** <was bei jedem Fehler gilt, z. B. „Es wird nichts geändert.“>
+- **Nutzt:** <Pfad · Klasse.methode> | nichts
 - **Status:** Blatt
-- **Code:** (wird beim Bauen ergänzt)
 
 <!--
 Kopf = Kontext.
-- Baut auf: Vor dem Bauen werden die Blätter dieser Use Cases und dort die
-  Pfade unter „Code“ gelesen, und nur diese.
+- Nutzt: nur Klassen und Methoden, die der Schreiber im Code gelesen hat.
+  Der Bauer liest und benutzt genau diese, statt sie neu zu bauen.
 - Status: Blatt → Entschieden (Person) → In Arbeit (k/n) → Abnahme → fertig (Person).
-- Code: die wichtigsten Pfade; das Gedächtnis für spätere Use Cases.
 -->
 
-## Kurz gesagt
-<1–2 Sätze: was passiert und wozu>
+## Ablauf
 
-## Eine kleine Geschichte
-<3–4 Sätze: konkrete Person mit Namen, konkrete Situation, warum jetzt, was am Ende passiert. Keine Fachbegriffe.>
+1. <Wer> <tut …>
+2. Das System <tut …>
 
-## Wer will was?
-- **Wer:** <Akteur>
-- **Ziel:** <was der Akteur erreichen will>
-- **Auslöser:** <was den Use Case startet>
-- **Vorher:** <was gelten muss>
-- **Nachher (Erfolg):** <was danach gilt>
-- **Nachher (Fehler):** <was mindestens gilt, wenn es schiefgeht>
+## Fälle
 
-## Der normale Ablauf
-1. <Akteur tut …>
-2. <Das System tut …>
+- 2a · Falls <was bei Schritt 2 schiefgeht>, dann antwortet das System mit <Statuscode>.
 
-<!-- 3–9 Schritte, ohne Fehler und Sonderfälle. Erst festlegen, dann Fälle nummerieren. -->
+## Regeln
 
-## Was schiefgehen kann
-- <N><a> <was bei Schritt N schiefgeht>
-     → <was das System dann tut>
-
-<!-- Zahl = Schritt im normalen Ablauf, Buchstabe = 1., 2., … Problem dort.
-Schritte ohne Problem bekommen keinen Eintrag. Bei niedrigem Risiko reicht
-„Keine nennenswerten Sonderfälle.“ -->
-
-## Regeln, die hier gelten
-
-### BR-NNN · <Nur … darf … | Wenn …, dann … | … wird berechnet als … | Ein … hat immer …>
-- <🚫 Blockiert | ⚡ Löst aus | 🧮 Berechnet | 💡 Folgert | 📌 Ist so> → <was bei einem Verstoß passiert>
-- **Warum:** <ein Satz>
-- **Kann sich ändern:** nein → im Code | ja → in Einstellungen
-- **Fälle:** <Nummern> | –
-- **Geprüft in:** (wird beim Bauen eingetragen)
-
-<!-- Bekannte Regeln: ID und Satz wortgleich aus dem Register. Neue Regeln: „(neu)“ hinter den Satz. -->
-
-## Beispiele = Fertig, wenn …
-
-**BR-NNN · <Kurzname>**
-- ✅ <Person> <tut X>
-     → <erwartetes Ergebnis>
-- ❌ <Person> <tut Y>
-     → <Fehler>, <was sich nicht ändert>
-- ⚠️ <Teil schlägt fehl>
-     → <was trotzdem gilt>
-
-**<Eingabe / Sonstiges ohne Regel>**
-- ❌ …
-
-<!-- Jedes Beispiel prüft genau eine Sache und wird genau ein Test. -->
+- BR-NNN · <Satz wortgleich aus dem Register> · S<n> · Fall <Nummern> | –
+- BR-NNN · <Satz wortgleich aus dem Register> · einstellbar · S<n> · Fall <Nummern> | –
 
 ## Entscheidungen
 
@@ -80,23 +41,15 @@ Schritte ohne Problem bekommen keinen Eintrag. Bei niedrigem Risiko reicht
 
 **Wahl (Person):**
 
-### Vom Schreiber entschieden
-| Was | Entscheidung | Warum |
-|---|---|---|
-| | | |
-
 <!-- Keine Entscheidungen offen → „Keine offenen Entscheidungen.“ -->
 
 ## Schritte
 
-| Nr | Endpunkt | Was er tut | Erfolg | Fälle | Beispiele | Status |
-|---|---|---|---|---|---|---|
-| S1 | <Methode> <Pfad> | <ein Satz; Eingabefelder> | <Statuscode> | <Nummern> \| – | <Anzahl> | offen |
+| Nr | Endpunkt | Was er tut | Erfolg | Fälle | Status |
+|---|---|---|---|---|---|
+| S1 | <Methode> <Pfad> | <ein Satz; Eingabefelder> | <Statuscode> | <Nummern> \| – | offen |
 
 <!-- Ein Schritt = genau ein REST-Endpunkt. Reihenfolge: jeder Schritt baut nur auf früheren auf. -->
-
-
-**Nicht abgedeckt:** <Fälle ohne Schritt> | alles abgedeckt
 
 ## Offene Punkte
 

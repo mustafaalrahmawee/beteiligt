@@ -12,36 +12,35 @@ Beteiligt ist eine REST-API für Bauaufsichtsbehörden, mit der ein Bauantrag di
 ## Use Cases
 
 <!-- Nur eine Zeile pro Use Case: Name, wer, Ziel. Details entstehen erst im Blatt.
+Code: die wichtigsten Dateien des gebauten Use Case; daraus füllt der Schreiber „Nutzt“ in späteren Blättern.
 Status: 💡 Idee · 📄 Blatt (setzt der Schreiber) · ✅ fertig (setzt die Person nach der Abnahme) -->
 
-| Nr | Use Case | Wer? | Ziel | Status |
-|---|---|---|---|---|
-| UC-01 | Anmelden | alle | sich ausweisen und ein Zugangstoken erhalten | ✅ |
-| UC-02 | Konten und Rollen verwalten | Administration | Konten anlegen, ändern, deaktivieren und Rollen vergeben | 📄 |
-| UC-03 | Fachstellen verwalten | Administration | Fachstellen mit Fachgebiet anlegen und Mitglieder zuordnen | 💡 |
-| UC-04 | Bauantrag einreichen | Entwurfsverfasser | einen Bauantrag mit erster Fassung der Bauvorlagen einreichen | 💡 |
-| UC-05 | Vollständigkeit prüfen | Bauaufsicht | den Antrag als vollständig annehmen oder fehlende Unterlagen nachfordern | 💡 |
-| UC-06 | Neue Fassung einreichen | Entwurfsverfasser | nachgebesserte Bauvorlagen als neue Fassung einreichen | 💡 |
-| UC-07 | Fachstellen beteiligen | Bauaufsicht | Fachstellen auswählen und ihnen das Verfahren mit Frist zur Prüfung geben | 💡 |
-| UC-08 | Stellungnahme abgeben | Fachstelle | das Prüfergebnis zu einer Fassung mit Begründung und Auflagen abgeben | 💡 |
-| UC-09 | Nachbesserung anfordern | Fachstelle | konkrete Mängel benennen, damit eine neue Fassung eingereicht wird | 💡 |
-| UC-10 | Beteiligungsstand einsehen | Bauaufsicht | sehen, welche Fachstellen geantwortet haben, wer überfällig ist und was offen ist | 💡 |
-| UC-11 | Verfahrensstand einsehen | Entwurfsverfasser | sehen, wo das Verfahren steht und was nachzubessern ist | 💡 |
-| UC-12 | Bescheid erteilen | Bauaufsicht | das Verfahren mit Genehmigung (mit Auflagen) oder Ablehnung abschließen | 💡 |
-| UC-13 | Verfahrensverlauf abrufen | alle Beteiligten | lückenlos nachvollziehen, wer wann was getan hat | 💡 |
-| UC-14 | Verfahrensdauer auswerten | Administration | Dauer der Verfahren und Fristüberschreitungen je Fachstelle sehen | 💡 |
+| Nr | Use Case | Wer? | Ziel | Code | Status |
+|---|---|---|---|---|---|
+| UC-01 | Anmelden | alle | sich ausweisen und ein Zugangstoken erhalten | – | 💡 |
+| UC-02 | Konten und Rollen verwalten | Administration | Konten anlegen, ändern, deaktivieren und Rollen vergeben | – | 💡 |
+| UC-03 | Fachstellen verwalten | Administration | Fachstellen mit Fachgebiet anlegen und Mitglieder zuordnen | – | 💡 |
+| UC-04 | Bauantrag einreichen | Entwurfsverfasser | einen Bauantrag mit erster Fassung der Bauvorlagen einreichen | – | 💡 |
+| UC-05 | Vollständigkeit prüfen | Bauaufsicht | den Antrag als vollständig annehmen oder fehlende Unterlagen nachfordern | – | 💡 |
+| UC-06 | Neue Fassung einreichen | Entwurfsverfasser | nachgebesserte Bauvorlagen als neue Fassung einreichen | – | 💡 |
+| UC-07 | Fachstellen beteiligen | Bauaufsicht | Fachstellen auswählen und ihnen das Verfahren mit Frist zur Prüfung geben | – | 💡 |
+| UC-08 | Stellungnahme abgeben | Fachstelle | das Prüfergebnis zu einer Fassung mit Begründung und Auflagen abgeben | – | 💡 |
+| UC-09 | Nachbesserung anfordern | Fachstelle | konkrete Mängel benennen, damit eine neue Fassung eingereicht wird | – | 💡 |
+| UC-10 | Beteiligungsstand einsehen | Bauaufsicht | sehen, welche Fachstellen geantwortet haben, wer überfällig ist und was offen ist | – | 💡 |
+| UC-11 | Verfahrensstand einsehen | Entwurfsverfasser | sehen, wo das Verfahren steht und was nachzubessern ist | – | 💡 |
+| UC-12 | Bescheid erteilen | Bauaufsicht | das Verfahren mit Genehmigung (mit Auflagen) oder Ablehnung abschließen | – | 💡 |
+| UC-13 | Verfahrensverlauf abrufen | alle Beteiligten | lückenlos nachvollziehen, wer wann was getan hat | – | 💡 |
+| UC-14 | Verfahrensdauer auswerten | Administration | Dauer der Verfahren und Fristüberschreitungen je Fachstelle sehen | – | 💡 |
 
 ## Regel-Register
 
-<!-- Jede Regel steht genau einmal hier. Blätter verweisen nur auf die ID.
-Neue Zeilen trägt der Schreiber beim Erstellen eines Blatts ein. -->
+<!-- Jede Regel steht genau einmal hier. Blätter übernehmen ID und Satz wortgleich.
+Eine Regel wird nie geändert, nur ersetzt: neue ID, bei der alten „Ersetzt durch“.
+Tabellen (Bereiche, Entscheidungstabellen): in der Zeile „(Tabelle unten)“,
+die Tabelle selbst nach dem Register unter einer Überschrift „### BR-NNN · <Kurzname>“. -->
 
-| ID | Regel | Zuerst in |
-|---|---|---|
-| BR-001 | Nur wer die zum Konto gehörende E-Mail-Adresse und das passende Passwort angibt, darf ein Zugangstoken erhalten. | → UC-01 |
-| BR-002 | Nur ein aktives Konto darf ein neues Zugangstoken erhalten. | → UC-01 |
-| BR-003 | Nur ein Konto mit der Rolle Administration darf Konten verwalten. | → UC-02 |
-| BR-004 | Ein Konto hat immer eine eindeutige E-Mail-Adresse. | → UC-02 |
+| ID | Regel | Warum | Kann sich ändern | Ersetzt durch |
+|---|---|---|---|---|
 
 ## Glossar
 

@@ -50,10 +50,10 @@ Wer welche Rolle hat, ist unbekannt und unerheblich. Beurteile Arbeit nur gegen 
 
 | Datei | Inhalt |
 |---|---|
-| `docs/idee.md` | Pitch, Akteure, Use-Case-Liste mit Status, Regel-Register, Glossar |
+| `docs/idee.md` | Pitch, Akteure, Use-Case-Liste mit Code und Status, Regel-Register, Glossar |
 | `AGENTS.md`, Abschnitt „Projekt“ | Technologie, Backend-Ordner, Test- und Lint-Befehle |
 | `docs/blaetter/ucNN-<slug>.md` | das Blatt eines Use Case (Anforderung, Schritte, Entscheidungen) |
-| `docs/blaetter/ucNN-<slug>-pruefung.md` | das Prüfprotokoll eines Use Case (Runden, Tests, Funde) |
+| `docs/blaetter/ucNN-<slug>-sN-pruefung.md` | das Prüfprotokoll eines Schritts (Runden, Tests, Funde) |
 | `docs/blatt.md`, `docs/pruefung.md` | Vorlagen für Blatt und Prüfprotokoll |
 
 ### Der Loop
@@ -65,6 +65,8 @@ pruefen UC-NN   → Tests + Funde, Stopp      → Person liest die Funde
   ROT   → wieder bauen (Runde 2, 3) → wieder pruefen
   GRÜN  → nächster Schritt mit bauen
 alle Schritte GRÜN → Person nimmt ab → fertig
+
+Regel ersetzt → blatt (Regel ersetzen) → betroffene Schritte offen → bauen → pruefen
 ```
 
 ### Status
@@ -78,34 +80,36 @@ alle Schritte GRÜN → Person nimmt ab → fertig
 
 **Spalte „Status“ eines Schritts:** `offen` → `gebaut` → `ROT (Runde r/3)` | `GRÜN` | `Eskalation`
 
+**Regel ersetzt:** Der Schreiber setzt in jedem Blatt mit der alten Regel die Schritte dieser Regel zurück auf `offen` und den Kopf-Status auf `In Arbeit (k/n)`, auch aus `Abnahme` oder `fertig` (in `idee.md` dann 📄 statt ✅). In der Prüfungsdatei beginnt danach ein Abschnitt „Neu wegen BR-NNN“, und die Runden zählen wieder ab 1.
+
 ### Wer darf was schreiben
 
 | Rolle | darf schreiben | darf nicht schreiben |
 |---|---|---|
-| Schreiber | neues Blatt; in `idee.md` den Status dieses Use Case und neue Zeilen im Regel-Register | Code, Tests, Prüfung |
-| Bauer | Anwendungscode; im Blatt nur Kopf-Status, Kopf-Code, „Geprüft in“, Schritt-Status `gebaut`, neue Zeilen unter „Offene Punkte“; in der Prüfung nur die Felder „Behoben“ | Tests, Anforderungen im Blatt, „Bestätigt“ |
-| Prüfer | Tests; die Prüfungsdatei außer „Behoben“; im Blatt nur Schritt-Status, Kopf-Status, neue Zeilen unter „Offene Punkte“ | Anwendungscode, Anforderungen im Blatt, „Behoben“ |
-| Person | alle Felder „Wahl (Person)“, „Durchlauf (Person)“, Kopf-Status `Entschieden` und `fertig`, ✅ in `idee.md` | – |
+| Schreiber | neues Blatt; in `idee.md` den Status dieses Use Case und neue Zeilen im Regel-Register, „Ersetzt durch“ nur auf Anweisung der Person; bei einer Ersetzung in bestehenden Blättern nur Regel-Zeile, Schritt-Status `offen`, Kopf-Status, neue Zeilen unter „Offene Punkte“ | Code, Tests, Prüfung |
+| Bauer | Anwendungscode; im Blatt nur Kopf-Status, Schritt-Status `gebaut`, neue Zeilen unter „Offene Punkte“; in `idee.md` nur die Spalte „Code“ seines Use Case; in der Prüfung nur die Felder „Behoben“ | Tests, Anforderungen im Blatt, „Bestätigt“ |
+| Prüfer | Tests; die Prüfungsdatei des Schritts außer „Behoben“; im Blatt nur Schritt-Status, Kopf-Status, neue Zeilen unter „Offene Punkte“ | Anwendungscode, Anforderungen im Blatt, „Behoben“ |
+| Person | alle Felder „Wahl (Person)“ (dabei die Zeilen nicht gewählter Vorschläge löschen), „Durchlauf (Person)“, Kopf-Status `Entschieden` und `fertig`, ✅ in `idee.md` | – |
 
-Felder mit „(Person)“ füllt nie ein Agent. Sagt die Person im Gespräch ihre Wahl, trägst du sie wortgleich ein.
+Felder mit „(Person)“ füllt nie ein Agent. Sagt die Person im Gespräch ihre Wahl, trägst du sie wortgleich ein. Wer eine Wahl einträgt, löscht in derselben Entscheidung die Zeilen der nicht gewählten Vorschläge; sonst ändert er am Blatt nichts.
 
 ### Grundregeln
 
 1. **Nicht raten.** Was du brauchst und weder im Blatt, im Abschnitt „Projekt“ von `AGENTS.md` noch im gelesenen Code steht, schreibst du als offenen Punkt auf und stoppst. Erfinde keine Klassen, Pfade, Felder oder Regeln.
-2. **Gezielt lesen.** Kontext kommt aus: dem Blatt, dem Abschnitt „Projekt“ von `AGENTS.md`, den Blättern unter „Baut auf“ und den Pfaden in deren Zeile „Code“, den Pfaden der schon gebauten Schritte, und den Mustern nach „Woher Muster kommen“. Den Rest des Repos liest du nur, wenn diese Quellen auf ihn verweisen.
+2. **Gezielt lesen.** Kontext kommt aus: dem Blatt, dem Abschnitt „Projekt“ von `AGENTS.md`, den Dateien unter „Nutzt“ im Kopf des Blatts (beim Schreiben des Blatts: der Spalte „Code“ in `docs/idee.md`), den Pfaden der schon gebauten Schritte, und den Mustern nach „Woher Muster kommen“. Den Rest des Repos liest du nur, wenn diese Quellen auf ihn verweisen.
 3. **Ein Aufruf, eine Aufgabe.** `bauen` baut genau einen Schritt oder behebt die Funde genau eines Schritts. `pruefen` prüft genau einen Schritt.
 4. **Stopp am Ende.** Jeder Skill endet mit einer kurzen Meldung an die Person und macht nichts weiter.
 5. **Kein Commit.** Agenten committen nicht. Commit-Nachrichten enthalten keinen Hinweis auf Werkzeuge oder Modelle.
-6. **Regeln im Code wiederfinden.** An der Stelle, an der eine Regel geprüft wird, steht ein einzeiliger Kommentar mit ihrer ID und ihrem Satz. Code mit einem solchen Kommentar änderst du nur, nachdem du die Regelkarte im Blatt gelesen hast; widerspricht die Änderung der Regel, ist das ein offener Punkt.
+6. **Regeln im Code wiederfinden.** An der Stelle, an der eine Regel geprüft wird, steht ein einzeiliger Kommentar mit ihrer ID und ihrem Satz. Code mit einem solchen Kommentar änderst du nur, nachdem du ihre Zeile im Regel-Register von `docs/idee.md` gelesen hast; widerspricht die Änderung der Regel, ist das ein offener Punkt.
 
 ### Woher Muster kommen
 
 Benennung von Endpunkten, Ordner, Antwortform, Statuscodes, Fehlerform, Berechtigungen und Transaktionen werden nicht in einer eigenen Datei festgelegt, sondern aus dem Code übernommen. Reihenfolge:
 
 1. **Abschnitt „Projekt“ oben:** Technologie, Backend-Ordner, Befehle. Das gilt immer.
-2. **Code der Vorgänger:** die Pfade unter „Code“ in den Blättern aus „Baut auf“.
+2. **Genutzter Code:** die Dateien unter „Nutzt“ im Kopf des Blatts.
 3. **Ähnlicher Code im Backend-Ordner:** Verschaffe dir einen Überblick über die Ordnerstruktur und lies ein bis zwei vorhandene Endpunkte, die dem aktuellen Schritt am ähnlichsten sind. Übernimm ihre Muster.
-4. **Noch kein Muster** (z. B. beim ersten Use Case): Der Schreiber legt das Muster im Blatt fest. Was das Verhalten nach außen bestimmt (Antwortform, Statuscodes, Benennung der Pfade), wird eine Entscheidung mit „Wahl (Person)“; reine Interna kommen in „Vom Schreiber entschieden“. Der so gebaute Code ist danach das Muster für alle weiteren Use Cases.
+4. **Noch kein Muster** (z. B. beim ersten Use Case): Der Schreiber legt das Muster im Blatt fest. Was das Verhalten nach außen bestimmt (Antwortform, Statuscodes, Benennung der Pfade), wird eine Entscheidung mit „Wahl (Person)“; reine Interna stehen nicht im Blatt; der Bauer legt sie fest und nennt sie in seiner Meldung. Der so gebaute Code ist danach das Muster für alle weiteren Use Cases.
 
 Widersprechen sich zwei vorhandene Muster, nimm keines eigenmächtig: offener Punkt. Widerspricht das Blatt dem vorhandenen Code, gilt das Blatt.
 
@@ -116,5 +120,5 @@ Widersprechen sich zwei vorhandene Muster, nimm keines eigenmächtig: offener Pu
 - **Schritte:** `S1`, `S2`, … pro Blatt.
 - **Entscheidungen:** `E1`, `E2`, … pro Blatt.
 - **Offene Punkte:** `O1`, `O2`, … pro Blatt.
-- **Funde:** `P1`, `P2`, … pro Prüfungsdatei, fortlaufend über alle Runden.
-- **Testnamen:** `<Schritt> / <BR-NNN> / <Fall>: <Beschreibung>`; was fehlt, entfällt (z. B. `S2 / 3a: …` ohne Regel, `S1 / BR-009: …` beim Erfolgsfall). Ein Beispiel im Blatt ist genau ein Test.
+- **Funde:** `P1`, `P2`, … pro Prüfungsdatei (also pro Schritt), fortlaufend über alle Runden.
+- **Testnamen:** `<Schritt> / <BR-NNN> / <Fall>: <Beschreibung>`; was fehlt, entfällt (z. B. `S2 / 3a: …` ohne Regel, `S1 / BR-009: …` beim Erfolgsfall). Der Erfolg und jeder Fall eines Schritts sind je genau ein Test; dazu pro Grenze einer Bereichstabelle ein Test, z. B. `S1 / BR-006 / Grenze 3/4: …`.

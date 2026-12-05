@@ -30,15 +30,18 @@ Nimm den ersten Schritt in der Tabelle, der nicht `GRÜN` ist. Hat die Person ei
 
 Gibt es einen offenen Punkt unter „Offene Punkte“, der diesen Schritt betrifft und keine Wahl hat: Stopp, ihn nennen.
 
+Widerspricht eine Wahl dem übrigen Blatt (z. B. ändert sie „Nachher“, braucht eine neue Regel oder einen Fall, der nicht im Blatt steht): nicht selbst auflösen. Neuer Eintrag unter „Offene Punkte“, Stopp.
+
 ## 3. Kontext lesen
 
 1. Abschnitt „Workflow“ in `AGENTS.md`
 2. Abschnitt „Projekt“ in `AGENTS.md`
-3. Das ganze Blatt, insbesondere: Ablauf, Fälle und Regelkarten dieses Schritts, alle Entscheidungen mit Wahl, „Vom Schreiber entschieden“
-4. Die Blätter unter „Baut auf“ und die Pfade in deren Zeile „Code“: diese Dateien lesen, um vorhandene Muster, Klassen und Namen zu übernehmen
+3. Das ganze Blatt, insbesondere: Kopf (Vorher, Nachher, Bei Fehler), Ablauf, die Fälle und Regeln dieses Schritts (mit Tabellen unter den Regel-Zeilen), alle Entscheidungen mit Wahl
+4. Die Dateien unter „Nutzt“ im Kopf des Blatts: diese Klassen und Methoden benutzt du, statt sie neu zu bauen; ihre Muster und Namen übernimmst du
 5. Die Pfade der schon gebauten Schritte dieses Blatts
 6. Ähnliche vorhandene Endpunkte im Backend-Ordner nach „Woher Muster kommen“ in `AGENTS.md`
-7. Beim Beheben zusätzlich: die Prüfungsdatei (alle Runden dieses Schritts) und die fehlschlagenden Tests – nur lesen
+7. Beim Beheben zusätzlich: die Prüfungsdatei dieses Schritts (`docs/blaetter/ucNN-<slug>-sN-pruefung.md`) und die fehlschlagenden Tests – nur lesen
+8. Im Regel-Register von `docs/idee.md`: Zeigt bei einer Regel „Ersetzt durch“ auf eine Regel dieses Schritts, ist das ihre alte ID. Die Stellen findest du mit `grep <alte ID>` im Backend-Ordner.
 
 Brauchst du etwas, das in keiner dieser Quellen steht: nicht raten. Neuer Eintrag unter „Offene Punkte“, Stopp.
 
@@ -48,22 +51,25 @@ Brauchst du etwas, das in keiner dieser Quellen steht: nicht raten. Neuer Eintra
 - Nur was dieser Schritt laut Tabelle tut, mit allen seinen Fällen. Nichts aus späteren Schritten.
 - Übernimm die Muster aus dem gelesenen Code (Benennung, Ordner, Aufbau). Legt das Blatt ein Muster fest, gilt das Blatt.
 - An jeder Stelle, an der eine Regel geprüft wird: einzeiliger Kommentar mit ID und Satz der Regel.
-- Der Endpunkt antwortet mit den Statuscodes aus den Beispielen des Blatts und der Antwortform der vorhandenen Endpunkte, auch in jedem Fall aus „Was schiefgehen kann“.
+- Der Endpunkt antwortet mit dem Erfolgs-Statuscode aus der Schritt-Tabelle und in jedem Fall mit dem Statuscode aus „Fälle“, jeweils in der Antwortform der vorhandenen Endpunkte.
+- Nach Erfolg gilt, was unter „Nachher“ steht. Nach jedem Fall gilt, was unter „Bei Fehler“ steht (z. B. „Es wird nichts geändert“), außer der Fall nennt selbst eine andere Änderung.
+- Steht bei einer Regel „einstellbar“, kommt ihr Wert (Zahl, Frist, Grenze) in die Einstellungen, nicht fest in den Code. Wo Einstellungen liegen, übernimmst du aus dem vorhandenen Code; gibt es noch keine: offener Punkt.
+- Hat eine Regel eine Tabelle (Bereiche), setzt du jede Zeile um, mit genau den Grenzen aus der Tabelle.
+- Gibt es zu einer Regel dieses Schritts eine alte ID (Kontext 8), ist der Schritt schon gebaut und wurde nach einer Ersetzung wieder auf `offen` gesetzt. Dann änderst du nur die Stellen mit der alten ID nach der neuen Regel; ihr Kommentar bekommt neue ID und neuen Satz. Sonst änderst du nichts.
 
 **Beheben:**
 - Bearbeite jeden offenen Fund dieses Schritts. Ändere nur, was der Fund betrifft.
 - Tests änderst du nie. Hältst du einen Test oder Fund für falsch, schreibst du in „Behoben“: `Einspruch: <Grund>` und änderst dafür nichts.
 
 **Beide:**
-- Führe die vorhandenen Tests und den Linter aus (Befehle im Abschnitt „Projekt“ von `AGENTS.md`), um nichts kaputt zu machen. Schreibe keine neuen Tests; das ist Sache des Prüfers.
+- Führe die vorhandenen Tests und den Linter aus (Befehle im Abschnitt „Projekt“ von `AGENTS.md`), um nichts kaputt zu machen. Schreibe keine neuen Tests; das ist Sache des Prüfers. Tests mit einer alten Regel-ID im Namen dürfen danach rot sein; du änderst sie nicht und nennst sie in der Meldung.
 
 ## 5. Nachtragen
 
 - Schritt-Status: `gebaut`
 - Kopf-Status: `In Arbeit (k/n)` (k = Zahl der GRÜNEN Schritte)
-- Kopf-Code: die wichtigsten Pfade dieses Schritts ergänzen (die Dateien, die ein späterer Use Case lesen müsste)
-- „Geprüft in“ jeder Regel, die du in diesem Schritt umgesetzt hast: Datei und Methode oder Klasse
-- Beim Beheben: in der Prüfungsdatei bei jedem bearbeiteten Fund das Feld „Behoben“: was geändert wurde, in welcher Datei
+- In `docs/idee.md`, Spalte „Code“ dieses Use Case: die wichtigsten Pfade dieses Schritts ergänzen (die Dateien, die ein späterer Use Case benutzen müsste). Sonst änderst du in `docs/idee.md` nichts.
+- Beim Beheben: in der Prüfungsdatei bei jedem bearbeiteten Fund das Feld „Behoben“: was geändert wurde, in welcher Datei. In der Prüfungsdatei schreibst du nur in „Behoben“, nie in „Bestätigt“, und du löschst nichts.
 
 ## 6. Meldung und Stopp
 
