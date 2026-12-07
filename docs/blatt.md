@@ -3,7 +3,7 @@
 - **Wer:** <Rolle aus „Akteure“ in docs/idee.md>
 - **Ziel:** <ein Satz: was der Akteur erreichen will>
 - **Vorher:** <was gelten muss, bevor es losgeht> | –
-- **Nachher:** <was danach gespeichert oder geändert ist>
+- **Nachher:** <was danach gespeichert oder geändert ist; was von einer Entscheidung abhängt: [En]>
 - **Bei Fehler:** <was bei jedem Fehler gilt, z. B. „Es wird nichts geändert.“>
 - **Nutzt:** <Pfad · Klasse.methode> | nichts
 - **Status:** Blatt
@@ -22,7 +22,7 @@ Kopf = Kontext.
 
 ## Fälle
 
-- 2a · Falls <was bei Schritt 2 schiefgeht>, dann antwortet das System mit <Statuscode>.
+- 2a · Falls <was bei Schritt 2 schiefgeht>, dann antwortet das System mit <Statuscode> | [En].
 
 ## Regeln
 
@@ -36,8 +36,8 @@ Kopf = Kontext.
 
 | Vorschlag | Was gebaut würde | Was daraus folgt |
 |---|---|---|
-| 1 | | |
-| 2 | | |
+| 1 | <was gebaut würde> · [E1] <Stelle>: <Wert> | <was daraus folgt> |
+| 2 | <was gebaut würde> · [E1] <Stelle>: <Wert> | <was daraus folgt> |
 
 **Wahl (Person):**
 
@@ -47,13 +47,13 @@ Kopf = Kontext.
 
 | Nr | Endpunkt | Was er tut | Erfolg | Fälle | Status |
 |---|---|---|---|---|---|
-| S1 | <Methode> <Pfad> | <ein Satz; Eingabefelder> | <Statuscode> | <Nummern> \| – | offen |
+| S1 | <Methode> <Pfad> \| [En] | <ein Satz; Eingabefelder> | <Statuscode> \| [En] | <Nummern> \| – | offen |
 
 <!-- Ein Schritt = genau ein REST-Endpunkt. Reihenfolge: jeder Schritt baut nur auf früheren auf. -->
 
 ## Offene Punkte
 
-<!-- Von Bauer oder Prüfer ergänzt, wenn etwas fehlt oder strittig ist. Format:
+<!-- Von Schreiber, Bauer oder Prüfer ergänzt, wenn etwas fehlt oder strittig ist. Format:
 - O1 · S<n> · <Fälle/Funde> | – · <was offen ist>
   **Wahl (Person):**
 -->

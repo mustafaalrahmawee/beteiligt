@@ -16,6 +16,7 @@ Der Use Case steht in der Anfrage der Person (z. B. `UC-07`). Fehlt er, frage na
 - Das Blatt existiert. Sonst: Stopp, melden.
 - Kopf-Status ist `Entschieden` oder `In Arbeit (k/n)`. Sonst: Stopp, melden (bei `Blatt`: „Es fehlen Entscheidungen der Person.“).
 - Kein Feld „Wahl (Person)“ ist leer. Sonst: Stopp, die leeren Entscheidungen nennen.
+- Im Blatt steht keine Markierung `[En]` mehr. Sonst: Stopp, die Stellen nennen („Wahl noch nicht eingearbeitet“).
 
 ## 2. Aufgabe bestimmen
 

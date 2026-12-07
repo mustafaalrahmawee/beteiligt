@@ -39,8 +39,8 @@ Eine Regel wird nie geändert, nur ersetzt: neue ID, bei der alten „Ersetzt du
 Tabellen (Bereiche, Entscheidungstabellen): in der Zeile „(Tabelle unten)“,
 die Tabelle selbst nach dem Register unter einer Überschrift „### BR-NNN · <Kurzname>“. -->
 
-| ID | Regel | Warum | Kann sich ändern | Ersetzt durch |
-|---|---|---|---|---|
+| ID | Regel | Warum | Herkunft | Kann sich ändern | Ersetzt durch |
+|---|---|---|---|---|---|
 
 ## Glossar
 

@@ -89,9 +89,9 @@ Regel ersetzt → blatt (Regel ersetzen) → betroffene Schritte offen → bauen
 | Schreiber | neues Blatt; in `idee.md` den Status dieses Use Case und neue Zeilen im Regel-Register, „Ersetzt durch“ nur auf Anweisung der Person; bei einer Ersetzung in bestehenden Blättern nur Regel-Zeile, Schritt-Status `offen`, Kopf-Status, neue Zeilen unter „Offene Punkte“ | Code, Tests, Prüfung |
 | Bauer | Anwendungscode; im Blatt nur Kopf-Status, Schritt-Status `gebaut`, neue Zeilen unter „Offene Punkte“; in `idee.md` nur die Spalte „Code“ seines Use Case; in der Prüfung nur die Felder „Behoben“ | Tests, Anforderungen im Blatt, „Bestätigt“ |
 | Prüfer | Tests; die Prüfungsdatei des Schritts außer „Behoben“; im Blatt nur Schritt-Status, Kopf-Status, neue Zeilen unter „Offene Punkte“ | Anwendungscode, Anforderungen im Blatt, „Behoben“ |
-| Person | alle Felder „Wahl (Person)“ (dabei die Zeilen nicht gewählter Vorschläge löschen), „Durchlauf (Person)“, Kopf-Status `Entschieden` und `fertig`, ✅ in `idee.md` | – |
+| Person | alle Felder „Wahl (Person)“ (dabei die Zeilen nicht gewählter Vorschläge löschen und die Markierungen `[En]` ersetzen), „Durchlauf (Person)“, Kopf-Status `Entschieden` und `fertig`, ✅ in `idee.md` | – |
 
-Felder mit „(Person)“ füllt nie ein Agent. Sagt die Person im Gespräch ihre Wahl, trägst du sie wortgleich ein. Wer eine Wahl einträgt, löscht in derselben Entscheidung die Zeilen der nicht gewählten Vorschläge; sonst ändert er am Blatt nichts.
+Felder mit „(Person)“ füllt nie ein Agent. Sagt die Person im Gespräch ihre Wahl, trägst du sie wortgleich ein. Wer eine Wahl einträgt, löscht in derselben Entscheidung die Zeilen der nicht gewählten Vorschläge und ersetzt im ganzen Blatt jede Markierung `[En]` dieser Entscheidung durch den Wert, den der gewählte Vorschlag für diese Stelle nennt; sonst ändert er am Blatt nichts.
 
 ### Grundregeln
 
