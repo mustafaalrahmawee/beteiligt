@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 # Prüft ein Blatt auf mechanische Fehler und nennt Zahlen für die Meldung.
-# Aufruf: bash .agents/skills/blatt/scripts/pruefe-blatt.sh <docs/blaetter/ucNN-….md> [docs/idee.md]
+# Aufruf: bash .claude/skills/blatt/scripts/pruefe-blatt.sh <docs/blaetter/ucNN-….md> [docs/use-cases.md]
 # Ausgabe: je Befund „Datei:Zeile: Grund“, danach Zahlen. Exit 0 = keine Befunde, 1 = Befunde, 2 = Aufruf falsch.
 set -euo pipefail
 
 blatt="${1:-}"
-idee="${2:-docs/idee.md}"
+register="${2:-docs/use-cases.md}"
 if [ -z "$blatt" ]; then
-  echo "Aufruf: pruefe-blatt.sh <Blatt> [docs/idee.md]" >&2
+  echo "Aufruf: pruefe-blatt.sh <Blatt> [docs/use-cases.md]" >&2
   exit 2
 fi
 [ -f "$blatt" ] || { echo "Datei fehlt: $blatt" >&2; exit 2; }
-[ -f "$idee" ] || { echo "Datei fehlt: $idee" >&2; exit 2; }
+[ -f "$register" ] || { echo "Datei fehlt: $register" >&2; exit 2; }
 
 awk -v datei="$blatt" '
 function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
 function befund(z, t) { nbef++; print datei ":" z ": " t }
 
-# ---------- docs/idee.md: Regel-Register ----------
+# ---------- docs/use-cases.md: Regel-Register ----------
 FNR == NR {
   if ($0 ~ /^\| *ID *\| *Regel *\|/) {
     n = split($0, c, "|")
@@ -165,4 +165,4 @@ END {
   print "Befunde: " nbef + 0
   exit (nbef > 0 ? 1 : 0)
 }
-' "$idee" "$blatt"
+' "$register" "$blatt"

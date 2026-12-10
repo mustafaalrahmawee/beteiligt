@@ -20,16 +20,17 @@ Maßstab ist allein das Blatt (mit den gewählten Entscheidungen) und die Muster
 
 1. Abschnitt „Workflow“ in `AGENTS.md`, die Vorlage `docs/pruefung.md`
 2. Abschnitt „Projekt“ in `AGENTS.md` (Testbefehle, Testordner)
-3. Das ganze Blatt, insbesondere: Kopf (Vorher, Nachher, Bei Fehler), Ablauf, die Fälle und Regeln dieses Schritts (mit Tabellen unter den Regel-Zeilen), alle Entscheidungen mit Wahl, Schritt-Tabelle
+3. Das ganze Blatt, insbesondere: Kopf (Wer, Vorher, Nachher, Bei Fehler), Ablauf, die Fälle und Regeln dieses Schritts (mit Tabellen unter den Regel-Zeilen), alle Entscheidungen mit Wahl, Schritt-Tabelle
 4. Die Prüfungsdatei dieses Schritts (`docs/blaetter/ucNN-<slug>-sN-pruefung.md`), falls vorhanden: alle bisherigen Runden. Prüfungsdateien anderer Schritte liest du nicht.
-5. Den Code dieses Schritts: die Änderungen seit dem letzten Commit und die Pfade aus der Spalte „Code“ dieses Use Case in `docs/idee.md`, die zu diesem Schritt gehören
+5. Den Code dieses Schritts: die Änderungen seit dem letzten Commit und die Pfade aus der Spalte „Code“ dieses Use Case in `docs/use-cases.md`, die zu diesem Schritt gehören
 6. Zum Vergleich: ähnliche vorhandene Endpunkte und deren Tests nach „Woher Muster kommen“ in `AGENTS.md`
-7. Im Regel-Register von `docs/idee.md`: Zeigt bei einer Regel „Ersetzt durch“ auf eine Regel dieses Schritts, ist das ihre alte ID.
+7. Im Regel-Register von `docs/use-cases.md`: Zeigt bei einer Regel „Ersetzt durch“ auf eine Regel dieses Schritts, ist das ihre alte ID.
 
 ## 3. Code prüfen
 
 Prüfe gegen das Blatt, nicht gegen deine Vorlieben:
 - Antwortet der Endpunkt bei Erfolg mit dem Statuscode aus der Schritt-Tabelle und in jedem Fall dieses Schritts mit dem Statuscode aus „Fälle“?
+- Stehen im Kopf unter „Wer“ mehrere Gruppen: Kann jede von ihnen den Endpunkt mit Erfolg aufrufen? Was nur für eine Gruppe gilt, steht im Blatt als Regel mit einem Fall; sonst gilt für alle dasselbe.
 - Gilt nach Erfolg, was unter „Nachher“ steht? Gilt nach jedem Fall, was unter „Bei Fehler“ steht, außer der Fall nennt selbst eine andere Änderung?
 - Wird jede Regel dieses Schritts an einer Stelle geprüft, und steht dort ihr Kommentar mit ID?
 - Steht bei einer Regel „einstellbar“: Liegt ihr Wert in den Einstellungen und nicht fest im Code?
@@ -45,10 +46,12 @@ Ein Fund ist nur, was du mit Datei und Zeile belegen kannst und was einer Stelle
 ## 4. Tests schreiben und ausführen
 
 - Genau ein Test für den Erfolg des Schritts und genau ein Test pro Fall dieses Schritts. Name nach „Nummern und Namen“ in `AGENTS.md`. Ort nach dem Abschnitt „Projekt“ in `AGENTS.md`; Aufbau wie die vorhandenen Tests.
+- Stehen im Kopf des Blatts unter „Wer“ mehrere Gruppen: ein Test für den Erfolg pro Gruppe, jeder ruft den Endpunkt als diese Gruppe auf. Die Tests pro Fall bleiben je einer. Wie ein Test als eine bestimmte Gruppe aufruft, übernimmst du aus den vorhandenen Tests. Lässt sich im Projekt nicht unterscheiden, als welche Gruppe ein Aufruf geschieht, bleibt es bei einem Test für den Erfolg, und du vermerkst das in der Runde.
 - Hat eine Regel dieses Schritts eine Tabelle (Bereiche): zusätzlich pro Grenze ein Test mit den Werten auf beiden Seiten der Grenze (z. B. 5 und 6, 10 und 11).
 - Die Tests entstehen aus dem Blatt: Statuscode aus Schritt-Tabelle oder „Fälle“, Datenbestand danach nach „Nachher“ oder „Bei Fehler“, also auch das, was sich **nicht** ändern darf. Schreibe keine Tests, die nur bestätigen, was der Code gerade tut.
 - In einer Folgerunde: vorhandene Tests behalten. Ändere einen Test nur, wenn er dem Blatt widerspricht (dein eigener Fehler), und vermerke das in der Runde.
 - Tests mit einer alten Regel-ID im Namen widersprechen dem Blatt: Name und erwartete Werte an die neue Regel anpassen, fehlende Grenztests ergänzen, in der Runde vermerken.
+- Nennt im Blatt unter „Offene Punkte“ eine Zeile „Eingearbeitet“ diesen Schritt als wieder offen, wurde das Blatt geändert. Tests zu den dort genannten Stellen widersprechen dann dem Blatt: an das Blatt anpassen, Tests für neue Fälle ergänzen, in der Runde vermerken.
 - Jeder Test ruft den Endpunkt über HTTP auf, so wie ein Client es tut, und prüft Statuscode, Antwortform und den Datenbestand danach. Interne Klassen werden nicht direkt getestet. Fälle, die sich über die API nicht auslösen lassen (z. B. ein Teil schlägt intern fehl), werden durch gezieltes Ersetzen dieses Teils im Test ausgelöst.
 - Führe die Tests dieses Schritts aus, danach die ganze Suite. Ein Test eines früheren Schritts, der jetzt rot ist, ist ein Fund.
 
@@ -56,9 +59,9 @@ Ein Fund ist nur, was du mit Datei und Zeile belegen kannst und was einer Stelle
 
 Lege die Prüfungsdatei dieses Schritts aus der Vorlage an, falls sie fehlt. Hänge eine neue Runde unten an; frühere Runden bleiben, wie sie sind, nichts wird gelöscht. In der Prüfungsdatei schreibst du nie in „Behoben“; das füllt nur der Bauer.
 - Runde r = Zahl der bisherigen Runden dieses Schritts + 1 (gezählt ab dem letzten Abschnitt „Neu wegen …“, falls es einen gibt)
-- Ist die letzte Runde in der Datei GRÜN, wurde der Schritt nach einer Ersetzung neu gebaut: Schreibe zuerst `## Neu wegen BR-NNN` (die neue Regel). Die Zählung beginnt danach wieder bei Runde 1; Runden davor zählen nicht mehr. Die Funde P… zählen weiter.
+- Ist die letzte Runde in der Datei GRÜN, wurde der Schritt nach einer Ersetzung oder nach einer Änderung des Blatts neu gebaut: Schreibe zuerst `## Neu wegen BR-NNN` (die neue Regel) oder `## Neu wegen O<n>` (der eingearbeitete offene Punkt des Blatts). Die Zählung beginnt danach wieder bei Runde 1; Runden davor zählen nicht mehr. Die Funde P… zählen weiter.
 - „Frühere Funde“ nur ab Runde 2; in Runde 1 steht dort „–“
-- Tabelle: Erfolg, jeder Fall dieses Schritts und jede Grenze, ihr Test, grün oder rot (bei rot: gekürzte Fehlermeldung)
+- Tabelle: Erfolg (bei mehreren Gruppen unter „Wer“ eine Zeile pro Gruppe: „Erfolg · <Gruppe>“), jeder Fall dieses Schritts und jede Grenze, ihr Test, grün oder rot (bei rot: gekürzte Fehlermeldung)
 - Frühere Funde dieses Schritts: Feld „Bestätigt (Prüfer)“ füllen (`ja` oder `nein: <Grund>`, dann gilt der Fund als wieder offen); bei Einspruch: `berechtigt` (Fund geschlossen) oder `nicht berechtigt: <Grund>` (wird offener Punkt für die Person)
 - Neue Funde: fortlaufende Nummer P… über alle Runden dieser Datei (Runde 2 beginnt nach dem letzten P aus Runde 1), Datei:Zeile, betroffene Regel oder Fall, was falsch ist, warum (mit Verweis auf die Stelle im Blatt oder auf das Muster im vorhandenen Code)
 - Ergebnis: **GRÜN**, wenn alle Tests grün sind und kein Fund offen ist; sonst **ROT**

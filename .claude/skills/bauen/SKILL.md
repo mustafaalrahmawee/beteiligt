@@ -17,6 +17,7 @@ Der Use Case steht in der Anfrage der Person (z. B. `UC-07`). Fehlt er, frage na
 - Kopf-Status ist `Entschieden` oder `In Arbeit (k/n)`. Sonst: Stopp, melden (bei `Blatt`: „Es fehlen Entscheidungen der Person.“).
 - Kein Feld „Wahl (Person)“ ist leer. Sonst: Stopp, die leeren Entscheidungen nennen.
 - Im Blatt steht keine Markierung `[En]` mehr. Sonst: Stopp, die Stellen nennen („Wahl noch nicht eingearbeitet“).
+- Unter „Offene Punkte“ steht keine Abweichung, deren Wahl nicht mit „nicht übernehmen“ beginnt und die noch keine Zeile „Eingearbeitet“ hat. Sonst: Stopp, die Punkte nennen („Zuerst `blatt`: Die Abweichung ist noch nicht eingearbeitet.“).
 
 ## 2. Aufgabe bestimmen
 
@@ -37,12 +38,12 @@ Widerspricht eine Wahl dem übrigen Blatt (z. B. ändert sie „Nachher“, brau
 
 1. Abschnitt „Workflow“ in `AGENTS.md`
 2. Abschnitt „Projekt“ in `AGENTS.md`
-3. Das ganze Blatt, insbesondere: Kopf (Vorher, Nachher, Bei Fehler), Ablauf, die Fälle und Regeln dieses Schritts (mit Tabellen unter den Regel-Zeilen), alle Entscheidungen mit Wahl
+3. Das ganze Blatt, insbesondere: Kopf (Wer, Vorher, Nachher, Bei Fehler), Ablauf, die Fälle und Regeln dieses Schritts (mit Tabellen unter den Regel-Zeilen), alle Entscheidungen mit Wahl
 4. Die Dateien unter „Nutzt“ im Kopf des Blatts: diese Klassen und Methoden benutzt du, statt sie neu zu bauen; ihre Muster und Namen übernimmst du
 5. Die Pfade der schon gebauten Schritte dieses Blatts
 6. Ähnliche vorhandene Endpunkte im Backend-Ordner nach „Woher Muster kommen“ in `AGENTS.md`
 7. Beim Beheben zusätzlich: die Prüfungsdatei dieses Schritts (`docs/blaetter/ucNN-<slug>-sN-pruefung.md`) und die fehlschlagenden Tests – nur lesen
-8. Im Regel-Register von `docs/idee.md`: Zeigt bei einer Regel „Ersetzt durch“ auf eine Regel dieses Schritts, ist das ihre alte ID. Die Stellen findest du mit `grep <alte ID>` im Backend-Ordner.
+8. Im Regel-Register von `docs/use-cases.md`: Zeigt bei einer Regel „Ersetzt durch“ auf eine Regel dieses Schritts, ist das ihre alte ID. Die Stellen findest du mit `grep <alte ID>` im Backend-Ordner.
 
 Brauchst du etwas, das in keiner dieser Quellen steht: nicht raten. Neuer Eintrag unter „Offene Punkte“, Stopp.
 
@@ -53,23 +54,25 @@ Brauchst du etwas, das in keiner dieser Quellen steht: nicht raten. Neuer Eintra
 - Übernimm die Muster aus dem gelesenen Code (Benennung, Ordner, Aufbau). Legt das Blatt ein Muster fest, gilt das Blatt.
 - An jeder Stelle, an der eine Regel geprüft wird: einzeiliger Kommentar mit ID und Satz der Regel.
 - Der Endpunkt antwortet mit dem Erfolgs-Statuscode aus der Schritt-Tabelle und in jedem Fall mit dem Statuscode aus „Fälle“, jeweils in der Antwortform der vorhandenen Endpunkte.
+- Den Endpunkt darf aufrufen, wer im Kopf unter „Wer“ steht. Stehen dort mehrere Gruppen, darf es jede von ihnen, und für alle gilt dasselbe; was nur für eine Gruppe gilt, steht im Blatt als Regel mit einem Fall. Wie der Code Gruppen unterscheidet, übernimmst du aus dem vorhandenen Code; gibt es dafür noch kein Muster und legt das Blatt keines fest: offener Punkt.
 - Nach Erfolg gilt, was unter „Nachher“ steht. Nach jedem Fall gilt, was unter „Bei Fehler“ steht (z. B. „Es wird nichts geändert“), außer der Fall nennt selbst eine andere Änderung.
 - Steht bei einer Regel „einstellbar“, kommt ihr Wert (Zahl, Frist, Grenze) in die Einstellungen, nicht fest in den Code. Wo Einstellungen liegen, übernimmst du aus dem vorhandenen Code; gibt es noch keine: offener Punkt.
 - Hat eine Regel eine Tabelle (Bereiche), setzt du jede Zeile um, mit genau den Grenzen aus der Tabelle.
 - Gibt es zu einer Regel dieses Schritts eine alte ID (Kontext 8), ist der Schritt schon gebaut und wurde nach einer Ersetzung wieder auf `offen` gesetzt. Dann änderst du nur die Stellen mit der alten ID nach der neuen Regel; ihr Kommentar bekommt neue ID und neuen Satz. Sonst änderst du nichts.
+- Nennt unter „Offene Punkte“ eine Zeile „Eingearbeitet“ diesen Schritt als wieder offen und gibt es seinen Code schon, wurde er nach einer Änderung des Blatts zurückgesetzt. Dann änderst du nur, was die dort genannten Stellen betrifft. Sonst änderst du nichts.
 
 **Beheben:**
 - Bearbeite jeden offenen Fund dieses Schritts. Ändere nur, was der Fund betrifft.
 - Tests änderst du nie. Hältst du einen Test oder Fund für falsch, schreibst du in „Behoben“: `Einspruch: <Grund>` und änderst dafür nichts.
 
 **Beide:**
-- Führe die vorhandenen Tests und den Linter aus (Befehle im Abschnitt „Projekt“ von `AGENTS.md`), um nichts kaputt zu machen. Schreibe keine neuen Tests; das ist Sache des Prüfers. Tests mit einer alten Regel-ID im Namen dürfen danach rot sein; du änderst sie nicht und nennst sie in der Meldung.
+- Führe die vorhandenen Tests und den Linter aus (Befehle im Abschnitt „Projekt“ von `AGENTS.md`), um nichts kaputt zu machen. Schreibe keine neuen Tests; das ist Sache des Prüfers. Tests mit einer alten Regel-ID im Namen und Tests zu Stellen, die nach einer Abweichung geändert wurden, dürfen danach rot sein; du änderst sie nicht und nennst sie in der Meldung.
 
 ## 5. Nachtragen
 
 - Schritt-Status: `gebaut`
 - Kopf-Status: `In Arbeit (k/n)` (k = Zahl der GRÜNEN Schritte)
-- In `docs/idee.md`, Spalte „Code“ dieses Use Case: die wichtigsten Pfade dieses Schritts ergänzen (die Dateien, die ein späterer Use Case benutzen müsste). Sonst änderst du in `docs/idee.md` nichts.
+- In `docs/use-cases.md`, Spalte „Code“ dieses Use Case: die wichtigsten Pfade dieses Schritts ergänzen (die Dateien, die ein späterer Use Case benutzen müsste). Sonst änderst du in `docs/use-cases.md` nichts.
 - Beim Beheben: in der Prüfungsdatei bei jedem bearbeiteten Fund das Feld „Behoben“: was geändert wurde, in welcher Datei. In der Prüfungsdatei schreibst du nur in „Behoben“, nie in „Bestätigt“, und du löschst nichts.
 
 ## 6. Meldung und Stopp
