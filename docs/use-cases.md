@@ -1,4 +1,4 @@
-# Beteiligt
+# <App-Name>
 
 <!-- Diese Datei hält die Use-Case-Liste, die Aufgaben ohne Use Case und das Regel-Register.
 Was die App ist und erreichen soll, steht in docs/vision-und-umfang.md.
@@ -14,20 +14,7 @@ Status: 💡 Idee · 📄 Blatt (setzt der Schreiber) · ✅ fertig (setzt die P
 
 | Nr | Use Case | Wer? | Ziel | Aus | Code | Status |
 |---|---|---|---|---|---|---|
-| UC-01 | Anmelden | alle | sich ausweisen und ein Zugangstoken erhalten | Person | – | 💡 |
-| UC-02 | Konten und Rollen verwalten | Administration | Konten anlegen, ändern, deaktivieren und Rollen vergeben | Person | – | 💡 |
-| UC-03 | Fachstellen verwalten | Administration | Fachstellen mit Fachgebiet anlegen und Mitglieder zuordnen | Person | – | 💡 |
-| UC-04 | Bauantrag einreichen | Entwurfsverfasser | einen Bauantrag mit erster Fassung der Bauvorlagen einreichen | Person | – | 💡 |
-| UC-05 | Vollständigkeit prüfen | Bauaufsicht | den Antrag als vollständig annehmen oder fehlende Unterlagen nachfordern | Person | – | 💡 |
-| UC-06 | Neue Fassung einreichen | Entwurfsverfasser | nachgebesserte Bauvorlagen als neue Fassung einreichen | Person | – | 💡 |
-| UC-07 | Fachstellen beteiligen | Bauaufsicht | Fachstellen auswählen und ihnen das Verfahren mit Frist zur Prüfung geben | Person | – | 💡 |
-| UC-08 | Stellungnahme abgeben | Fachstelle | das Prüfergebnis zu einer Fassung mit Begründung und Auflagen abgeben | Person | – | 💡 |
-| UC-09 | Nachbesserung anfordern | Fachstelle | konkrete Mängel benennen, damit eine neue Fassung eingereicht wird | Person | – | 💡 |
-| UC-10 | Beteiligungsstand einsehen | Bauaufsicht | sehen, welche Fachstellen geantwortet haben, wer überfällig ist und was offen ist | Person | – | 💡 |
-| UC-11 | Verfahrensstand einsehen | Entwurfsverfasser | sehen, wo das Verfahren steht und was nachzubessern ist | Person | – | 💡 |
-| UC-12 | Bescheid erteilen | Bauaufsicht | das Verfahren mit Genehmigung (mit Auflagen) oder Ablehnung abschließen | Person | – | 💡 |
-| UC-13 | Verfahrensverlauf abrufen | alle Beteiligten | lückenlos nachvollziehen, wer wann was getan hat | Person | – | 💡 |
-| UC-14 | Verfahrensdauer auswerten | Administration | Dauer der Verfahren und Fristüberschreitungen je Fachstelle sehen | Person | – | 💡 |
+| UC-01 | <Titel> | <Gruppe aus docs/benutzeranforderungen.md> | <ein Satz> | <A-N> | – | 💡 |
 
 ## Aufgaben ohne Use Case
 
