@@ -56,7 +56,8 @@ Wer welche Rolle hat, ist unbekannt und unerheblich. Beurteile Arbeit nur gegen 
 | `docs/idee.md` | der Ausgangspunkt: Idee, Anlass, Benutzergruppen, Regeln im Fach, Begriffe, was feststeht |
 | `docs/rollen/` | die sechs Rollen im Workshop, eine Datei pro Rolle |
 | `docs/rollen/wissen-bauaufsicht.md` | der Alltag der Benutzergruppe Bauaufsicht; nur der Vertreter der Benutzer liest sie. `wissen-vertreter-der-benutzer.md` ist die leere Vorlage dafür |
-| `docs/whiteboard.md` | das Whiteboard des laufenden Workshops: die Fragen, die Antworten der Rollen, worin sie einig sind, wo sie sich widersprechen, was offen bleibt |
+| `docs/whiteboard/whiteboard.md` | das Haupt-Whiteboard, das Whiteboard des breiten Workshops: die Fragen, die Antworten der Rollen, worin sie einig sind, wo sie sich widersprechen, was offen bleibt |
+| `docs/whiteboard/ucNN-<slug>.md` | das Whiteboard des kleinen Workshops zu einem Use Case, in derselben Form; es heißt wie das Blatt dieses Use Case |
 | `docs/use-cases/use-cases.md` | Use-Case-Liste mit den Rollen, von denen jeder Use Case kam, mit Code und Status; Aufgaben ohne Use Case; Regel-Register |
 | `AGENTS.md`, Abschnitt „Projekt“ | Technologie, Backend-Ordner, Test- und Lint-Befehle |
 | `docs/use-cases/ucNN-<slug>.md` | das Blatt eines Use Case (Anforderung, Schritte, Entscheidungen) |
@@ -79,7 +80,7 @@ Einen Workshop leitet der Analyst. Product Owner, Vertreter der Benutzer, Fachex
 Für beide gilt:
 
 - **Was jede Rolle liest:** zuerst ihre Datei unter `docs/rollen/`, danach `docs/idee.md`. Der Vertreter der Benutzer liest zusätzlich die Wissens-Datei seiner Benutzergruppe; die anderen Rollen lesen sie nicht. Im kleinen Workshop lesen alle dazu die Zeile des Use Case und das Regel-Register in `docs/use-cases/use-cases.md`.
-- **Ein Whiteboard:** Es gibt genau ein Whiteboard, `docs/whiteboard.md`, und beide Arten von Workshop verwenden es. Nur der Analyst schreibt und ändert es. Die Teammitglieder lesen es und schreiben keine Datei. Ein neuer Workshop beginnt erst, wenn aus dem Whiteboard des vorigen die Liste oder das Blatt entstanden ist; dann beginnt der Analyst das Whiteboard neu.
+- **Die Whiteboards:** Jeder Workshop hat sein eigenes Whiteboard im Ordner `docs/whiteboard/`. Das Haupt-Whiteboard `whiteboard.md` gehört dem breiten Workshop. Der kleine Workshop zu einem Use Case schreibt in `ucNN-<slug>.md`; die Datei heißt wie das Blatt dieses Use Case. Nur der Analyst schreibt und ändert die Whiteboards. Die Teammitglieder lesen das Whiteboard ihres Workshops und schreiben keine Datei. Ein neuer Workshop beginnt erst, wenn aus dem Whiteboard des vorigen die Liste oder das Blatt entstanden ist. Läuft ein Workshop noch einmal, beginnt der Analyst nur dessen Whiteboard neu; die anderen bleiben, wie sie sind. Was im Haupt-Whiteboard für den kleinen Workshop vorgemerkt ist, übernimmt der Analyst in das Whiteboard des Use Case, zu dem es gehört.
 - **Die Fragen:** Der Analyst schreibt zuerst seine Fragen auf das Whiteboard, höchstens fünf. Jede Frage stellt er jedem Teammitglied einzeln. Er hält die Antworten fest und zeigt, worin die Rollen einig sind, wo sie sich widersprechen und was offen bleibt. Danach liest jedes Teammitglied das Whiteboard und sagt ihm, was es anders sieht.
 - **Das Ende:** Zu jeder Frage gibt es höchstens zwei Runden. Bleibt danach ein Widerspruch, steht er als „Widerspruch, entscheidet die Person“ auf dem Whiteboard. Kann keine Rolle eine Frage beantworten, steht sie als „Offen, klärt die Person“ dort; niemand rät. Der Workshop endet, wenn jede Frage dran war.
 
@@ -88,7 +89,7 @@ Was auf dem Whiteboard steht, gilt erst, wenn die Person es bestätigt. Die List
 ### Vor dem Loop
 
 ```
-docs/idee.md, Wissens-Dateien (Person) → breiter Workshop → docs/whiteboard.md, Stopp → Person entscheidet Widersprüche und Offenes
+docs/idee.md, Wissens-Dateien (Person) → breiter Workshop → docs/whiteboard/whiteboard.md, Stopp → Person entscheidet Widersprüche und Offenes
 Analyst schreibt die Liste             → docs/use-cases/use-cases.md, Stopp → Person prüft Liste und Reihenfolge
 ```
 
@@ -97,7 +98,7 @@ Kommen später Aufgaben dazu, läuft der breite Workshop wieder, und der Analyst
 ### Der Loop
 
 ```
-kleiner Workshop UC-NN     → docs/whiteboard.md, Stopp → Person entscheidet Widersprüche und Offenes
+kleiner Workshop UC-NN     → docs/whiteboard/ucNN-<slug>.md, Stopp → Person entscheidet Widersprüche und Offenes
 Analyst schreibt das Blatt → Blatt, Stopp             → Person füllt alle „Wahl (Person)“ → Status: Entschieden
 bauen UC-NN     → ein Schritt gebaut, Stopp → Person liest den Code
 pruefen UC-NN   → Tests + Funde, Stopp      → Person liest die Funde
@@ -130,7 +131,7 @@ Gruppe sagt später etwas anderes → kleiner Workshop zu diesem Use Case → An
 
 | Rolle | darf schreiben | darf nicht schreiben |
 |---|---|---|
-| Analyst | `docs/whiteboard.md`; nach dem breiten Workshop in `use-cases.md` die Überschrift, neue Zeilen in der Liste „Use Cases“, die Spalte „Aus“ in Zeilen mit 💡, die Tabelle „Aufgaben ohne Use Case“ und, nur auf Anweisung der Person, andere Änderungen an Zeilen mit 💡; nach dem kleinen Workshop das neue Blatt, in `use-cases.md` den Status dieses Use Case und neue Zeilen im Regel-Register, „Ersetzt durch“ nur auf Anweisung der Person; bei einer Ersetzung in bestehenden Blättern nur Regel-Zeile, Schritt-Status `offen`, Kopf-Status, neue Zeilen unter „Offene Punkte“; beim Vergleichen eines bestehenden Blatts nur neue Zeilen unter „Offene Punkte“; beim Ändern danach nur die Stellen, die ein Punkt mit Wahl der Person nennt, dazu „Eingearbeitet“, Schritt-Status `offen` und Kopf-Status | Code, Tests, Prüfung; `docs/idee.md`, die Wissens-Dateien und die Dateien unter `docs/rollen/`; in `use-cases.md` die Spalte „Code“ |
+| Analyst | die Whiteboards unter `docs/whiteboard/`; nach dem breiten Workshop in `use-cases.md` die Überschrift, neue Zeilen in der Liste „Use Cases“, die Spalte „Aus“ in Zeilen mit 💡, die Tabelle „Aufgaben ohne Use Case“ und, nur auf Anweisung der Person, andere Änderungen an Zeilen mit 💡; nach dem kleinen Workshop das neue Blatt, in `use-cases.md` den Status dieses Use Case und neue Zeilen im Regel-Register, „Ersetzt durch“ nur auf Anweisung der Person; bei einer Ersetzung in bestehenden Blättern nur Regel-Zeile, Schritt-Status `offen`, Kopf-Status, neue Zeilen unter „Offene Punkte“; beim Vergleichen eines bestehenden Blatts nur neue Zeilen unter „Offene Punkte“; beim Ändern danach nur die Stellen, die ein Punkt mit Wahl der Person nennt, dazu „Eingearbeitet“, Schritt-Status `offen` und Kopf-Status | Code, Tests, Prüfung; `docs/idee.md`, die Wissens-Dateien und die Dateien unter `docs/rollen/`; in `use-cases.md` die Spalte „Code“ |
 | Product Owner, Vertreter der Benutzer, Fachexperte, Data Analyst, Entwickler | – | jede Datei |
 | Bauer | Anwendungscode; im Blatt nur Kopf-Status, Schritt-Status `gebaut`, neue Zeilen unter „Offene Punkte“; in `use-cases.md` nur die Spalte „Code“ seines Use Case; in der Prüfung nur die Felder „Behoben“ | Tests, Anforderungen im Blatt, „Bestätigt“ |
 | Prüfer | Tests; die Prüfungsdatei des Schritts außer „Behoben“; im Blatt nur Schritt-Status, Kopf-Status, neue Zeilen unter „Offene Punkte“ | Anwendungscode, Anforderungen im Blatt, „Behoben“ |
@@ -141,7 +142,7 @@ Felder mit „(Person)“ füllt nie ein Agent. Sagt die Person im Gespräch ihr
 ### Grundregeln
 
 1. **Nicht raten.** Was du brauchst und weder im Blatt, im Abschnitt „Projekt“ von `AGENTS.md` noch im gelesenen Code steht, schreibst du als offenen Punkt auf und stoppst. Erfinde keine Klassen, Pfade, Felder oder Regeln.
-2. **Gezielt lesen.** Kontext kommt aus: dem Blatt, dem Abschnitt „Projekt“ von `AGENTS.md`, den Dateien unter „Nutzt“ im Kopf des Blatts (beim Schreiben des Blatts: der Spalte „Code“ in `docs/use-cases/use-cases.md`, dazu `docs/idee.md` und `docs/whiteboard.md`), den Pfaden der schon gebauten Schritte, und den Mustern nach „Woher Muster kommen“. Den Rest des Repos liest du nur, wenn diese Quellen auf ihn verweisen.
+2. **Gezielt lesen.** Kontext kommt aus: dem Blatt, dem Abschnitt „Projekt“ von `AGENTS.md`, den Dateien unter „Nutzt“ im Kopf des Blatts (beim Schreiben des Blatts: der Spalte „Code“ in `docs/use-cases/use-cases.md`, dazu `docs/idee.md` und dem Whiteboard dieses Use Case unter `docs/whiteboard/`), den Pfaden der schon gebauten Schritte, und den Mustern nach „Woher Muster kommen“. Den Rest des Repos liest du nur, wenn diese Quellen auf ihn verweisen.
 3. **Ein Aufruf, eine Aufgabe.** Der kleine Workshop behandelt genau einen Use Case. `bauen` baut genau einen Schritt oder behebt die Funde genau eines Schritts. `pruefen` prüft genau einen Schritt.
 4. **Stopp am Ende.** Jeder Workshop und jeder Skill endet mit einer kurzen Meldung an die Person und macht nichts weiter.
 5. **Kein Commit.** Agenten committen nicht. Commit-Nachrichten enthalten keinen Hinweis auf Werkzeuge oder Modelle.

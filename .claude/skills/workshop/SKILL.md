@@ -39,22 +39,22 @@ Zweiter Aufruf, nachdem die Person entschieden hat:
 
 ## 1. Lage feststellen
 
-Lies `docs/whiteboard.md`, falls vorhanden. Nimm die erste Zeile der Tabelle, die zutrifft; daraus ergibt sich genau eine Aufgabe für diesen Aufruf. Nenne sie in einer Zeile, bevor du weiterarbeitest.
+Das Whiteboard des breiten Workshops ist `docs/whiteboard/whiteboard.md`. Lies es, falls vorhanden, und sieh nach, ob im Ordner `docs/whiteboard/` das Whiteboard eines kleinen Workshops liegt, in dem unter „Entstanden daraus“ „–“ steht. Nimm die erste Zeile der Tabelle, die zutrifft; daraus ergibt sich genau eine Aufgabe für diesen Aufruf. Nenne sie in einer Zeile, bevor du weiterarbeitest.
 
 | Lage | Aufgabe |
 |---|---|
-| Das Whiteboard gehört zu einem kleinen Workshop, und unter „Entstanden daraus“ steht „–“ | Stopp, melden: Zuerst entsteht das Blatt dieses Use Case. |
-| Es gibt kein Whiteboard, oder unter „Entstanden daraus“ steht eine Datei | Workshop führen (Schritte 2 bis 4) |
-| Das Whiteboard gehört zum breiten Workshop, und dort steht „Workshop: läuft“ | Der Workshop wurde unterbrochen. Frage die Person, ob du ihn bei der ersten Frage ohne Ergebnis fortsetzt oder neu beginnst. |
-| Das Whiteboard gehört zum breiten Workshop, der Workshop ist beendet, und mindestens ein Feld „Wahl (Person)“ ist leer | Stopp, melden: die Nummern mit leerem Feld. |
-| Das Whiteboard gehört zum breiten Workshop, der Workshop ist beendet, und jedes Feld „Wahl (Person)“ ist gefüllt | Liste schreiben (Schritte 5 bis 7) |
+| Im Whiteboard eines kleinen Workshops steht unter „Entstanden daraus“ „–“ | Stopp, melden: Zuerst entsteht das Blatt dieses Use Case. |
+| Es gibt kein Whiteboard des breiten Workshops, oder dort steht unter „Entstanden daraus“ eine Datei | Workshop führen (Schritte 2 bis 4) |
+| Im Whiteboard des breiten Workshops steht „Workshop: läuft“ | Der Workshop wurde unterbrochen. Frage die Person, ob du ihn bei der ersten Frage ohne Ergebnis fortsetzt oder neu beginnst. |
+| Im Whiteboard des breiten Workshops steht „Workshop: beendet“, und mindestens ein Feld „Wahl (Person)“ ist leer | Stopp, melden: die Nummern mit leerem Feld. |
+| Im Whiteboard des breiten Workshops steht „Workshop: beendet“, und jedes Feld „Wahl (Person)“ ist gefüllt | Liste schreiben (Schritte 5 bis 7) |
 
 Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Feld ein. Felder mit „(Person)“ füllst du sonst nie.
 
 ## 2. Workshop vorbereiten
 
 1. Lies `docs/rollen/analyst.md`, `docs/idee.md` und, falls vorhanden, `docs/use-cases/use-cases.md`. Die Wissens-Datei liest du nicht; sie gehört nur dem Vertreter der Benutzer.
-2. Lege `docs/whiteboard.md` neu an, nach `assets/whiteboard.md`.
+2. Lege `docs/whiteboard/whiteboard.md` neu an, nach `assets/whiteboard.md`.
 3. Trage die Fragen ein. Die ersten drei sind fest:
 
    | Nr | Frage | Was am Ende auf dem Whiteboard steht |
@@ -70,7 +70,7 @@ Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Fe
 1. **Team starten:** Starte ein Team mit fünf Teammitgliedern: Product Owner, Vertreter der Benutzer, Fachexperte, Data Analyst, Entwickler. Die Teammitglieder kennen dieses Gespräch nicht. Sage deshalb jedem beim Start:
    - welche Rolle es hat und dass es zuerst seine Datei unter `docs/rollen/` liest und danach `docs/idee.md`
    - nur dem Vertreter der Benutzer: für welche Benutzergruppe er spricht und dass er zusätzlich ihre Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md` liest, nicht die leere Vorlage
-   - dass das Whiteboard `docs/whiteboard.md` ist, dass es dieses nur liest und keine Datei schreibt
+   - dass das Whiteboard `docs/whiteboard/whiteboard.md` ist, dass es dieses nur liest und keine Datei schreibt
    - dass es nur dir antwortet und die anderen Teammitglieder nicht fragt
    - dass dieser Workshop nur klärt, welche Aufgaben es gibt und in welcher Reihenfolge sie gebaut werden
 2. **Jede Frage läuft so:**
@@ -83,6 +83,7 @@ Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Fe
 **Nur so genau, wie die Liste es braucht.** Diese Grenze hält das Whiteboard klein:
 
 - Eine Aufgabe heißt nach ihrem Ziel: eine Tätigkeit mit ihrem Gegenstand, in den Wörtern der Benutzer. Nennt eine Rolle nur einen Handgriff, fragst du nach dem Ziel dahinter.
+- Nennt eine Rolle etwas, das vor allen Aufgaben vorhanden sein muss, ist auch das eine Zeile in der Tabelle „Aufgaben“. Beginnt es niemand, steht unter „Wer beginnt sie“ „niemand“.
 - Nach Einzelheiten einer Aufgabe fragst du nicht: Ablauf, Fehler, Fristen, Rechte, Antworten des Systems. Nennt eine Rolle sie von selbst, steht das in einer Zeile unter „Vorgemerkt für den kleinen Workshop“, mit der Nummer der Aufgabe.
 - Ein Widerspruch oder ein offener Punkt kommt nur dann vor die Person, wenn er ändert, ob eine Aufgabe dazugehört, wer sie beginnt oder wann sie gebaut wird. Alles andere ist vorgemerkt.
 - Die Antwort einer Rolle steht in höchstens fünf Zeilen.

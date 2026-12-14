@@ -1,6 +1,6 @@
 # Die Liste schreiben
 
-Du schreibst die Liste „Use Cases“ und die Tabelle „Aufgaben ohne Use Case“ in `docs/use-cases/use-cases.md`. Lies dazu `docs/whiteboard.md` ganz, `docs/idee.md` und `docs/use-cases/use-cases.md`.
+Du schreibst die Liste „Use Cases“ und die Tabelle „Aufgaben ohne Use Case“ in `docs/use-cases/use-cases.md`. Lies dazu `docs/whiteboard/whiteboard.md` ganz, `docs/idee.md` und `docs/use-cases/use-cases.md`.
 
 ## 1. Was vom Whiteboard gilt
 

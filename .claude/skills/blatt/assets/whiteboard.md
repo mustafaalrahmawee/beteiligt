@@ -17,6 +17,13 @@ Nur der Analyst schreibt hier. Was hier steht, gilt erst, wenn die Person es bes
 4. Welche Regeln des Fachs gelten hier?
 5. Was gibt es dafür schon, und in welche Endpunkte teilt es sich?
 
+## Aus dem breiten Workshop
+
+<!-- Die Zeilen, die im Haupt-Whiteboard unter „Vorgemerkt für den kleinen Workshop“ stehen und zu diesem Use Case gehören, wortgleich.
+Es sind Hinweise für die Fragen; es gilt erst, was unter „Einig“ steht. Gibt es keine: „Nichts.“ -->
+
+- <Nummer der Aufgabe> · <Rolle> · <Angabe in einem Satz>
+
 ## Frage 1 · Wer will hier was erreichen, und wie läuft es ab, wenn alles gut geht?
 
 Runden: <1 | 2>

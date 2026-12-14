@@ -6,7 +6,7 @@ Welcher Teil gilt, ergibt die Tabelle in Schritt 1 von `SKILL.md`.
 
 ## Vergleichen
 
-1. Lies das Blatt ganz, `docs/whiteboard.md` ganz mit jeder Wahl der Person, `docs/idee.md` und `docs/use-cases/use-cases.md`. Was vom Whiteboard gilt, steht in `references/blatt-schreiben.md`, Abschnitt 2. Code liest du nicht.
+1. Lies das Blatt ganz, das Whiteboard dieses Use Case (`docs/whiteboard/ucNN-<slug>.md`) ganz mit jeder Wahl der Person, `docs/idee.md` und `docs/use-cases/use-cases.md`. Was vom Whiteboard gilt, steht in `references/blatt-schreiben.md`, Abschnitt 2. Code liest du nicht.
 2. Vergleiche Vorher, Nachher, Bei Fehler, Ablauf, Fälle und Regeln mit dem, was auf dem Whiteboard gilt. Eine Abweichung ist:
    - **Widerspruch:** Das Blatt sagt etwas, dem das Whiteboard widerspricht.
    - **Fehlt:** Das Whiteboard nennt ein Verhalten, einen Fall oder eine Regel, die im Blatt nicht vorkommt.

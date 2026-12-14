@@ -4,7 +4,7 @@ Du schreibst das Blatt aus dem Whiteboard: die ganze Vorlage `assets/blatt.md`, 
 
 ## 1. Was du liest
 
-1. `docs/whiteboard.md` ganz, mit jeder Wahl der Person
+1. das Whiteboard dieses Use Case, `docs/whiteboard/ucNN-<slug>.md`, ganz, mit jeder Wahl der Person
 2. die Vorlage `assets/blatt.md`
 3. `docs/idee.md` und `docs/use-cases/use-cases.md` vollständig, mit dem Regel-Register
 4. die Abschnitte „Projekt“ und „Woher Muster kommen“ in `AGENTS.md`
@@ -18,6 +18,7 @@ Brauchst du Statuscodes oder Pfadnamen, lies ein bis zwei ähnliche Endpunkte na
 - Was die Person in ein Feld „Wahl (Person)“ geschrieben hat, gilt, in ihrem Wortlaut. Es geht den Antworten der Rollen vor.
 - Schreibt die Person in ein Feld, dass etwas offen bleibt, wird die Stelle im Blatt ein offener Punkt, der die Nummer vom Whiteboard nennt.
 - Was nur eine Rolle gesagt hat und nicht unter „Einig“ steht, ist ein Vorschlag. Im Blatt wird daraus eine Entscheidung oder ein offener Punkt.
+- Was unter „Aus dem breiten Workshop“ steht, ist ein Hinweis. Ins Blatt kommt es nur, wenn es auch unter „Einig“ steht.
 - Was unter „Vorgemerkt“ steht, kommt nicht ins Blatt.
 - Nichts aus dem Gedächtnis: Jede Angabe im Blatt steht auf dem Whiteboard, in `docs/idee.md`, im Regel-Register oder im gelesenen Code.
 

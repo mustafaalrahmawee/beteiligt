@@ -52,18 +52,18 @@ Zweiter Aufruf, nachdem die Person entschieden hat:
 
 ## 1. Lage feststellen
 
-Lies `docs/whiteboard.md`, falls vorhanden, und sieh nach, ob es für den Use Case schon ein Blatt gibt. Nimm die erste Zeile der Tabelle, die zutrifft; daraus ergibt sich genau eine Aufgabe für diesen Aufruf. Nenne sie in einer Zeile, bevor du weiterarbeitest, z. B. „Kleiner Workshop für UC-07 · <Titel>“.
+Das Whiteboard dieses Use Case ist `docs/whiteboard/ucNN-<slug>.md`; es heißt wie sein Blatt (Slug aus dem Titel in `docs/use-cases/use-cases.md`). Lies es, falls vorhanden. Sieh nach, ob im Ordner `docs/whiteboard/` ein anderes Whiteboard liegt, in dem unter „Entstanden daraus“ „–“ steht, und ob es für den Use Case schon ein Blatt gibt. Nimm die erste Zeile der Tabelle, die zutrifft; daraus ergibt sich genau eine Aufgabe für diesen Aufruf. Nenne sie in einer Zeile, bevor du weiterarbeitest, z. B. „Kleiner Workshop für UC-07 · <Titel>“.
 
 | Lage | Aufgabe |
 |---|---|
 | Die Person sagt, dass eine Regel ersetzt wird | `references/regel-ersetzen.md`, sonst nichts |
 | Im Blatt steht eine Abweichung mit Wahl, aber ohne „Eingearbeitet“, oder die Person nennt im Aufruf, was mit Abweichungen geschieht | `references/blatt-aendern.md`, Teil „Ändern“, sonst nichts |
-| Das Whiteboard gehört zu einem anderen Workshop, und unter „Entstanden daraus“ steht „–“ | Stopp, melden: Zuerst entsteht aus diesem Whiteboard die Liste oder das Blatt. |
-| Für den Use Case gibt es schon ein Blatt, und es gibt kein Whiteboard, oder unter „Entstanden daraus“ steht eine Datei | Frage die Person, ob zu diesem Use Case ein neuer kleiner Workshop laufen soll, weil sich etwas geändert hat. Ohne ihr Ja tust du nichts. |
-| Es gibt kein Whiteboard, oder unter „Entstanden daraus“ steht eine Datei | Workshop führen (Schritte 2 bis 4) |
-| Das Whiteboard gehört zu diesem Use Case, und dort steht „Workshop: läuft“ | Der Workshop wurde unterbrochen. Frage die Person, ob du ihn bei der ersten Frage ohne Ergebnis fortsetzt oder neu beginnst. |
-| Das Whiteboard gehört zu diesem Use Case, der Workshop ist beendet, und mindestens ein Feld „Wahl (Person)“ ist leer | Stopp, melden: die Nummern mit leerem Feld. |
-| Das Whiteboard gehört zu diesem Use Case, jedes Feld „Wahl (Person)“ ist gefüllt, und es gibt noch kein Blatt | Blatt schreiben (Schritte 5 bis 7) |
+| In einem anderen Whiteboard steht unter „Entstanden daraus“ „–“ | Stopp, melden: Zuerst entsteht aus diesem Whiteboard die Liste oder das Blatt. |
+| Für den Use Case gibt es schon ein Blatt, und es gibt kein Whiteboard dieses Use Case, oder dort steht unter „Entstanden daraus“ eine Datei | Frage die Person, ob zu diesem Use Case ein neuer kleiner Workshop laufen soll, weil sich etwas geändert hat. Ohne ihr Ja tust du nichts. |
+| Es gibt kein Whiteboard dieses Use Case, oder dort steht unter „Entstanden daraus“ eine Datei | Workshop führen (Schritte 2 bis 4) |
+| Im Whiteboard dieses Use Case steht „Workshop: läuft“ | Der Workshop wurde unterbrochen. Frage die Person, ob du ihn bei der ersten Frage ohne Ergebnis fortsetzt oder neu beginnst. |
+| Im Whiteboard dieses Use Case steht „Workshop: beendet“, und mindestens ein Feld „Wahl (Person)“ ist leer | Stopp, melden: die Nummern mit leerem Feld. |
+| Im Whiteboard dieses Use Case steht „Workshop: beendet“, jedes Feld „Wahl (Person)“ ist gefüllt, und es gibt noch kein Blatt | Blatt schreiben (Schritte 5 bis 7) |
 | wie die Zeile davor, aber es gibt schon ein Blatt | `references/blatt-aendern.md`, Teil „Vergleichen“, sonst nichts |
 
 Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Feld ein. Felder mit „(Person)“ füllst du sonst nie.
@@ -71,7 +71,8 @@ Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Fe
 ## 2. Workshop vorbereiten
 
 1. Lies `docs/rollen/analyst.md`, `docs/idee.md` und `docs/use-cases/use-cases.md` vollständig: alle Use Cases, auch die späteren, und das Regel-Register. Die Wissens-Datei liest du nicht; sie gehört nur dem Vertreter der Benutzer.
-2. Lege `docs/whiteboard.md` neu an, nach `assets/whiteboard.md`. Dort stehen die fünf Fragen schon.
+2. Lege das Whiteboard dieses Use Case neu an, nach `assets/whiteboard.md`. Dort stehen die fünf Fragen schon.
+3. Lies im Haupt-Whiteboard `docs/whiteboard/whiteboard.md`, falls vorhanden, die Tabelle „Aufgaben“ und den Abschnitt „Vorgemerkt für den kleinen Workshop“. Welche Aufgaben zu diesem Use Case gehören, erkennst du an Titel und Ziel in seiner Zeile der Liste. Jede vorgemerkte Zeile mit der Nummer einer dieser Aufgaben übernimmst du wortgleich in das Whiteboard dieses Use Case, unter „Aus dem breiten Workshop“. Gibt es keine, steht dort „Nichts.“
 
 Die fünf Fragen sind fest, weil jede einen Teil des Blatts liefert:
 
@@ -89,7 +90,7 @@ Die fünf Fragen sind fest, weil jede einen Teil des Blatts liefert:
    - welche Rolle es hat und dass es zuerst seine Datei unter `docs/rollen/` liest, danach `docs/idee.md`, danach in `docs/use-cases/use-cases.md` die Zeile dieses Use Case und das Regel-Register
    - nur dem Vertreter der Benutzer: für welche Benutzergruppe er spricht und dass er zusätzlich ihre Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md` liest, nicht die leere Vorlage
    - nur dem Entwickler und dem Data Analyst: die Dateien aus der Spalte „Code“ der Use Cases, auf die dieser aufbaut
-   - dass das Whiteboard `docs/whiteboard.md` ist, dass es dieses nur liest und keine Datei schreibt
+   - dass das Whiteboard `docs/whiteboard/ucNN-<slug>.md` ist, mit dem Namen dieses Use Case, dass es dieses nur liest und keine Datei schreibt
    - dass es nur dir antwortet und die anderen Teammitglieder nicht fragt
    - dass dieser Workshop genau diesen einen Use Case klärt
 2. **Jede Frage läuft so:**
@@ -112,6 +113,7 @@ Die fünf Fragen sind fest, weil jede einen Teil des Blatts liefert:
   - Was muss passieren, was darf nie passieren? (Ereignis)
   - Woher weiß das System, was es als Nächstes tun soll? (Systementscheidung)
   - Was ändert den Zustand eines Objekts? (Lebenszyklus)
+- **Vorgemerktes einbringen.** Jede Zeile unter „Aus dem breiten Workshop“ bringst du bei der Frage ein, zu der sie passt, und nennst die Rolle, von der sie kam. Sie ist ein Hinweis: Es gilt erst, was danach unter „Einig“ steht.
 - **Nur dieser Use Case.** Was zu einem anderen Use Case gehört, steht in einer Zeile unter „Vorgemerkt“ und wird nicht weiter besprochen.
 - **Kurz bleiben.** Die Antwort einer Rolle steht in höchstens fünf Zeilen.
 
