@@ -21,10 +21,10 @@ Maßstab ist allein das Blatt (mit den gewählten Entscheidungen) und die Muster
 1. Abschnitt „Workflow“ in `AGENTS.md`, die Vorlage `docs/pruefung.md`
 2. Abschnitt „Projekt“ in `AGENTS.md` (Testbefehle, Testordner)
 3. Das ganze Blatt, insbesondere: Kopf (Wer, Vorher, Nachher, Bei Fehler), Ablauf, die Fälle und Regeln dieses Schritts (mit Tabellen unter den Regel-Zeilen), alle Entscheidungen mit Wahl, Schritt-Tabelle
-4. Die Prüfungsdatei dieses Schritts (`docs/blaetter/ucNN-<slug>-sN-pruefung.md`), falls vorhanden: alle bisherigen Runden. Prüfungsdateien anderer Schritte liest du nicht.
-5. Den Code dieses Schritts: die Änderungen seit dem letzten Commit und die Pfade aus der Spalte „Code“ dieses Use Case in `docs/use-cases.md`, die zu diesem Schritt gehören
+4. Die Prüfungsdatei dieses Schritts (`docs/use-cases/ucNN-<slug>-sN-pruefung.md`), falls vorhanden: alle bisherigen Runden. Prüfungsdateien anderer Schritte liest du nicht.
+5. Den Code dieses Schritts: die Änderungen seit dem letzten Commit und die Pfade aus der Spalte „Code“ dieses Use Case in `docs/use-cases/use-cases.md`, die zu diesem Schritt gehören
 6. Zum Vergleich: ähnliche vorhandene Endpunkte und deren Tests nach „Woher Muster kommen“ in `AGENTS.md`
-7. Im Regel-Register von `docs/use-cases.md`: Zeigt bei einer Regel „Ersetzt durch“ auf eine Regel dieses Schritts, ist das ihre alte ID.
+7. Im Regel-Register von `docs/use-cases/use-cases.md`: Zeigt bei einer Regel „Ersetzt durch“ auf eine Regel dieses Schritts, ist das ihre alte ID.
 
 ## 3. Code prüfen
 

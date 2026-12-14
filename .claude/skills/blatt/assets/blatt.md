@@ -1,6 +1,6 @@
 # UC-NN — <Titel>
 
-- **Wer:** <Gruppe aus „B1 Benutzergruppen“ in docs/benutzeranforderungen.md; mehrere mit Komma getrennt>
+- **Wer:** <Benutzergruppe aus docs/idee.md; mehrere mit Komma getrennt>
 - **Ziel:** <ein Satz: was der Akteur erreichen will>
 - **Vorher:** <was gelten muss, bevor es losgeht> | –
 - **Nachher:** <was danach gespeichert oder geändert ist; was von einer Entscheidung abhängt: [En]>
@@ -11,7 +11,7 @@
 <!--
 Kopf = Kontext.
 - Wer: Stehen dort mehrere Gruppen, kann jede den ganzen Ablauf allein ausführen; im Ablauf und in den Fällen heißen sie dann „Der Akteur“.
-- Nutzt: nur Klassen und Methoden, die der Schreiber im Code gelesen hat.
+- Nutzt: nur Klassen und Methoden, die der Analyst im Code gelesen hat.
   Der Bauer liest und benutzt genau diese, statt sie neu zu bauen.
 - Status: Blatt → Entschieden (Person) → In Arbeit (k/n) → Abnahme → fertig (Person).
 -->
@@ -54,13 +54,13 @@ Kopf = Kontext.
 
 ## Offene Punkte
 
-<!-- Von Schreiber, Bauer oder Prüfer ergänzt, wenn etwas fehlt oder strittig ist. Format:
+<!-- Von Analyst, Bauer oder Prüfer ergänzt, wenn etwas fehlt oder strittig ist. Format:
 - O1 · S<n> · <Fälle/Funde> | – · <was offen ist>
   **Wahl (Person):**
-Weicht ein bestehendes Blatt von dem ab, was eine Gruppe gesagt hat, schreibt der Schreiber:
-- O2 · S<n> · <Fälle> | – · Abweichung · Blatt: <…>. Angabe: <…> (<Kennungen>). Vorschlag: <…>.
+Weicht ein bestehendes Blatt von dem ab, was nach einem neuen Workshop auf dem Whiteboard gilt, schreibt der Analyst:
+- O2 · S<n> · <Fälle> | – · Abweichung · Blatt: <…>. Whiteboard: <…> (<Frage und Nummer>). Vorschlag: <…>.
   **Wahl (Person):**
-  **Eingearbeitet (Schreiber):**
+  **Eingearbeitet (Analyst):**
 -->
 Keine.
 

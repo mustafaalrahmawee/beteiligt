@@ -42,8 +42,8 @@ Widerspricht eine Wahl dem übrigen Blatt (z. B. ändert sie „Nachher“, brau
 4. Die Dateien unter „Nutzt“ im Kopf des Blatts: diese Klassen und Methoden benutzt du, statt sie neu zu bauen; ihre Muster und Namen übernimmst du
 5. Die Pfade der schon gebauten Schritte dieses Blatts
 6. Ähnliche vorhandene Endpunkte im Backend-Ordner nach „Woher Muster kommen“ in `AGENTS.md`
-7. Beim Beheben zusätzlich: die Prüfungsdatei dieses Schritts (`docs/blaetter/ucNN-<slug>-sN-pruefung.md`) und die fehlschlagenden Tests – nur lesen
-8. Im Regel-Register von `docs/use-cases.md`: Zeigt bei einer Regel „Ersetzt durch“ auf eine Regel dieses Schritts, ist das ihre alte ID. Die Stellen findest du mit `grep <alte ID>` im Backend-Ordner.
+7. Beim Beheben zusätzlich: die Prüfungsdatei dieses Schritts (`docs/use-cases/ucNN-<slug>-sN-pruefung.md`) und die fehlschlagenden Tests – nur lesen
+8. Im Regel-Register von `docs/use-cases/use-cases.md`: Zeigt bei einer Regel „Ersetzt durch“ auf eine Regel dieses Schritts, ist das ihre alte ID. Die Stellen findest du mit `grep <alte ID>` im Backend-Ordner.
 
 Brauchst du etwas, das in keiner dieser Quellen steht: nicht raten. Neuer Eintrag unter „Offene Punkte“, Stopp.
 
@@ -72,7 +72,7 @@ Brauchst du etwas, das in keiner dieser Quellen steht: nicht raten. Neuer Eintra
 
 - Schritt-Status: `gebaut`
 - Kopf-Status: `In Arbeit (k/n)` (k = Zahl der GRÜNEN Schritte)
-- In `docs/use-cases.md`, Spalte „Code“ dieses Use Case: die wichtigsten Pfade dieses Schritts ergänzen (die Dateien, die ein späterer Use Case benutzen müsste). Sonst änderst du in `docs/use-cases.md` nichts.
+- In `docs/use-cases/use-cases.md`, Spalte „Code“ dieses Use Case: die wichtigsten Pfade dieses Schritts ergänzen (die Dateien, die ein späterer Use Case benutzen müsste). Sonst änderst du in `docs/use-cases/use-cases.md` nichts.
 - Beim Beheben: in der Prüfungsdatei bei jedem bearbeiteten Fund das Feld „Behoben“: was geändert wurde, in welcher Datei. In der Prüfungsdatei schreibst du nur in „Behoben“, nie in „Bestätigt“, und du löschst nichts.
 
 ## 6. Meldung und Stopp

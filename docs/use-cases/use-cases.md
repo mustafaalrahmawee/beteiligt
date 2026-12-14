@@ -1,25 +1,24 @@
 # <App-Name>
 
 <!-- Diese Datei hält die Use-Case-Liste, die Aufgaben ohne Use Case und das Regel-Register.
-Was die App ist und erreichen soll, steht in docs/vision-und-umfang.md.
-Benutzergruppen (Akteure) und Begriffe stehen in docs/benutzeranforderungen.md. -->
+Was die App ist und erreichen soll, die Benutzergruppen (Akteure) und die Begriffe stehen in docs/idee.md. -->
 
 ## Use Cases
 
 <!-- Nur eine Zeile pro Use Case: Name, wer, Ziel. Details entstehen erst im Blatt.
 Die Reihenfolge der Zeilen ist die vorgeschlagene Reihenfolge des Bauens. Die Nummer sagt darüber nichts und wird nie neu verwendet.
-Aus: die Aufgaben (A-N) aus docs/benutzeranforderungen.md, aus denen der Use Case stammt; „Person“, wenn die Person ihn ohne Aufgabe eingetragen hat.
-Code: die wichtigsten Dateien des gebauten Use Case; daraus füllt der Schreiber „Nutzt“ in späteren Blättern.
-Status: 💡 Idee · 📄 Blatt (setzt der Schreiber) · ✅ fertig (setzt die Person nach der Abnahme) -->
+Aus: die Rollen, die die Aufgabe im breiten Workshop genannt haben; „Person“, wenn die Person den Use Case selbst eingetragen hat.
+Code: die wichtigsten Dateien des gebauten Use Case; daraus füllt der Analyst „Nutzt“ in späteren Blättern.
+Status: 💡 Idee · 📄 Blatt (setzt der Analyst) · ✅ fertig (setzt die Person nach der Abnahme) -->
 
 | Nr | Use Case | Wer? | Ziel | Aus | Code | Status |
 |---|---|---|---|---|---|---|
-| UC-01 | <Titel> | <Gruppe aus docs/benutzeranforderungen.md> | <ein Satz> | <A-N> | – | 💡 |
+| UC-01 | <Titel> | <Benutzergruppe aus docs/idee.md> | <ein Satz> | <Rollen> | – | 💡 |
 
 ## Aufgaben ohne Use Case
 
-<!-- Aufgaben aus „B3 Aufgaben“ in docs/benutzeranforderungen.md, aus denen kein Use Case wurde, mit dem Grund.
-So ist jede Aufgabe in dieser Datei zu finden: unter „Aus“ oder hier. -->
+<!-- Aufgaben vom Whiteboard des breiten Workshops, aus denen kein Use Case wurde, mit dem Grund.
+So geht keine Aufgabe verloren, wenn das Whiteboard neu beginnt. -->
 
 | Aufgabe | Grund |
 |---|---|
