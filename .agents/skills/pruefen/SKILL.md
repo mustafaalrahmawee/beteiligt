@@ -30,6 +30,7 @@ Maßstab ist allein das Blatt (mit den gewählten Entscheidungen) und die Muster
 
 Prüfe gegen das Blatt, nicht gegen deine Vorlieben:
 - Antwortet der Endpunkt bei Erfolg mit dem Statuscode aus der Schritt-Tabelle und in jedem Fall dieses Schritts mit dem Statuscode aus „Fälle“?
+- Sagt die Antwort, was der Akteur nach „Ablauf“ und „Fälle“ erfährt, und verrät sie nichts, was er nach dem Blatt nicht erfahren soll? Der Wortlaut ist frei, wenn das Blatt keinen festlegt; hat die Antwort keinen Inhalt (z. B. 204), genügt der Statuscode.
 - Stehen im Kopf unter „Wer“ mehrere Gruppen: Kann jede von ihnen den Endpunkt mit Erfolg aufrufen? Was nur für eine Gruppe gilt, steht im Blatt als Regel mit einem Fall; sonst gilt für alle dasselbe.
 - Gilt nach Erfolg, was unter „Nachher“ steht? Gilt nach jedem Fall, was unter „Bei Fehler“ steht, außer der Fall nennt selbst eine andere Änderung?
 - Wird jede Regel dieses Schritts an einer Stelle geprüft, und steht dort ihr Kommentar mit ID?
@@ -48,7 +49,7 @@ Ein Fund ist nur, was du mit Datei und Zeile belegen kannst und was einer Stelle
 - Genau ein Test für den Erfolg des Schritts und genau ein Test pro Fall dieses Schritts. Name nach „Nummern und Namen“ in `AGENTS.md`. Ort nach dem Abschnitt „Projekt“ in `AGENTS.md`; Aufbau wie die vorhandenen Tests.
 - Stehen im Kopf des Blatts unter „Wer“ mehrere Gruppen: ein Test für den Erfolg pro Gruppe, jeder ruft den Endpunkt als diese Gruppe auf. Die Tests pro Fall bleiben je einer. Wie ein Test als eine bestimmte Gruppe aufruft, übernimmst du aus den vorhandenen Tests. Lässt sich im Projekt nicht unterscheiden, als welche Gruppe ein Aufruf geschieht, bleibt es bei einem Test für den Erfolg, und du vermerkst das in der Runde.
 - Hat eine Regel dieses Schritts eine Tabelle (Bereiche): zusätzlich pro Grenze ein Test mit den Werten auf beiden Seiten der Grenze (z. B. 5 und 6, 10 und 11).
-- Die Tests entstehen aus dem Blatt: Statuscode aus Schritt-Tabelle oder „Fälle“, Datenbestand danach nach „Nachher“ oder „Bei Fehler“, also auch das, was sich **nicht** ändern darf. Schreibe keine Tests, die nur bestätigen, was der Code gerade tut.
+- Die Tests entstehen aus dem Blatt: Statuscode aus Schritt-Tabelle oder „Fälle“, was der Akteur erfährt, nach „Ablauf“ oder „Fälle“, Datenbestand danach nach „Nachher“ oder „Bei Fehler“, also auch das, was sich **nicht** ändern darf. Schreibe keine Tests, die nur bestätigen, was der Code gerade tut.
 - In einer Folgerunde: vorhandene Tests behalten. Ändere einen Test nur, wenn er dem Blatt widerspricht (dein eigener Fehler), und vermerke das in der Runde.
 - Tests mit einer alten Regel-ID im Namen widersprechen dem Blatt: Name und erwartete Werte an die neue Regel anpassen, fehlende Grenztests ergänzen, in der Runde vermerken.
 - Nennt im Blatt unter „Offene Punkte“ eine Zeile „Eingearbeitet“ diesen Schritt als wieder offen, wurde das Blatt geändert. Tests zu den dort genannten Stellen widersprechen dann dem Blatt: an das Blatt anpassen, Tests für neue Fälle ergänzen, in der Runde vermerken.

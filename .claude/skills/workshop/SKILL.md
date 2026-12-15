@@ -1,6 +1,6 @@
 ---
 name: workshop
-description: Erarbeitet als Analyst im breiten Workshop mit fünf Teammitgliedern die Use-Case-Liste in docs/use-cases/use-cases.md, in der Reihenfolge des Bauens. Erst der Workshop auf dem Whiteboard, nach den Entscheidungen der Person die Liste. Für den Anfang eines Projekts und wenn später Aufgaben dazukommen. Nur auf ausdrücklichen Aufruf der Person.
+description: Erarbeitet als Analyst im breiten Workshop mit sechs Teammitgliedern die Use-Case-Liste in docs/use-cases/use-cases.md, in der Reihenfolge des Bauens. Erst der Workshop auf dem Whiteboard, nach den Entscheidungen der Person die Liste. Für den Anfang eines Projekts und wenn später Aufgaben dazukommen. Nur auf ausdrücklichen Aufruf der Person.
 argument-hint: "[Benutzergruppe]"
 disable-model-invocation: true
 ---
@@ -18,7 +18,7 @@ Was für jeden Workshop gilt, steht in `AGENTS.md` unter „Die Workshops“. Hi
 Prüfe das, bevor du etwas anderes tust. Fehlt etwas: Stopp, melden, was fehlt und was die Person tun kann.
 
 - `docs/idee.md` ist ausgefüllt.
-- Unter `docs/rollen/` liegt je eine Datei für Analyst, Product Owner, Vertreter der Benutzer, Fachexperte, Data Analyst und Entwickler.
+- Unter `docs/rollen/` liegt je eine Datei für Analyst, Product Owner, Vertreter der Benutzer, UX Designer, Fachexperte, Data Analyst und Entwickler.
 - Die Benutzergruppe, für die der Vertreter der Benutzer spricht. Sie steht im Aufruf. Steht dort nichts und gibt es genau eine Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md`, ist es diese Gruppe. Die Vorlage `wissen-vertreter-der-benutzer.md` zählt dabei nicht. Sonst frage nach und tue sonst nichts.
 - Die Wissens-Datei dieser Benutzergruppe. Fehlt sie, frage die Person, ob der Workshop ohne sie laufen soll, weil der Vertreter der Benutzer ohne sie wenig über den Alltag sagen kann.
 
@@ -67,7 +67,7 @@ Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Fe
 
 ## 3. Workshop führen
 
-1. **Team starten:** Starte ein Team mit fünf Teammitgliedern: Product Owner, Vertreter der Benutzer, Fachexperte, Data Analyst, Entwickler. Die Teammitglieder kennen dieses Gespräch nicht. Sage deshalb jedem beim Start:
+1. **Team starten:** Starte ein Team mit sechs Teammitgliedern: Product Owner, Vertreter der Benutzer, UX Designer, Fachexperte, Data Analyst, Entwickler. Die Teammitglieder kennen dieses Gespräch nicht. Sage deshalb jedem beim Start:
    - welche Rolle es hat und dass es zuerst seine Datei unter `docs/rollen/` liest und danach `docs/idee.md`
    - nur dem Vertreter der Benutzer: für welche Benutzergruppe er spricht und dass er zusätzlich ihre Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md` liest, nicht die leere Vorlage
    - dass das Whiteboard `docs/whiteboard/whiteboard.md` ist, dass es dieses nur liest und keine Datei schreibt

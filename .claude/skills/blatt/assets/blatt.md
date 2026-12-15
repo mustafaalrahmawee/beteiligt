@@ -19,11 +19,13 @@ Kopf = Kontext.
 ## Ablauf
 
 1. <Wer> <tut …>
-2. Das System <tut …>
+2. Das System <tut …> und nennt <dem Akteur, was er beim Erfolg erfährt>.
 
 ## Fälle
 
-- 2a · Falls <was bei Schritt 2 schiefgeht>, dann antwortet das System mit <Statuscode> | [En].
+- 2a · Falls <was bei Schritt 2 schiefgeht>, dann antwortet das System mit <Statuscode> | [En]; <der Akteur> erfährt, <was los ist, woran es liegt, was er jetzt tun kann>.
+
+<!-- Was nur eine Oberfläche erfüllen kann (z. B. wo etwas steht oder wie es aussieht), gehört nicht ins Blatt. -->
 
 ## Regeln
 

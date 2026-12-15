@@ -43,7 +43,7 @@ Der Ablauf gilt für ein Backend mit REST-API. Eine Oberfläche gehört nicht da
 |---|---|---|
 | Person | der Mensch | schreibt oder prüft `docs/idee.md` und die Wissens-Dateien, startet die Workshops, entscheidet, was auf dem Whiteboard als Widerspruch oder als offen steht, bestätigt die Use-Case-Liste, wählt bei Entscheidungen, liest Code und Funde, ruft die Skills auf, nimmt ab, committet |
 | Analyst | wer einen Workshop leitet | stellt den anderen Rollen im Workshop Fragen, hält ihre Antworten auf dem Whiteboard fest und zeigt, worin sie einig sind, wo sie sich widersprechen und was offen bleibt; schreibt danach aus dem, was die Person entschieden hat, die Use-Case-Liste oder das Blatt |
-| Product Owner, Vertreter der Benutzer, Fachexperte, Data Analyst, Entwickler | die Teammitglieder im Workshop | antworten dem Analysten aus ihrer Rolle und lesen das Whiteboard; jede Rolle ist in einer Datei unter `docs/rollen/` beschrieben |
+| Product Owner, Vertreter der Benutzer, UX Designer, Fachexperte, Data Analyst, Entwickler | die Teammitglieder im Workshop | antworten dem Analysten aus ihrer Rolle und lesen das Whiteboard; jede Rolle ist in einer Datei unter `docs/rollen/` beschrieben |
 | Bauer | wer `bauen` ausführt | setzt einen Schritt um oder behebt Funde |
 | Prüfer | wer `pruefen` ausführt | prüft den Code gegen das Blatt, schreibt und führt Tests aus, meldet Funde |
 
@@ -54,7 +54,7 @@ Wer welche Rolle hat, ist unbekannt und unerheblich. Beurteile Arbeit nur gegen 
 | Datei | Inhalt |
 |---|---|
 | `docs/idee.md` | der Ausgangspunkt: Idee, Anlass, Benutzergruppen, Regeln im Fach, Begriffe, was feststeht |
-| `docs/rollen/` | die sechs Rollen im Workshop, eine Datei pro Rolle |
+| `docs/rollen/` | die sieben Rollen im Workshop, eine Datei pro Rolle |
 | `docs/rollen/wissen-bauaufsicht.md` | der Alltag der Benutzergruppe Bauaufsicht; nur der Vertreter der Benutzer liest sie. `wissen-vertreter-der-benutzer.md` ist die leere Vorlage dafür |
 | `docs/whiteboard/whiteboard.md` | das Haupt-Whiteboard, das Whiteboard des breiten Workshops: die Fragen, die Antworten der Rollen, worin sie einig sind, wo sie sich widersprechen, was offen bleibt |
 | `docs/whiteboard/ucNN-<slug>.md` | das Whiteboard des kleinen Workshops zu einem Use Case, in derselben Form; es heißt wie das Blatt dieses Use Case |
@@ -67,7 +67,7 @@ Wer welche Rolle hat, ist unbekannt und unerheblich. Beurteile Arbeit nur gegen 
 
 ### Die Workshops
 
-Einen Workshop leitet der Analyst. Product Owner, Vertreter der Benutzer, Fachexperte, Data Analyst und Entwickler sind die Teammitglieder.
+Einen Workshop leitet der Analyst. Product Owner, Vertreter der Benutzer, UX Designer, Fachexperte, Data Analyst und Entwickler sind die Teammitglieder.
 
 | | Breiter Workshop | Kleiner Workshop |
 |---|---|---|
@@ -79,7 +79,7 @@ Einen Workshop leitet der Analyst. Product Owner, Vertreter der Benutzer, Fachex
 
 Für beide gilt:
 
-- **Was jede Rolle liest:** zuerst ihre Datei unter `docs/rollen/`, danach `docs/idee.md`. Der Vertreter der Benutzer liest zusätzlich die Wissens-Datei seiner Benutzergruppe; die anderen Rollen lesen sie nicht. Im kleinen Workshop lesen alle dazu die Zeile des Use Case und das Regel-Register in `docs/use-cases/use-cases.md`.
+- **Was jede Rolle liest:** zuerst ihre Datei unter `docs/rollen/`, danach `docs/idee.md`. Der Vertreter der Benutzer liest zusätzlich die Wissens-Datei seiner Benutzergruppe; die anderen Rollen lesen sie nicht. Im kleinen Workshop lesen alle dazu in `docs/use-cases/use-cases.md` die Zeile des Use Case, die Tabelle „Aufgaben ohne Use Case“ und das Regel-Register. Was dort entschieden ist, macht keine Rolle neu auf.
 - **Die Whiteboards:** Jeder Workshop hat sein eigenes Whiteboard im Ordner `docs/whiteboard/`. Das Haupt-Whiteboard `whiteboard.md` gehört dem breiten Workshop. Der kleine Workshop zu einem Use Case schreibt in `ucNN-<slug>.md`; die Datei heißt wie das Blatt dieses Use Case. Nur der Analyst schreibt und ändert die Whiteboards. Die Teammitglieder lesen das Whiteboard ihres Workshops und schreiben keine Datei. Ein neuer Workshop beginnt erst, wenn aus dem Whiteboard des vorigen die Liste oder das Blatt entstanden ist. Läuft ein Workshop noch einmal, beginnt der Analyst nur dessen Whiteboard neu; die anderen bleiben, wie sie sind. Was im Haupt-Whiteboard für den kleinen Workshop vorgemerkt ist, übernimmt der Analyst in das Whiteboard des Use Case, zu dem es gehört.
 - **Die Fragen:** Der Analyst schreibt zuerst seine Fragen auf das Whiteboard, höchstens fünf. Jede Frage stellt er jedem Teammitglied einzeln. Er hält die Antworten fest und zeigt, worin die Rollen einig sind, wo sie sich widersprechen und was offen bleibt. Danach liest jedes Teammitglied das Whiteboard und sagt ihm, was es anders sieht.
 - **Das Ende:** Zu jeder Frage gibt es höchstens zwei Runden. Bleibt danach ein Widerspruch, steht er als „Widerspruch, entscheidet die Person“ auf dem Whiteboard. Kann keine Rolle eine Frage beantworten, steht sie als „Offen, klärt die Person“ dort; niemand rät. Der Workshop endet, wenn jede Frage dran war.
@@ -132,7 +132,7 @@ Gruppe sagt später etwas anderes → kleiner Workshop zu diesem Use Case → An
 | Rolle | darf schreiben | darf nicht schreiben |
 |---|---|---|
 | Analyst | die Whiteboards unter `docs/whiteboard/`; nach dem breiten Workshop in `use-cases.md` die Überschrift, neue Zeilen in der Liste „Use Cases“, die Spalte „Aus“ in Zeilen mit 💡, die Tabelle „Aufgaben ohne Use Case“ und, nur auf Anweisung der Person, andere Änderungen an Zeilen mit 💡; nach dem kleinen Workshop das neue Blatt, in `use-cases.md` den Status dieses Use Case und neue Zeilen im Regel-Register, „Ersetzt durch“ nur auf Anweisung der Person; bei einer Ersetzung in bestehenden Blättern nur Regel-Zeile, Schritt-Status `offen`, Kopf-Status, neue Zeilen unter „Offene Punkte“; beim Vergleichen eines bestehenden Blatts nur neue Zeilen unter „Offene Punkte“; beim Ändern danach nur die Stellen, die ein Punkt mit Wahl der Person nennt, dazu „Eingearbeitet“, Schritt-Status `offen` und Kopf-Status | Code, Tests, Prüfung; `docs/idee.md`, die Wissens-Dateien und die Dateien unter `docs/rollen/`; in `use-cases.md` die Spalte „Code“ |
-| Product Owner, Vertreter der Benutzer, Fachexperte, Data Analyst, Entwickler | – | jede Datei |
+| Product Owner, Vertreter der Benutzer, UX Designer, Fachexperte, Data Analyst, Entwickler | – | jede Datei |
 | Bauer | Anwendungscode; im Blatt nur Kopf-Status, Schritt-Status `gebaut`, neue Zeilen unter „Offene Punkte“; in `use-cases.md` nur die Spalte „Code“ seines Use Case; in der Prüfung nur die Felder „Behoben“ | Tests, Anforderungen im Blatt, „Bestätigt“ |
 | Prüfer | Tests; die Prüfungsdatei des Schritts außer „Behoben“; im Blatt nur Schritt-Status, Kopf-Status, neue Zeilen unter „Offene Punkte“ | Anwendungscode, Anforderungen im Blatt, „Behoben“ |
 | Person | alle Felder „Wahl (Person)“ (dabei die Zeilen nicht gewählter Vorschläge löschen und die Markierungen `[En]` ersetzen), „Durchlauf (Person)“, Kopf-Status `Entschieden` und `fertig`, ✅ in `use-cases.md`; `docs/idee.md` und die Wissens-Dateien; jede Änderung an Zeilen und Reihenfolge der Use-Case-Liste | – |

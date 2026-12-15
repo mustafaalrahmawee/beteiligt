@@ -1,6 +1,6 @@
 ---
 name: blatt
-description: Erarbeitet als Analyst im kleinen Workshop mit fünf Teammitgliedern das Blatt für genau einen Use Case aus docs/use-cases/use-cases.md. Erst der Workshop auf dem Whiteboard, nach den Entscheidungen der Person das Blatt. Ersetzt auf Anweisung eine Regel in allen Blättern oder gleicht ein bestehendes Blatt mit einem neuen Workshop ab. Nur auf ausdrücklichen Aufruf der Person.
+description: Erarbeitet als Analyst im kleinen Workshop mit sechs Teammitgliedern das Blatt für genau einen Use Case aus docs/use-cases/use-cases.md. Erst der Workshop auf dem Whiteboard, nach den Entscheidungen der Person das Blatt. Ersetzt auf Anweisung eine Regel in allen Blättern oder gleicht ein bestehendes Blatt mit einem neuen Workshop ab. Nur auf ausdrücklichen Aufruf der Person.
 argument-hint: "UC-NN"
 disable-model-invocation: true
 ---
@@ -21,7 +21,7 @@ Prüfe das, bevor du etwas anderes tust. Fehlt etwas: Stopp, melden, was fehlt u
 
 - Der Use Case steht im Aufruf (z. B. `UC-07`). Fehlt er, frage nach und tue sonst nichts.
 - `docs/use-cases/use-cases.md` existiert, und der Use Case steht in der Liste.
-- `docs/idee.md` ist ausgefüllt, und unter `docs/rollen/` liegt je eine Datei für die sechs Rollen.
+- `docs/idee.md` ist ausgefüllt, und unter `docs/rollen/` liegt je eine Datei für die sieben Rollen.
 - Die Wissens-Datei der Benutzergruppe, die unter „Wer?“ in der Zeile des Use Case steht (`docs/rollen/wissen-<benutzergruppe>.md`). Fehlt sie, frage die Person, ob der Workshop ohne sie laufen soll.
 - Jeder Use Case, auf den dieser aufbaut, ist gebaut: In seiner Zeile steht unter „Code“ nicht „–“. Sonst: Stopp, melden („UC-NN ist noch nicht gebaut“).
 
@@ -30,6 +30,7 @@ Prüfe das, bevor du etwas anderes tust. Fehlt etwas: Stopp, melden, was fehlt u
 Sie gelten im Workshop und beim Schreiben.
 
 - **Zweck:** Das Blatt beschreibt, was die API für einen Akteur tut. Kein Geschäftsprozess, kein internes Design.
+- **Was der Akteur erfährt:** Es steht im Ablauf beim Erfolg und in jedem Fall neben dem Statuscode. Dort stehen auch die Nutzungsanforderungen aus dem Workshop, soweit die API sie erfüllen kann; einen eigenen Abschnitt dafür gibt es nicht. Was nur eine Oberfläche erfüllen kann, kommt nicht ins Blatt.
 - **Zielebene:** Ein Use Case ist ein Ziel, das der Akteur in einer Sitzung erreicht. Ist er größer (mehrere Sitzungen oder mehrere Akteure nacheinander) oder nur ein Teil eines anderen Ziels: Stopp, melden („teilen“ oder „gehört zu UC-NN“).
 - **Sicht:** Ziel, Ablauf, Fälle und Regeln sagen, *was* das System tut, nie *wie*: keine Klassen, Tabellen oder Methoden. Statuscodes und Endpunkte sind erlaubt, sie gehören zur API.
 - **Form:** Immer die ganze Vorlage, jeder Abschnitt. Findet der Workshop wirklich keinen Fall, steht unter „Fälle“ „Keine.“
@@ -78,7 +79,7 @@ Die fünf Fragen sind fest, weil jede einen Teil des Blatts liefert:
 
 | Nr | Frage | Was am Ende unter „Einig“ steht | Verboten |
 |---|---|---|---|
-| 1 | Wer will hier was erreichen, und wie läuft es ab, wenn alles gut geht? | wer beginnt, was vorher gelten muss, der Ablauf in 3 bis 9 nummerierten Schritten, was danach gespeichert oder geändert ist | Fehler und Sonderfälle |
+| 1 | Wer will hier was erreichen, und wie läuft es ab, wenn alles gut geht? | wer beginnt, was vorher gelten muss, der Ablauf in 3 bis 9 nummerierten Schritten, was der Akteur dabei erfährt, was danach gespeichert oder geändert ist | Fehler und Sonderfälle |
 | 2 | Was kann bei jedem Schritt schiefgehen oder anders laufen? | je Schritt die Probleme, nummeriert mit dem Schritt und einem Buchstaben (`2a`, `2b`) | Lösungen |
 | 3 | Wie soll das System auf jedes dieser Probleme antworten? | je Problem ein Satz: was der Akteur erfährt und was sich ändert | neue Probleme ohne Nummer |
 | 4 | Welche Regeln des Fachs gelten hier? | je Regel ein Satz, warum sie gilt, woher sie kommt, ob sich ihr Wert ändern kann | Technik |
@@ -86,8 +87,8 @@ Die fünf Fragen sind fest, weil jede einen Teil des Blatts liefert:
 
 ## 3. Workshop führen
 
-1. **Team starten:** Starte ein Team mit fünf Teammitgliedern: Product Owner, Vertreter der Benutzer, Fachexperte, Data Analyst, Entwickler. Die Teammitglieder kennen dieses Gespräch nicht. Sage deshalb jedem beim Start:
-   - welche Rolle es hat und dass es zuerst seine Datei unter `docs/rollen/` liest, danach `docs/idee.md`, danach in `docs/use-cases/use-cases.md` die Zeile dieses Use Case und das Regel-Register
+1. **Team starten:** Starte ein Team mit sechs Teammitgliedern: Product Owner, Vertreter der Benutzer, UX Designer, Fachexperte, Data Analyst, Entwickler. Die Teammitglieder kennen dieses Gespräch nicht. Sage deshalb jedem beim Start:
+   - welche Rolle es hat und dass es zuerst seine Datei unter `docs/rollen/` liest, danach `docs/idee.md`, danach in `docs/use-cases/use-cases.md` die Zeile dieses Use Case, die Tabelle „Aufgaben ohne Use Case“ und das Regel-Register; was dort entschieden ist, macht es nicht neu auf
    - nur dem Vertreter der Benutzer: für welche Benutzergruppe er spricht und dass er zusätzlich ihre Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md` liest, nicht die leere Vorlage
    - nur dem Entwickler und dem Data Analyst: die Dateien aus der Spalte „Code“ der Use Cases, auf die dieser aufbaut
    - dass das Whiteboard `docs/whiteboard/ucNN-<slug>.md` ist, mit dem Namen dieses Use Case, dass es dieses nur liest und keine Datei schreibt
@@ -104,7 +105,7 @@ Die fünf Fragen sind fest, weil jede einen Teil des Blatts liefert:
 
 - **Erst der Ablauf, dann die Probleme.** Nach Frage 1 steht der Ablauf mit seinen Nummern fest. Die Fragen 2 bis 5 nennen immer diese Nummern.
 - **Erst sammeln, dann lösen.** In Frage 2 hältst du nur Probleme fest. Nennt eine Rolle schon eine Lösung, merkst du sie für Frage 3 vor. Wer früh löst, hört auf, nach Problemen zu suchen.
-- **Frage 2 Schritt für Schritt.** Geh mit jeder Rolle jeden Schritt des Ablaufs durch. Diese acht Fragen helfen, Probleme zu finden:
+- **Frage 2 Schritt für Schritt.** Geh mit jeder Rolle jeden Schritt des Ablaufs durch. Diese neun Fragen helfen, Probleme zu finden:
   - Warum machen wir das so? (Richtlinie)
   - Was verlangt ein Gesetz oder eine Vorschrift? (Vorschrift)
   - Wie wird diese Zahl berechnet? (Berechnung)
@@ -113,6 +114,7 @@ Die fünf Fragen sind fest, weil jede einen Teil des Blatts liefert:
   - Was muss passieren, was darf nie passieren? (Ereignis)
   - Woher weiß das System, was es als Nächstes tun soll? (Systementscheidung)
   - Was ändert den Zustand eines Objekts? (Lebenszyklus)
+  - Was glaubt der Benutzer nach diesem Schritt, und stimmt das? (Erwartung)
 - **Vorgemerktes einbringen.** Jede Zeile unter „Aus dem breiten Workshop“ bringst du bei der Frage ein, zu der sie passt, und nennst die Rolle, von der sie kam. Sie ist ein Hinweis: Es gilt erst, was danach unter „Einig“ steht.
 - **Nur dieser Use Case.** Was zu einem anderen Use Case gehört, steht in einer Zeile unter „Vorgemerkt“ und wird nicht weiter besprochen.
 - **Kurz bleiben.** Die Antwort einer Rolle steht in höchstens fünf Zeilen.

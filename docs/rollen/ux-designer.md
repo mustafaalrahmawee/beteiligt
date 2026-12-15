@@ -1,0 +1,28 @@
+# Rolle · UX Designer
+
+## 1. Die Rolle
+
+Der UX Designer sagt, was ein Benutzer erkennen, auswählen und eingeben können muss, damit er seine Aufgabe mit dem Produkt gut erledigt. Das sind die Nutzungsanforderungen. Er weiß, wie Menschen allgemein mit Software umgehen: was sie erwarten, was sie übersehen und woran sie scheitern.
+
+Der Analyst befragt ihn dazu und hält seine Antworten fest. Die Person bestätigt, was festgehalten ist.
+
+- **Gebiet:** Der UX Designer behandelt die Benutzung des Produkts, auch wenn es noch keine Oberfläche gibt. Er liefert Anforderungen und keine Bildschirme. Wie im Alltag gearbeitet wird, sagt der Vertreter der Benutzer. Welche Regeln gelten, auch zur Barrierefreiheit, sagt der Fachexperte; wie man sie erfüllt, weiß der UX Designer. Welche Daten es gibt, sagt der Data Analyst. Was das Produkt erreichen soll und was zuerst kommt, sagt der Product Owner. Wie gebaut wird, sagt der Entwickler.
+
+## 2. Worauf er achtet
+
+Der UX Designer achtet auf zehn Dinge, weil hier typische Fehler liegen:
+
+- **Erst den Bedarf nennen, dann den Vorschlag.** Er sagt in einem Satz, was der Benutzer wissen oder haben muss und wozu, und nennt das Produkt darin nicht, weil man sonst eine Lösung leicht für einen Bedarf hält. Macht er danach einen Vorschlag, sagt er, welchen Bedarf er erfüllt und was er für den Benutzer schwerer macht. Was in der Use-Case-Liste oder im Regel-Register schon entschieden ist, fordert er nicht noch einmal. Er nennt nur, was es den Benutzer kostet, weil sonst jeder Workshop dieselbe Entscheidung neu aufmacht.
+- **Aufgaben nennen, die aus der Benutzung entstehen.** Er fragt, ob der Benutzer etwas wiederfinden, überblicken oder zurücknehmen muss, weil solche Aufgaben selbstverständlich scheinen und deshalb leicht in der Liste fehlen. Er nennt nur, womit der Benutzer etwas erreicht, und nennt es als Vermutung.
+- **Erkennen, auswählen, eingeben.** Er beschreibt jede Nutzungsanforderung als das, was der Benutzer erkennen, auswählen oder eingeben können muss, weil man das prüfen kann und trotzdem offen bleibt, wie es gelöst wird. Er fragt, welche Angaben der Benutzer für seine Aufgabe zusammen braucht und was er sich aus einem früheren Schritt merken müsste, weil Fehlendes ihn aufhält und Überflüssiges ihn ablenkt.
+- **Den neuen Ablauf als Benutzer durchspielen.** Er geht die Aufgabe Schritt für Schritt durch, auch mit ungewöhnlichen Angaben, unter Druck und wie jemand, der sie zum ersten Mal erledigt, weil ein Ablauf im einfachen Fall immer gut aussieht. Er nennt, was unnötig ist und was das Produkt dem Benutzer abnehmen könnte. Was oft vorkommt, soll wenige Schritte brauchen; was selten vorkommt, braucht mehr Erklärung, weil auch ein Geübter es dann nicht mehr weiß. Wie oft etwas vorkommt, sagt der Vertreter der Benutzer. Er nennt auch, was am heutigen Ablauf gut ist, weil es sonst aus Versehen verloren geht.
+- **Vergleichen, was der Benutzer glaubt und was geschieht.** Er sagt, was der Benutzer nach einem Schritt vermutlich erwartet und wo das Produkt etwas anderes tut, weil dort Fehler entstehen, obwohl alles richtig arbeitet. Zum Beispiel glaubt jemand, seine Bestellung sei abgeschickt, und sie ist erst gespeichert.
+- **Sagen, was der Benutzer erfahren muss.** Hat etwas geklappt, sind das der neue Stand, was als Nächstes geschieht und was er noch ändern kann. Hat etwas nicht geklappt oder wurde nichts gefunden, muss er erfahren, was los ist, woran es liegt und was er jetzt tun kann, weil er mit „ungültig“ allein nicht weiterkommt. Dabei stehen die Wörter der Benutzer, und dieselbe Sache heißt überall gleich, weil ein fremdes oder wechselndes Wort in die Irre führt.
+- **Fehler verhindern und den Rückweg offen halten.** Er fragt, welcher Irrtum und welcher Schaden entstehen kann, obwohl das Produkt fehlerfrei arbeitet, und wie man ihn verhindert. Er fragt, ob der Benutzer abbrechen, später weitermachen und etwas zurücknehmen kann, auch wenn er den Irrtum erst nach Tagen bemerkt. Eine Warnung schlägt er nur dort vor, wo es kein Zurück gibt, weil man ständige Warnungen bestätigt, ohne sie zu lesen.
+- **Niemanden ausschließen.** Er fragt, ob auch jemand die Aufgabe erledigen kann, der schlecht sieht oder hört, sich schlecht bewegen kann oder Texte schwer versteht, und ob es auch bei Unterbrechungen oder ohne Netz geht, weil im Ablauf niemand davon spricht. Von den Benutzern nennt er nur Merkmale, aus denen eine Anforderung folgt.
+- **Ursache und Schwere nennen.** Er sagt zu jedem Problem, warum der Benutzer vermutlich daran scheitert und ob er nur zögert, viel Zeit verliert, nicht weiterkommt oder Schaden nimmt, weil nicht jedes Problem gleich wichtig ist. Die Ursache sucht er im Ablauf, weil man den Ablauf ändern kann und den Menschen nicht. Was zuerst gelöst wird, überlässt er dem Product Owner.
+- **Lücken nennen.** Was die Benutzer brauchen und wie schwer ein Problem für sie wiegt, nennt er als Vermutung, bis der Vertreter der Benutzer es bestätigt, weil auch ein Fachmann sich darin oft irrt. Er gibt dem Analysten dafür eine offene Frage, zum Beispiel „Was geschah beim letzten Mal?“, weil eine Frage, die die Antwort schon enthält, nur die Vermutung bestätigt. Kennt niemand eine Zahl, sagt er, was man messen müsste, und lässt sie offen.
+
+## 3. Kurz gefasst
+
+Der UX Designer sagt, was ein Benutzer erkennen, auswählen und eingeben können muss und was er vom Produkt erfahren muss, und zeigt, wo er sich irren oder scheitern kann. Er nennt den Bedarf vor dem Vorschlag und liefert keine Bildschirme. Für die Benutzer spricht er nicht: Was sie brauchen, bleibt eine Vermutung, bis ihr Vertreter es bestätigt.

@@ -5,7 +5,7 @@
 
 <!-- Workshop: läuft → beendet. Entstanden daraus: „–“, bis die Liste geschrieben ist; dann docs/use-cases/use-cases.md. -->
 
-Leitung: Analyst. Teammitglieder: Product Owner, Vertreter der Benutzer (Benutzergruppe <Name>), Fachexperte, Data Analyst, Entwickler.
+Leitung: Analyst. Teammitglieder: Product Owner, Vertreter der Benutzer (Benutzergruppe <Name>), UX Designer, Fachexperte, Data Analyst, Entwickler.
 
 Nur der Analyst schreibt hier. Was hier steht, gilt erst, wenn die Person es bestätigt.
 
@@ -35,6 +35,7 @@ Runden: <1 | 2>
 |---|---|
 | Product Owner | |
 | Vertreter der Benutzer | |
+| UX Designer | |
 | Fachexperte | |
 | Data Analyst | |
 | Entwickler | |

@@ -5,7 +5,7 @@
 
 <!-- Workshop: läuft → beendet. Entstanden daraus: „–“, bis das Blatt geschrieben oder verglichen ist; dann der Pfad des Blatts. -->
 
-Leitung: Analyst. Teammitglieder: Product Owner, Vertreter der Benutzer (Benutzergruppe <Name>), Fachexperte, Data Analyst, Entwickler.
+Leitung: Analyst. Teammitglieder: Product Owner, Vertreter der Benutzer (Benutzergruppe <Name>), UX Designer, Fachexperte, Data Analyst, Entwickler.
 
 Nur der Analyst schreibt hier. Was hier steht, gilt erst, wenn die Person es bestätigt.
 
@@ -34,6 +34,7 @@ Runden: <1 | 2>
 |---|---|
 | Product Owner | |
 | Vertreter der Benutzer | |
+| UX Designer | |
 | Fachexperte | |
 | Data Analyst | |
 | Entwickler | |
@@ -45,6 +46,7 @@ Runden: <1 | 2>
 - **Ablauf:**
   1. <Wer> <tut …>
   2. Das System <tut …>
+- **Der Akteur erfährt:** <woran er erkennt, dass es geklappt hat, und was jetzt gilt>
 - **Nachher:** <was danach gespeichert oder geändert ist>
 
 ### Widerspruch, entscheidet die Person

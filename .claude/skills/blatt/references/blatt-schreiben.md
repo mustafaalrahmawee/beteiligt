@@ -44,13 +44,15 @@ Unter „Wer“ steht, was die Zeile des Use Case unter „Wer?“ nennt; mehrer
 
 3 bis 9 Schritte, mit den Nummern vom Whiteboard. Jeder Satz beginnt mit dem Akteur oder „Das System“. Der Akteur heißt im Ablauf und in den Fällen wie seine Gruppe. Stehen unter „Wer“ mehrere Gruppen, heißt er „Der Akteur“, und gemeint ist jede dieser Gruppen für sich.
 
+Zu jedem Endpunkt gibt es im Ablauf einen Satz, der sagt, was der Akteur beim Erfolg erfährt, so wie es unter „Einig“ steht: was jetzt gilt, was als Nächstes geschieht, was er noch ändern kann.
+
 Mehrere Gruppen unter „Wer“ heißt: Jede kann den ganzen Ablauf allein ausführen. Gilt etwas nur für eine von ihnen (ein Recht, eine Grenze), ist das eine Regel mit einem Fall, kein zweiter Ablauf. Handeln die Gruppen nacheinander, statt jede für sich: Stopp, melden („teilen“).
 
 ### Fälle
 
-Pro Problem aus Frage 2 die Reaktion aus Frage 3, als ein Satz: „<Nr> · Falls …, dann antwortet das System mit <Statuscode>.“ Die Nummer bleibt die vom Whiteboard (`2a`, `2b`). Ändert sich im Datenbestand etwas anderes als unter „Bei Fehler“, nenne es im selben Satz.
+Pro Problem aus Frage 2 die Reaktion aus Frage 3, als ein Satz: „<Nr> · Falls …, dann antwortet das System mit <Statuscode>; <der Akteur> erfährt, …“. Was er erfährt, übernimmst du so genau, wie es unter „Einig“ steht: was los ist, woran es liegt, was er jetzt tun kann. Soll er den Grund nicht erfahren, z. B. damit niemand Konten erraten kann, steht auch das im Satz. Du legst den Inhalt fest, nicht den Wortlaut der Meldung. Die Nummer bleibt die vom Whiteboard (`2a`, `2b`). Ändert sich im Datenbestand etwas anderes als unter „Bei Fehler“, nenne es im selben Satz.
 
-Die Statuscodes folgen den vorhandenen Endpunkten. Gibt es noch keine, gilt „Noch kein Muster“ aus `AGENTS.md`: eine Entscheidung mit Vorschlägen. Gleichen sich mindestens drei Fälle (z. B. Eingabeprüfungen), darfst du sie als Tabelle schreiben: `| Nr | Falls … | dann antwortet das System mit |`; die Nummern bleiben gleich.
+Die Statuscodes folgen den vorhandenen Endpunkten. Gibt es noch keine, gilt „Noch kein Muster“ aus `AGENTS.md`: eine Entscheidung mit Vorschlägen. Gleichen sich mindestens drei Fälle (z. B. Eingabeprüfungen), darfst du sie als Tabelle schreiben: `| Nr | Falls … | dann antwortet das System mit | der Akteur erfährt |`; die Nummern bleiben gleich.
 
 ### Regeln
 
@@ -136,7 +138,9 @@ Das Prüfskript läuft zuerst (siehe Schritt 6 in `SKILL.md`). Was es nicht prü
 - Unter „Wer“ stehen genau die Gruppen aus der Zeile des Use Case, und jede steht in `docs/idee.md`; Ziel ist ein Satz; Nachher und Bei Fehler sind ausgefüllt.
 - Bei mehreren Gruppen unter „Wer“ beginnt kein Satz im Ablauf mit dem Namen nur einer Gruppe.
 - Ziel, Ablauf, Fälle und Regeln nennen keine Klassen, Tabellen oder Methoden.
-- Jeder Fall nennt einen Statuscode und steht bei genau einem Schritt.
+- Jeder Fall nennt einen Statuscode und was der Akteur erfährt, und er steht bei genau einem Schritt.
+- Zu jedem Endpunkt steht im Ablauf, was der Akteur beim Erfolg erfährt.
+- Kein Satz verlangt etwas, das nur eine Oberfläche erfüllen kann.
 - Jeder Schritt ist genau ein Endpunkt mit Erfolgs-Statuscode.
 - Jede Regel ist im Blatt sichtbar: in einem Fall, einem Satz im Ablauf oder in „Nachher“.
 - Jede Regel ist eine Aussage, ohne Technik; ein Entwickler versteht sie beim ersten Lesen.
