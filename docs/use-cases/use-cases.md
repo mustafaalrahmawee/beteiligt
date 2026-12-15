@@ -13,7 +13,7 @@ Status: 💡 Idee · 📄 Blatt (setzt der Analyst) · ✅ fertig (setzt die Per
 
 | Nr | Use Case | Wer? | Ziel | Aus | Code | Status |
 |---|---|---|---|---|---|---|
-| UC-01 | Am Produkt anmelden | Bauaufsicht, Entwurfsverfasser, Fachstelle, Administration | Das Produkt weiß, wer arbeitet, und zeigt ihm nur das Seine. | Entwickler | – | 💡 |
+| UC-01 | Am Produkt anmelden | Bauaufsicht, Entwurfsverfasser, Fachstelle, Administration | Das Produkt weiß, wer arbeitet, und zeigt ihm nur das Seine. | Entwickler | – | 📄 |
 | UC-02 | Verfahren anlegen | Bauaufsicht | Antrag und erste Fassung sind erfasst, dem Entwurfsverfasser zugeordnet und lassen sich wiederfinden und ansehen. | Product Owner, Vertreter der Benutzer (Bauaufsicht, Entwurfsverfasser, Fachstelle), UX Designer, Fachexperte, Data Analyst, Entwickler | – | 💡 |
 | UC-03 | Vollständigkeit prüfen | Bauaufsicht | Es steht fest, ob der Antrag vollständig ist. | Product Owner, Vertreter der Benutzer (Bauaufsicht), UX Designer, Fachexperte, Data Analyst, Entwickler | – | 💡 |
 | UC-04 | Fachstellen beteiligen | Bauaufsicht | Jede nötige Fachstelle hat Fassung und Frist. | Product Owner, Vertreter der Benutzer (Bauaufsicht), UX Designer, Fachexperte, Data Analyst, Entwickler | – | 💡 |
@@ -31,6 +31,7 @@ Status: 💡 Idee · 📄 Blatt (setzt der Analyst) · ✅ fertig (setzt die Per
 | UC-16 | Verfahren ohne Bescheid beenden | Bauaufsicht | Das Verfahren ist abgeschlossen, offene Beteiligungen sind beendet. | Product Owner, Vertreter der Benutzer (Bauaufsicht), UX Designer, Fachexperte, Data Analyst, Entwickler | – | 💡 |
 | UC-17 | Fachstellen verwalten | Administration | Jede Fachstelle ist wählbar. | Product Owner, Vertreter der Benutzer (Bauaufsicht, Entwurfsverfasser, Fachstelle), UX Designer, Fachexperte, Data Analyst, Entwickler | – | 💡 |
 | UC-18 | Konten und Rollen verwalten | Administration | Jede Gruppe kann arbeiten. | Product Owner, Vertreter der Benutzer (Bauaufsicht, Entwurfsverfasser, Fachstelle), UX Designer, Fachexperte, Data Analyst, Entwickler | – | 💡 |
+| UC-29 | Eigenes Passwort ändern | Bauaufsicht, Entwurfsverfasser, Fachstelle, Administration | Nur er selbst kennt sein Passwort. | Person | – | 💡 |
 | UC-19 | Beteiligung zurücknehmen | Bauaufsicht | Die Fachstelle weiß, dass keine Stellungnahme mehr nötig ist, und prüft nicht umsonst. | Vertreter der Benutzer (Bauaufsicht, Fachstelle), UX Designer, Data Analyst | – | 💡 |
 | UC-20 | Abgegebene Stellungnahme berichtigen | Fachstelle | Die falsche Auflage gilt nicht mehr. | Vertreter der Benutzer (Fachstelle), UX Designer | – | 💡 |
 | UC-21 | Erteilten Bescheid ändern | Bauaufsicht | Die Auflagen passen wieder zu den Bauvorlagen. | Vertreter der Benutzer (Bauaufsicht), UX Designer | – | 💡 |
@@ -65,3 +66,20 @@ die Tabelle selbst nach dem Register unter einer Überschrift „### BR-NNN · <
 
 | ID | Regel | Warum | Herkunft | Kann sich ändern | Ersetzt durch |
 |---|---|---|---|---|---|
+| BR-001 | Nur wer gültig angemeldet ist, darf im Produkt etwas sehen oder ändern. | Sonst steht nicht fest, was jemand sehen und ändern darf. | Workshop (Fachexperte, Bauaufsicht, Entwurfsverfasser, Entwickler) | nein | – |
+| BR-002 | Jede Person darf nur mit ihrem eigenen Konto arbeiten. | Nur dann steht fest, wer gearbeitet hat. | Workshop (alle Vertreter der Benutzer, Product Owner, Fachexperte, Data Analyst) | nein | – |
+| BR-003 | Jedes Konto hat genau eine Rolle. | An der Rolle hängt, welche Verfahren jemand sieht. | Person | nein | – |
+| BR-004 | Jedes Konto mit der Rolle Fachstelle gehört zu genau einer Fachstelle. | An der Fachstelle hängt, welche Verfahren jemand sieht. | Workshop (Fachexperte, Product Owner, Fachstelle, Data Analyst, Entwickler) | nein | – |
+| BR-005 | Nur ein Konto mit der Rolle Fachstelle darf zu einer Fachstelle gehören. | An Rolle und Fachstelle hängt, welche Verfahren jemand sieht. | Workshop (Fachexperte, Product Owner, Fachstelle, Data Analyst, Entwickler) | nein | – |
+| BR-006 | Jede E-Mail-Adresse gehört zu höchstens einem Konto. | Sonst ist unklar, welches Konto gemeint ist. | Workshop (Data Analyst, Entwickler) | nein | – |
+| BR-007 | Groß- und Kleinschreibung und Leerzeichen am Rand machen bei einer E-Mail-Adresse keinen Unterschied. | Sonst ist unklar, welches Konto gemeint ist. | Workshop (Data Analyst, Entwickler) | nein | – |
+| BR-008 | Für jede Person gelten immer die Rolle und die Fachstelle, die gerade an ihrem Konto stehen. | Wer die Stelle wechselt, darf die alten Rechte nicht behalten. | Workshop (Fachexperte, Product Owner, Data Analyst, Entwickler) | nein | – |
+| BR-009 | Mit einem gesperrten Konto darf niemand arbeiten. | Wer gegangen ist, darf nichts mehr sehen. | Workshop (Bauaufsicht, Fachstelle, Administration, Product Owner, Fachexperte, Data Analyst, Entwickler) | nein | – |
+| BR-010 | Wenn seit dem fünften falschen Versuch hintereinander mit einer E-Mail-Adresse weniger als 15 Minuten vergangen sind, dann ist das Anmelden mit dieser E-Mail-Adresse gesperrt. | Niemand soll Passwörter durchprobieren können. | Person | ja | – |
+| BR-011 | Wenn seit dem letzten falschen Versuch mit einer E-Mail-Adresse mindestens 15 Minuten vergangen sind, dann beginnt die Zählung der falschen Versuche neu. | Einzelne Tippfehler, die weit auseinander liegen, sollen niemanden aussperren. | Person | ja | – |
+| BR-012 | Wenn eine Anmeldung seit mindestens 12 Stunden nicht benutzt wurde, dann gilt sie als beendet. | Das Abmelden wird vergessen, ein Arbeitstag mit Pausen muss aber möglich sein. | Person | ja | – |
+| BR-013 | Wer kein richtiges Passwort angibt, darf nicht erfahren, ob es zu der E-Mail-Adresse ein Konto gibt. | Ein Fremder soll keine Hinweise bekommen. | Workshop (Product Owner, UX Designer, Entwickler) | nein | – |
+| BR-014 | Jedes Konto darf mehrere Anmeldungen zugleich haben. | Wer im Büro und unterwegs arbeitet, soll an beiden Geräten angemeldet bleiben. | Workshop (Entwurfsverfasser, Data Analyst) | nein | – |
+| BR-015 | Wenn sich jemand abmeldet, dann endet nur die Anmeldung, mit der er gerade arbeitet. | Wer im Büro und unterwegs arbeitet, soll am anderen Gerät angemeldet bleiben. | Workshop (Entwurfsverfasser, Data Analyst) | nein | – |
+| BR-016 | Wenn sich jemand abmeldet, dann wird diese Anmeldung sofort gelöscht. | Niemand braucht beendete Anmeldungen. „Im Produkt wird nichts gelöscht“ meint den Inhalt der Verfahren, nicht die Anmeldungen. | Person | nein | – |
+| BR-017 | Wenn sich jemand anmeldet, dann werden die von selbst beendeten Anmeldungen seines Kontos gelöscht. | Wie bei BR-016; so bleiben auch Anmeldungen ohne Abmelden nicht liegen. | Person | nein | – |

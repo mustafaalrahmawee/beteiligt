@@ -55,7 +55,7 @@ Wer welche Rolle hat, ist unbekannt und unerheblich. Beurteile Arbeit nur gegen 
 |---|---|
 | `docs/idee.md` | der Ausgangspunkt: Idee, Anlass, Benutzergruppen, Regeln im Fach, Begriffe, was feststeht |
 | `docs/rollen/` | die sieben Rollen im Workshop, eine Datei pro Rolle |
-| `docs/rollen/wissen-bauaufsicht.md`, `wissen-fachstelle.md`, `wissen-entwurfsverfasser.md` | der Alltag einer Benutzergruppe, eine Datei pro Gruppe; nur der Vertreter dieser Gruppe liest sie. `wissen-vertreter-der-benutzer.md` ist die leere Vorlage dafür |
+| `docs/rollen/wissen-bauaufsicht.md`, `wissen-fachstelle.md`, `wissen-entwurfsverfasser.md`, `wissen-administration.md` | der Alltag einer Benutzergruppe, eine Datei pro Gruppe; nur der Vertreter dieser Gruppe liest sie. `wissen-vertreter-der-benutzer.md` ist die leere Vorlage dafür |
 | `docs/whiteboard/whiteboard.md` | das Haupt-Whiteboard, das Whiteboard des breiten Workshops: die Fragen, die Antworten der Rollen, worin sie einig sind, wo sie sich widersprechen, was offen bleibt |
 | `docs/whiteboard/ucNN-<slug>.md` | das Whiteboard des kleinen Workshops zu einem Use Case, in derselben Form; es heißt wie das Blatt dieses Use Case |
 | `docs/use-cases/use-cases.md` | Use-Case-Liste mit den Rollen, von denen jeder Use Case kam, mit Code und Status; Aufgaben ohne Use Case; Regel-Register |
