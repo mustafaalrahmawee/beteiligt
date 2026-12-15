@@ -17,7 +17,7 @@
   - `api/app/Http/Controllers/Controller.php` · `Controller`
   - `api/database/seeders/DatabaseSeeder.php` · `DatabaseSeeder.run` (ein Testkonto ohne Rolle; die sieben Testkonten ersetzen es)
   - `api/database/factories/UserFactory.php` · `UserFactory.definition`
-- **Status:** Blatt
+- **Status:** Entschieden
 
 ## Ablauf
 
@@ -36,8 +36,8 @@
 
 **Für jede Ablehnung gilt:**
 
-- Sprache der Texte: [E1]
-- Form: [E3]
+- Sprache der Texte: deutsch
+- Form: `message` (Text), `code` (Kennung des Falls: `invalid_input` bei 1a, `invalid_credentials` bei 2a und 2b, `account_locked` bei 2d, `too_many_attempts` bei 2e und 2h, `account_incomplete` bei 3a, `unauthenticated` bei 5a, 6a, 6b, 6c, 6d und 7b), bei 1a dazu `errors` (Texte je Feld), bei 2e und 2h dazu `retry_after_seconds` (Zahl)
 - Sie kommt auch dann als JSON, wenn der Client das nicht ausdrücklich verlangt.
 - Sie nennt nie das Passwort, den Nachweis oder technische Einzelheiten.
 
@@ -47,11 +47,11 @@
 
 - 1a · Falls E-Mail-Adresse oder Passwort fehlt oder leer ist oder die E-Mail-Adresse keine gültige Form hat, dann antwortet das System mit 422; der Akteur erfährt für jede betroffene Angabe, was fehlt oder nicht stimmt, alle auf einmal.
 - 1b · Falls die E-Mail-Adresse anders groß- oder kleingeschrieben ist als am Konto oder Leerzeichen am Rand hat, dann antwortet das System mit 201; der Akteur erfährt dasselbe wie in Schritt 4, und die Anmeldung ist gespeichert.
-- 2a · Falls es zu der E-Mail-Adresse kein Konto gibt, dann antwortet das System mit [E4]; der Akteur erfährt, dass E-Mail-Adresse oder Passwort nicht stimmt, dass die eigene E-Mail-Adresse und das Passwort für Beteiligt gemeint sind, und die Anlaufstelle. Er erfährt nicht, dass es kein Konto gibt. Der falsche Versuch wird gezählt.
-- 2b · Falls es das Konto gibt, aber das Passwort falsch ist, auch weil der Akteur es vergessen hat (2c), dann antwortet das System mit [E4]; der Akteur erfährt wortgleich dasselbe wie bei 2a, auch wenn das Konto gesperrt oder unvollständig ist. Der falsche Versuch wird gezählt.
+- 2a · Falls es zu der E-Mail-Adresse kein Konto gibt, dann antwortet das System mit 401; der Akteur erfährt, dass E-Mail-Adresse oder Passwort nicht stimmt, dass die eigene E-Mail-Adresse und das Passwort für Beteiligt gemeint sind, und die Anlaufstelle. Er erfährt nicht, dass es kein Konto gibt. Der falsche Versuch wird gezählt.
+- 2b · Falls es das Konto gibt, aber das Passwort falsch ist, auch weil der Akteur es vergessen hat (2c), dann antwortet das System mit 401; der Akteur erfährt wortgleich dasselbe wie bei 2a, auch wenn das Konto gesperrt oder unvollständig ist. Der falsche Versuch wird gezählt.
 - 2d · Falls E-Mail-Adresse und Passwort stimmen, aber das Konto gesperrt ist, dann antwortet das System mit 403; der Akteur erfährt, dass sein Konto gesperrt ist, und die Anlaufstelle. Die falschen Versuche zählen wieder ab null, weil das Passwort stimmt.
 - 2e · Falls jemand fünf falsche Versuche hintereinander mit derselben E-Mail-Adresse gemacht hat und in den 15 Minuten danach (Wartezeit) wieder ein falsches Passwort angibt, dann antwortet das System mit 429; der Akteur erfährt, dass es zu viele falsche Versuche waren, wie lange er noch warten muss und dass bis dahin auch das richtige Passwort nicht hilft. Der fünfte falsche Versuch bekommt noch die Antwort aus 2a oder 2b, erst der sechste wird so abgewiesen. Das gilt auch für E-Mail-Adressen ohne Konto. Versuche während der Wartezeit zählen nicht und verlängern sie nicht. Hat es 15 Minuten lang keinen falschen Versuch gegeben, beginnt die Zählung neu.
-- 2f · Falls ein Fremder herausfinden will, welche E-Mail-Adressen ein Konto haben, dann antwortet das System mit [E4], ob es das Konto gibt oder nicht; er erfährt keinen Unterschied, weder am Text noch an der Form noch deutlich an der Antwortzeit.
+- 2f · Falls ein Fremder herausfinden will, welche E-Mail-Adressen ein Konto haben, dann antwortet das System mit 401, ob es das Konto gibt oder nicht; er erfährt keinen Unterschied, weder am Text noch an der Form noch deutlich an der Antwortzeit.
 - 2h · Falls der Akteur während der Wartezeit das richtige Passwort angibt, dann antwortet das System mit 429; der Akteur erfährt dasselbe wie bei 2e. Sind genau 15 Minuten seit dem fünften falschen Versuch vergangen, kann er sich wieder anmelden.
 - 3a · Falls E-Mail-Adresse und Passwort stimmen, aber am Konto die Rolle fehlt oder bei der Rolle Fachstelle die Fachstelle, dann antwortet das System mit 403; der Akteur erfährt, dass sein Konto nicht vollständig eingerichtet ist, und die Anlaufstelle. Die falschen Versuche zählen wieder ab null, weil das Passwort stimmt.
 - 4a · Falls der Akteur schon angemeldet ist und sich noch einmal anmeldet, dann antwortet das System mit 201; der Akteur erfährt dasselbe wie in Schritt 4. Es entsteht eine weitere Anmeldung, die früheren gelten weiter.
@@ -100,49 +100,44 @@ Es gibt noch keinen Endpunkt, von dem sich ein Muster übernehmen lässt. Was hi
 
 | Vorschlag | Was gebaut würde | Was daraus folgt |
 |---|---|---|
-| 1 | Alles deutsch · [E1] Fälle · Sprache der Texte: deutsch · [E1] S1 · Endpunkt: `POST /api/anmeldungen` · [E1] S1 · Eingabefelder: `email`, `passwort` · [E1] S1 · Antwortfelder: `nachweis`, `name`, `email`, `rolle`, `fachstelle`, `gilt_stunden_ohne_nutzung` · [E1] S2 · Endpunkt: `GET /api/konto` · [E1] S3 · Endpunkt: `DELETE /api/anmeldungen/aktuell` | Vorschlag aus dem Workshop. Im Produkt stehen dieselben Wörter wie in der Idee und in den Blättern. `GET /api/user` entfällt. Feldnamen sind klein und ohne Umlaute. Für `passwort` ist eine Ausnahme nötig, damit Leerzeichen am Rand nicht abgeschnitten werden. Deutsche Texte für falsche Eingaben fehlen noch und entstehen mit S1. |
-| 2 | Pfade und Feldnamen englisch, Texte deutsch · [E1] Fälle · Sprache der Texte: deutsch · [E1] S1 · Endpunkt: `POST /api/logins` · [E1] S1 · Eingabefelder: `email`, `password` · [E1] S1 · Antwortfelder: `token`, `name`, `email`, `role`, `specialist_office`, `valid_hours_without_use` · [E1] S2 · Endpunkt: `GET /api/user` · [E1] S3 · Endpunkt: `DELETE /api/logins/current` | Passt zum Framework und zum vorhandenen `GET /api/user`. Jedes Fachwort braucht eine englische Übersetzung, zum Beispiel für Fassung, Beteiligung und Auflage; die gibt es noch nicht. Deutsche Texte für falsche Eingaben entstehen mit S1. |
-| 3 | Alles englisch · [E1] Fälle · Sprache der Texte: englisch · [E1] S1 · Endpunkt: `POST /api/logins` · [E1] S1 · Eingabefelder: `email`, `password` · [E1] S1 · Antwortfelder: `token`, `name`, `email`, `role`, `specialist_office`, `valid_hours_without_use` · [E1] S2 · Endpunkt: `GET /api/user` · [E1] S3 · Endpunkt: `DELETE /api/logins/current` | Am wenigsten Aufwand, Texte für falsche Eingaben bringt das Framework mit. Wer die Texte ungeändert anzeigt, zeigt den Benutzern Englisch. Die Übersetzungen der Fachwörter fehlen wie bei 2. |
+| 2 | Pfade und Feldnamen englisch, Texte deutsch · Fälle · Sprache der Texte: deutsch · S1 · Endpunkt: `POST /api/logins` · S1 · Eingabefelder: `email`, `password` · S1 · Antwortfelder: `token`, `name`, `email`, `role`, `specialist_office`, `valid_hours_without_use` · S2 · Endpunkt: `GET /api/user` · S3 · Endpunkt: `DELETE /api/logins/current` | Passt zum Framework und zum vorhandenen `GET /api/user`. Jedes Fachwort braucht eine englische Übersetzung, zum Beispiel für Fassung, Beteiligung und Auflage; die gibt es noch nicht. Deutsche Texte für falsche Eingaben entstehen mit S1. |
 
-**Wahl (Person):**
+**Wahl (Person):** 2: Pfade und Feldnamen englisch, Texte deutsch.
 
 ### E2 · Welche Form hat eine Antwort beim Erfolg?
 **Warum sich die Frage stellt:** Jeder Client liest die Antworten aller Endpunkte auf dieselbe Weise. Später kommen Listen dazu, zum Beispiel in UC-05.
 
 | Vorschlag | Was gebaut würde | Was daraus folgt |
 |---|---|---|
-| 1 | Mit Hülle · [E2] S1 · Form: die Felder stehen unter `data` · [E2] S2 · Form: die Felder stehen unter `data` · [E2] S3 · Form: nur ein Text im Feld `message`, ohne `data` | Vorschlag aus dem Workshop. Neben dem Inhalt ist Platz, zum Beispiel für Seitenzahlen bei Listen. Der Client liest immer eine Ebene tiefer. |
-| 2 | Ohne Hülle · [E2] S1 · Form: die Felder stehen direkt in der Antwort · [E2] S2 · Form: die Felder stehen direkt in der Antwort · [E2] S3 · Form: nur ein Text im Feld `message` | Kürzere Antworten. Brauchen Listen später Seitenzahlen, haben sie eine andere Form als einzelne Antworten. |
+| 1 | Mit Hülle · S1 · Form: die Felder stehen unter `data` · S2 · Form: die Felder stehen unter `data` · S3 · Form: nur ein Text im Feld `message`, ohne `data` | Vorschlag aus dem Workshop. Neben dem Inhalt ist Platz, zum Beispiel für Seitenzahlen bei Listen. Der Client liest immer eine Ebene tiefer. |
 
-**Wahl (Person):**
+**Wahl (Person):** 1: Mit Hülle, der Inhalt steht unter `data`.
 
 ### E3 · Welche Form hat eine Ablehnung?
 **Warum sich die Frage stellt:** Ein Client muss manche Ablehnungen unterscheiden, zum Beispiel „Konto gesperrt“ und „Konto nicht vollständig“, die beide 403 haben. Die Namen `message` und `errors` kommen vom Framework und bleiben in jedem Vorschlag und bei jeder Wahl in E1 gleich.
 
 | Vorschlag | Was gebaut würde | Was daraus folgt |
 |---|---|---|
-| 1 | Text und feste Kennung · [E3] Fälle · Form: `message` (Text), `code` (Kennung des Falls: `eingabe_ungueltig` bei 1a, `zugangsdaten_falsch` bei 2a und 2b, `konto_gesperrt` bei 2d, `zu_viele_versuche` bei 2e und 2h, `konto_unvollstaendig` bei 3a, `nicht_angemeldet` bei 5a, 6a, 6b, 6c, 6d und 7b), bei 1a dazu `errors` (Texte je Feld), bei 2e und 2h dazu `wartezeit_sekunden` (Zahl) | Vorschlag aus dem Workshop. Der Client erkennt den Fall, ohne den Text zu lesen; Texte lassen sich später ändern. Jeder weitere Use Case legt für seine Fälle Kennungen fest. Die Kennungen und `wartezeit_sekunden` bleiben deutsch, auch wenn in E1 Vorschlag 2 oder 3 gewählt wird. |
-| 2 | Nur Text · [E3] Fälle · Form: `message` (Text), bei 1a dazu `errors` (Texte je Feld); die Wartezeit bei 2e und 2h steht im Text und als Zahl in Sekunden im Antwortkopf `Retry-After` | Weniger Aufwand, so liefert es das Framework. Fälle mit demselben Statuscode unterscheidet der Client nur am Text. Kennungen später nachzutragen betrifft alle Endpunkte. |
+| 1b | Text und feste Kennung, Kennungen englisch · Fälle · Form: `message` (Text), `code` (Kennung des Falls: `invalid_input` bei 1a, `invalid_credentials` bei 2a und 2b, `account_locked` bei 2d, `too_many_attempts` bei 2e und 2h, `account_incomplete` bei 3a, `unauthenticated` bei 5a, 6a, 6b, 6c, 6d und 7b), bei 1a dazu `errors` (Texte je Feld), bei 2e und 2h dazu `retry_after_seconds` (Zahl) | Wie Vorschlag 1 aus dem Workshop, aber mit englischen Kennungen, passend zu den Feldnamen aus E1. Der Client erkennt den Fall, ohne den Text zu lesen; Texte lassen sich später ändern. Jeder weitere Use Case legt für seine Fälle Kennungen fest. |
 
-**Wahl (Person):**
+**Wahl (Person):** 1b: Text und feste Kennung, Kennungen englisch.
 
 ### E4 · S1 · Welchen Statuscode bekommt ein Anmelden mit falschen Zugangsdaten?
 **Warum sich die Frage stellt:** Im Workshop war 401 einig, aber als Vorschlag, weil es noch kein Muster gibt. 401 bekommt auch jeder Aufruf ohne gültige Anmeldung (5a bis 7b). Die anderen Statuscodes stehen in den Fällen, wie sie im Workshop einig waren: 422, 403, 429 und 401.
 
 | Vorschlag | Was gebaut würde | Was daraus folgt |
 |---|---|---|
-| 1 | [E4] 2a · Statuscode: 401 · [E4] 2b · Statuscode: 401 · [E4] 2f · Statuscode: 401 | Vorschlag aus dem Workshop. 401 heißt immer: Das System weiß nicht, wer da ist. Ein Client, der bei 401 von selbst zum Anmelden führt, muss den Aufruf zum Anmelden davon ausnehmen. |
-| 2 | [E4] 2a · Statuscode: 422 · [E4] 2b · Statuscode: 422 · [E4] 2f · Statuscode: 422 | 401 heißt dann nur: neu anmelden. Falsche Zugangsdaten und eine fehlende Angabe (1a) haben denselben Statuscode; unterscheiden kann der Client sie am Feld `errors`, das nur 1a hat. |
+| 1 | 2a · Statuscode: 401 · 2b · Statuscode: 401 · 2f · Statuscode: 401 | Vorschlag aus dem Workshop. 401 heißt immer: Das System weiß nicht, wer da ist. Ein Client, der bei 401 von selbst zum Anmelden führt, muss den Aufruf zum Anmelden davon ausnehmen. |
 
-**Wahl (Person):**
+**Wahl (Person):** 1: 401.
 
 ## Schritte
 
 | Nr | Endpunkt | Was er tut | Erfolg | Fälle | Status |
 |---|---|---|---|---|---|
-| S1 | [E1] | Meldet den Akteur an (Ablauf 1 bis 4). Eingabefelder: [E1], beide Pflicht; beim Passwort zählt jedes Zeichen, auch Leerzeichen am Rand. Antwortfelder: [E1]; ohne Fachstelle ist dieses Feld da und `null`, die Dauer ist die Zahl aus BR-012. Form: [E2]. Geprüft wird in dieser Reihenfolge: 1a, 2e und 2h, 2a und 2b, 2d, 3a. Mit S1 entstehen auch die vorgegebenen Fachstellen und Testkonten (siehe „Vorher“). | 201 | 1a, 1b, 2a, 2b, 2d, 2e, 2f, 2h, 3a, 4a | offen |
-| S2 | [E1] | Nennt dem Akteur, als wer er angemeldet ist (Ablauf 5 und 6). Keine Eingabefelder. Antwortfelder wie bei S1, ohne den Nachweis. Form: [E2]. Hier entsteht die Prüfung der Anmeldung, die danach für jeden Endpunkt außer S1 gilt. | 200 | 5a, 6a, 6c, 6d, 6e | offen |
-| S3 | [E1] | Beendet die Anmeldung, mit der der Akteur gerade arbeitet (Ablauf 7 und 8). Keine Eingabefelder. Form: [E2]. Davor läuft dieselbe Prüfung wie bei S2. | 200 | 6b, 7b, 8a | offen |
+| S1 | `POST /api/logins` | Meldet den Akteur an (Ablauf 1 bis 4). Eingabefelder: `email`, `password`, beide Pflicht; beim Passwort zählt jedes Zeichen, auch Leerzeichen am Rand. Antwortfelder: `token`, `name`, `email`, `role`, `specialist_office`, `valid_hours_without_use`; ohne Fachstelle ist dieses Feld da und `null`, die Dauer ist die Zahl aus BR-012. Form: die Felder stehen unter `data`. Geprüft wird in dieser Reihenfolge: 1a, 2e und 2h, 2a und 2b, 2d, 3a. Mit S1 entstehen auch die vorgegebenen Fachstellen und Testkonten (siehe „Vorher“). | 201 | 1a, 1b, 2a, 2b, 2d, 2e, 2f, 2h, 3a, 4a | offen |
+| S2 | `GET /api/user` | Nennt dem Akteur, als wer er angemeldet ist (Ablauf 5 und 6). Keine Eingabefelder. Antwortfelder wie bei S1, ohne den Nachweis. Form: die Felder stehen unter `data`. Hier entsteht die Prüfung der Anmeldung, die danach für jeden Endpunkt außer S1 gilt. | 200 | 5a, 6a, 6c, 6d, 6e | offen |
+| S3 | `DELETE /api/logins/current` | Beendet die Anmeldung, mit der der Akteur gerade arbeitet (Ablauf 7 und 8). Keine Eingabefelder. Form: nur ein Text im Feld `message`, ohne `data`. Davor läuft dieselbe Prüfung wie bei S2. | 200 | 6b, 7b, 8a | offen |
 
 ## Offene Punkte
 
