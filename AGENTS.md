@@ -55,7 +55,7 @@ Wer welche Rolle hat, ist unbekannt und unerheblich. Beurteile Arbeit nur gegen 
 |---|---|
 | `docs/idee.md` | der Ausgangspunkt: Idee, Anlass, Benutzergruppen, Regeln im Fach, Begriffe, was feststeht |
 | `docs/rollen/` | die sieben Rollen im Workshop, eine Datei pro Rolle |
-| `docs/rollen/wissen-bauaufsicht.md` | der Alltag der Benutzergruppe Bauaufsicht; nur der Vertreter der Benutzer liest sie. `wissen-vertreter-der-benutzer.md` ist die leere Vorlage dafür |
+| `docs/rollen/wissen-bauaufsicht.md`, `wissen-fachstelle.md`, `wissen-entwurfsverfasser.md` | der Alltag einer Benutzergruppe, eine Datei pro Gruppe; nur der Vertreter dieser Gruppe liest sie. `wissen-vertreter-der-benutzer.md` ist die leere Vorlage dafür |
 | `docs/whiteboard/whiteboard.md` | das Haupt-Whiteboard, das Whiteboard des breiten Workshops: die Fragen, die Antworten der Rollen, worin sie einig sind, wo sie sich widersprechen, was offen bleibt |
 | `docs/whiteboard/ucNN-<slug>.md` | das Whiteboard des kleinen Workshops zu einem Use Case, in derselben Form; es heißt wie das Blatt dieses Use Case |
 | `docs/use-cases/use-cases.md` | Use-Case-Liste mit den Rollen, von denen jeder Use Case kam, mit Code und Status; Aufgaben ohne Use Case; Regel-Register |
@@ -67,7 +67,7 @@ Wer welche Rolle hat, ist unbekannt und unerheblich. Beurteile Arbeit nur gegen 
 
 ### Die Workshops
 
-Einen Workshop leitet der Analyst. Product Owner, Vertreter der Benutzer, UX Designer, Fachexperte, Data Analyst und Entwickler sind die Teammitglieder.
+Einen Workshop leitet der Analyst. Product Owner, Vertreter der Benutzer, UX Designer, Fachexperte, Data Analyst und Entwickler sind die Teammitglieder. Den Vertreter der Benutzer gibt es je Benutzergruppe einmal: im breiten Workshop für jede Gruppe mit einer Wissens-Datei oder nur für die Gruppen, die die Person im Aufruf nennt; im kleinen Workshop für jede Gruppe, die beim Use Case unter „Wer?“ steht.
 
 | | Breiter Workshop | Kleiner Workshop |
 |---|---|---|
@@ -79,7 +79,7 @@ Einen Workshop leitet der Analyst. Product Owner, Vertreter der Benutzer, UX Des
 
 Für beide gilt:
 
-- **Was jede Rolle liest:** zuerst ihre Datei unter `docs/rollen/`, danach `docs/idee.md`. Der Vertreter der Benutzer liest zusätzlich die Wissens-Datei seiner Benutzergruppe; die anderen Rollen lesen sie nicht. Im kleinen Workshop lesen alle dazu in `docs/use-cases/use-cases.md` die Zeile des Use Case, die Tabelle „Aufgaben ohne Use Case“ und das Regel-Register. Was dort entschieden ist, macht keine Rolle neu auf.
+- **Was jede Rolle liest:** zuerst ihre Datei unter `docs/rollen/`, danach `docs/idee.md`. Jeder Vertreter der Benutzer liest zusätzlich die Wissens-Datei seiner Benutzergruppe; die anderen Rollen und die Vertreter der anderen Gruppen lesen sie nicht. Im kleinen Workshop lesen alle dazu in `docs/use-cases/use-cases.md` die Zeile des Use Case, die Tabelle „Aufgaben ohne Use Case“ und das Regel-Register. Was dort entschieden ist, macht keine Rolle neu auf.
 - **Die Whiteboards:** Jeder Workshop hat sein eigenes Whiteboard im Ordner `docs/whiteboard/`. Das Haupt-Whiteboard `whiteboard.md` gehört dem breiten Workshop. Der kleine Workshop zu einem Use Case schreibt in `ucNN-<slug>.md`; die Datei heißt wie das Blatt dieses Use Case. Nur der Analyst schreibt und ändert die Whiteboards. Die Teammitglieder lesen das Whiteboard ihres Workshops und schreiben keine Datei. Ein neuer Workshop beginnt erst, wenn aus dem Whiteboard des vorigen die Liste oder das Blatt entstanden ist. Läuft ein Workshop noch einmal, beginnt der Analyst nur dessen Whiteboard neu; die anderen bleiben, wie sie sind. Was im Haupt-Whiteboard für den kleinen Workshop vorgemerkt ist, übernimmt der Analyst in das Whiteboard des Use Case, zu dem es gehört.
 - **Die Fragen:** Der Analyst schreibt zuerst seine Fragen auf das Whiteboard, höchstens fünf. Jede Frage stellt er jedem Teammitglied einzeln. Er hält die Antworten fest und zeigt, worin die Rollen einig sind, wo sie sich widersprechen und was offen bleibt. Danach liest jedes Teammitglied das Whiteboard und sagt ihm, was es anders sieht.
 - **Das Ende:** Zu jeder Frage gibt es höchstens zwei Runden. Bleibt danach ein Widerspruch, steht er als „Widerspruch, entscheidet die Person“ auf dem Whiteboard. Kann keine Rolle eine Frage beantworten, steht sie als „Offen, klärt die Person“ dort; niemand rät. Der Workshop endet, wenn jede Frage dran war.

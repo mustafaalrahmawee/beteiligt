@@ -1,7 +1,7 @@
 ---
 name: workshop
-description: Erarbeitet als Analyst im breiten Workshop mit sechs Teammitgliedern die Use-Case-Liste in docs/use-cases/use-cases.md, in der Reihenfolge des Bauens. Erst der Workshop auf dem Whiteboard, nach den Entscheidungen der Person die Liste. Für den Anfang eines Projekts und wenn später Aufgaben dazukommen. Nur auf ausdrücklichen Aufruf der Person.
-argument-hint: "[Benutzergruppe]"
+description: Erarbeitet als Analyst im breiten Workshop mit gespielten Rollen die Use-Case-Liste in docs/use-cases/use-cases.md, in der Reihenfolge des Bauens. Erst der Workshop auf dem Whiteboard, nach den Entscheidungen der Person die Liste. Für den Anfang eines Projekts und wenn später Aufgaben dazukommen. Nur auf ausdrücklichen Aufruf der Person.
+argument-hint: "[Benutzergruppen]"
 disable-model-invocation: true
 ---
 
@@ -19,8 +19,8 @@ Prüfe das, bevor du etwas anderes tust. Fehlt etwas: Stopp, melden, was fehlt u
 
 - `docs/idee.md` ist ausgefüllt.
 - Unter `docs/rollen/` liegt je eine Datei für Analyst, Product Owner, Vertreter der Benutzer, UX Designer, Fachexperte, Data Analyst und Entwickler.
-- Die Benutzergruppe, für die der Vertreter der Benutzer spricht. Sie steht im Aufruf. Steht dort nichts und gibt es genau eine Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md`, ist es diese Gruppe. Die Vorlage `wissen-vertreter-der-benutzer.md` zählt dabei nicht. Sonst frage nach und tue sonst nichts.
-- Die Wissens-Datei dieser Benutzergruppe. Fehlt sie, frage die Person, ob der Workshop ohne sie laufen soll, weil der Vertreter der Benutzer ohne sie wenig über den Alltag sagen kann.
+- Die Benutzergruppen, für die ein Vertreter der Benutzer spricht. Jede hat ihren eigenen Vertreter. Stehen im Aufruf Gruppen, sind es genau diese. Steht dort nichts, sind es alle Gruppen mit einer Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md`. Die Vorlage `wissen-vertreter-der-benutzer.md` zählt dabei nicht. Gibt es keine Wissens-Datei, frage nach und tue sonst nichts.
+- Die Wissens-Datei jeder dieser Gruppen. Fehlt sie bei einer Gruppe aus dem Aufruf, frage die Person, ob ihr Vertreter ohne sie antworten soll, weil er dann wenig über den Alltag sagen kann.
 
 ## Ablauf
 
@@ -53,8 +53,8 @@ Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Fe
 
 ## 2. Workshop vorbereiten
 
-1. Lies `docs/rollen/analyst.md`, `docs/idee.md` und, falls vorhanden, `docs/use-cases/use-cases.md`. Die Wissens-Datei liest du nicht; sie gehört nur dem Vertreter der Benutzer.
-2. Lege `docs/whiteboard/whiteboard.md` neu an, nach `assets/whiteboard.md`.
+1. Lies `docs/rollen/analyst.md`, `docs/idee.md` und, falls vorhanden, `docs/use-cases/use-cases.md`. Die Wissens-Dateien liest du nicht; jede gehört nur dem Vertreter ihrer Gruppe.
+2. Lege `docs/whiteboard/whiteboard.md` neu an, nach `assets/whiteboard.md`. Trage ein, welche Benutzergruppen einen Vertreter haben und welche Gruppen aus `docs/idee.md` keinen haben.
 3. Trage die Fragen ein. Die ersten drei sind fest:
 
    | Nr | Frage | Was am Ende auf dem Whiteboard steht |
@@ -67,9 +67,9 @@ Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Fe
 
 ## 3. Workshop führen
 
-1. **Team starten:** Starte ein Team mit sechs Teammitgliedern: Product Owner, Vertreter der Benutzer, UX Designer, Fachexperte, Data Analyst, Entwickler. Die Teammitglieder kennen dieses Gespräch nicht. Sage deshalb jedem beim Start:
+1. **Team starten:** Starte ein Team: Product Owner, UX Designer, Fachexperte, Data Analyst, Entwickler und je Benutzergruppe einen eigenen Vertreter der Benutzer. Die Teammitglieder kennen dieses Gespräch nicht. Sage deshalb jedem beim Start:
    - welche Rolle es hat und dass es zuerst seine Datei unter `docs/rollen/` liest und danach `docs/idee.md`
-   - nur dem Vertreter der Benutzer: für welche Benutzergruppe er spricht und dass er zusätzlich ihre Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md` liest, nicht die leere Vorlage
+   - nur jedem Vertreter der Benutzer: für welche eine Benutzergruppe er spricht und dass er zusätzlich ihre Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md` liest, nicht die leere Vorlage und nicht die Wissens-Datei einer anderen Gruppe
    - dass das Whiteboard `docs/whiteboard/whiteboard.md` ist, dass es dieses nur liest und keine Datei schreibt
    - dass es nur dir antwortet und die anderen Teammitglieder nicht fragt
    - dass dieser Workshop nur klärt, welche Aufgaben es gibt und in welcher Reihenfolge sie gebaut werden
@@ -86,7 +86,8 @@ Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Fe
 - Nennt eine Rolle etwas, das vor allen Aufgaben vorhanden sein muss, ist auch das eine Zeile in der Tabelle „Aufgaben“. Beginnt es niemand, steht unter „Wer beginnt sie“ „niemand“.
 - Nach Einzelheiten einer Aufgabe fragst du nicht: Ablauf, Fehler, Fristen, Rechte, Antworten des Systems. Nennt eine Rolle sie von selbst, steht das in einer Zeile unter „Vorgemerkt für den kleinen Workshop“, mit der Nummer der Aufgabe.
 - Ein Widerspruch oder ein offener Punkt kommt nur dann vor die Person, wenn er ändert, ob eine Aufgabe dazugehört, wer sie beginnt oder wann sie gebaut wird. Alles andere ist vorgemerkt.
-- Die Antwort einer Rolle steht in höchstens fünf Zeilen.
+- Die Antwort einer Rolle steht in höchstens fünf Zeilen. Jeder Vertreter der Benutzer zählt dabei als eigene Rolle.
+- Was ein Vertreter über eine andere Gruppe sagt, ist eine Vermutung. Hat diese Gruppe einen eigenen Vertreter, gilt dessen Antwort. Hat sie keinen, steht „Vermutung“ dabei.
 
 ## 4. Workshop beenden, melden, stoppen
 
@@ -97,6 +98,7 @@ Melde in wenigen Zeilen:
 - Pfad des Whiteboards
 - je Frage die Zahl der Runden
 - die Zahl der Aufgaben in der Tabelle
+- die Benutzergruppen ohne Vertreter, falls es welche gibt
 - jeden Widerspruch und jeden offenen Punkt mit Nummer, in einem Satz
 - was als Nächstes ansteht: Die Person füllt jedes Feld „Wahl (Person)“ und ruft `workshop` wieder auf.
 

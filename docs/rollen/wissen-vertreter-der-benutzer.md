@@ -1,8 +1,8 @@
 # Wissen · Vertreter der Benutzer · Benutzergruppe <Name der Benutzergruppe>
 
 <!--
-Diese Datei gehört nur dem Vertreter der Benutzer. Die anderen Rollen bekommen keine solche Datei.
-Eine Benutzergruppe sind die Menschen, die das Produkt für dieselbe Arbeit benutzen. Vertritt er mehrere Benutzergruppen, gibt es für jede eine eigene Datei.
+Diese Datei gehört nur dem Vertreter dieser Benutzergruppe. Die anderen Rollen bekommen keine solche Datei.
+Eine Benutzergruppe sind die Menschen, die das Produkt für dieselbe Arbeit benutzen. Jede Benutzergruppe hat ihre eigene Datei und im Workshop ihren eigenen Vertreter.
 Sie beschreibt einen typischen Benutzer der Benutzergruppe und seinen Alltag, so wie heute gearbeitet wird. Die Regeln stehen in docs/idee.md; diese Datei ergänzt sie und widerspricht ihr nicht.
 Am besten stammen die Angaben von einem echten Benutzer aus der Benutzergruppe. Sind sie ausgedacht, steht das unter „Herkunft“, und alles, was daraus entsteht, ist ein Entwurf, bis ein echter Benutzer es bestätigt.
 Was hier und in docs/idee.md nicht steht, weiß der Vertreter der Benutzer nicht.

@@ -5,7 +5,9 @@
 
 <!-- Workshop: läuft → beendet. Entstanden daraus: „–“, bis die Liste geschrieben ist; dann docs/use-cases/use-cases.md. -->
 
-Leitung: Analyst. Teammitglieder: Product Owner, Vertreter der Benutzer (Benutzergruppe <Name>), UX Designer, Fachexperte, Data Analyst, Entwickler.
+Leitung: Analyst. Teammitglieder: Product Owner, je Benutzergruppe ein Vertreter der Benutzer (<Benutzergruppe>, <Benutzergruppe>), UX Designer, Fachexperte, Data Analyst, Entwickler.
+
+Benutzergruppen ohne Vertreter: <Gruppen aus docs/idee.md | keine>
 
 Nur der Analyst schreibt hier. Was hier steht, gilt erst, wenn die Person es bestätigt.
 
@@ -31,10 +33,12 @@ Runden: <1 | 2>
 
 ### Antworten
 
+<!-- Für jeden Vertreter der Benutzer eine eigene Zeile. Wo eine Rolle genannt wird, steht bei ihm die Gruppe dabei: „Vertreter der Benutzer (<Benutzergruppe>)“. -->
+
 | Rolle | Antwort in kurzen Worten |
 |---|---|
 | Product Owner | |
-| Vertreter der Benutzer | |
+| Vertreter der Benutzer (<Benutzergruppe>) | |
 | UX Designer | |
 | Fachexperte | |
 | Data Analyst | |
