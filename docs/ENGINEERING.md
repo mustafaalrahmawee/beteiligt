@@ -51,9 +51,10 @@ treffe ich:
 - **Jeder Widerspruch und jede offene Frage.** Sind sich die Rollen nicht einig oder weiß es keine,
   rät niemand. Der Punkt kommt auf das Whiteboard, und ich entscheide.
 - **Alles, was man von außen sieht.** Pfade, Feldnamen, Antwortform und Statuscodes sind Vorschläge
-  mit Folgen; ich wähle, oder ich schreibe eine eigene Variante.
+  mit Folgen; ich wähle. Passt keiner, kommt im Gespräch eine weitere Variante dazu.
 - **Jeder nächste Schritt.** Kein Skill startet von selbst. Nach jedem Aufruf ist Stopp.
-- **Abnahme und Commit.** Kein Agent darf committen oder ein Feld „Wahl (Person)“ ausfüllen.
+- **Abnahme und Commit.** Kein Agent committet von selbst oder füllt von selbst ein Feld „Wahl
+  (Person)“ aus. Er tut es nur auf meine ausdrückliche Anweisung und trägt meine Wahl wörtlich ein.
 
 Bauen und Prüfen machen zwei verschiedene Agenten. Welches Modell welche Rolle hat, steht absichtlich
 weder im Blatt noch im Code: Jeder soll nur gegen das Anforderungsblatt urteilen, nicht danach, wer etwas
@@ -109,7 +110,7 @@ Code verfolgen:
 | Ab wann laufen die 15 Minuten Wartezeit? (O3.2) | ab dem fünften falschen Versuch, immer volle 15 Minuten; der vorhandene Zähler des Frameworks zählt ab dem ersten | ein eigener Zähler mit BR-010 und BR-011 statt des vorhandenen |
 | Wird eine beendete Anmeldung aufbewahrt? (W4.1) | nein, löschen; „Im Produkt wird nichts gelöscht“ meint den Inhalt der Verfahren | `deleteEndedLogins` in [AuthController.php](../api/app/Http/Controllers/AuthController.php) mit BR-017 |
 | An wen wendet sich, wer nicht hineinkommt? (O3.1) | beide Stellen nennen, für alle gleich, damit die Antwort nichts über das Konto verrät | `contactText` in derselben Datei, die Adressen in [beteiligt.php](../api/config/beteiligt.php) |
-| Wie erkennt ein Client den Fehler? (E3) | Text und feste Kennung, aber mit englischen Kennungen; das war eine eigene Variante, kein Vorschlag des Agenten | `code` in [RejectedException.php](../api/app/Exceptions/RejectedException.php), zum Beispiel `invalid_credentials` |
+| Wie erkennt ein Client den Fehler? (E3) | Text und feste Kennung, mit englischen Kennungen passend zu den Feldnamen; im Blatt standen zuerst nur deutsche, die englische Variante schlug der Agent im Gespräch vor | `code` in [RejectedException.php](../api/app/Exceptions/RejectedException.php), zum Beispiel `invalid_credentials` |
 | Welche Konten gibt es am Anfang? (O5.1) | sieben Testkonten, nie im echten Betrieb | [TestAccountSeeder.php](../api/database/seeders/TestAccountSeeder.php) bricht außerhalb von `local` und `testing` ab |
 
 Eine Wahl kann auch die Liste ändern. Weil ich entschieden habe, dass Briefe und E-Mails der
