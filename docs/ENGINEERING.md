@@ -23,6 +23,9 @@ einmal im Kopf haben, bevor irgendetwas davon lief. Die Texte waren fertig, also
 wenig zu entscheiden, und damit ging auch das Interesse verloren. Einen Agenten, dessen Vorgaben ich
 selbst nicht ganz verstehe, kann ich nicht gut steuern.
 
+Richtig klar wurde mir das erst bei meinem nächsten Projekt,
+[job-match](https://github.com/mustafaalrahmawee/job-match).
+
 Daraus habe ich den neuen Ablauf gebaut. Er dreht die Reihenfolge um:
 
 | | PermitFlow | Beteiligt |
