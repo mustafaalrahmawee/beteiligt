@@ -14,9 +14,13 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            // BR-006: Jede E-Mail-Adresse gehört zu höchstens einem Konto.
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('role')->nullable();
+            $table->foreignId('specialist_office_id')->nullable()->constrained();
+            $table->boolean('is_locked')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });
