@@ -17,7 +17,7 @@
   - `api/app/Http/Controllers/Controller.php` · `Controller`
   - `api/database/seeders/DatabaseSeeder.php` · `DatabaseSeeder.run` (ein Testkonto ohne Rolle; die sieben Testkonten ersetzen es)
   - `api/database/factories/UserFactory.php` · `UserFactory.definition`
-- **Status:** Entschieden
+- **Status:** In Arbeit (0/3)
 
 ## Ablauf
 
@@ -135,7 +135,7 @@ Es gibt noch keinen Endpunkt, von dem sich ein Muster übernehmen lässt. Was hi
 
 | Nr | Endpunkt | Was er tut | Erfolg | Fälle | Status |
 |---|---|---|---|---|---|
-| S1 | `POST /api/logins` | Meldet den Akteur an (Ablauf 1 bis 4). Eingabefelder: `email`, `password`, beide Pflicht; beim Passwort zählt jedes Zeichen, auch Leerzeichen am Rand. Antwortfelder: `token`, `name`, `email`, `role`, `specialist_office`, `valid_hours_without_use`; ohne Fachstelle ist dieses Feld da und `null`, die Dauer ist die Zahl aus BR-012. Form: die Felder stehen unter `data`. Geprüft wird in dieser Reihenfolge: 1a, 2e und 2h, 2a und 2b, 2d, 3a. Mit S1 entstehen auch die vorgegebenen Fachstellen und Testkonten (siehe „Vorher“). | 201 | 1a, 1b, 2a, 2b, 2d, 2e, 2f, 2h, 3a, 4a | offen |
+| S1 | `POST /api/logins` | Meldet den Akteur an (Ablauf 1 bis 4). Eingabefelder: `email`, `password`, beide Pflicht; beim Passwort zählt jedes Zeichen, auch Leerzeichen am Rand. Antwortfelder: `token`, `name`, `email`, `role`, `specialist_office`, `valid_hours_without_use`; ohne Fachstelle ist dieses Feld da und `null`, die Dauer ist die Zahl aus BR-012. Form: die Felder stehen unter `data`. Geprüft wird in dieser Reihenfolge: 1a, 2e und 2h, 2a und 2b, 2d, 3a. Mit S1 entstehen auch die vorgegebenen Fachstellen und Testkonten (siehe „Vorher“). | 201 | 1a, 1b, 2a, 2b, 2d, 2e, 2f, 2h, 3a, 4a | gebaut |
 | S2 | `GET /api/user` | Nennt dem Akteur, als wer er angemeldet ist (Ablauf 5 und 6). Keine Eingabefelder. Antwortfelder wie bei S1, ohne den Nachweis. Form: die Felder stehen unter `data`. Hier entsteht die Prüfung der Anmeldung, die danach für jeden Endpunkt außer S1 gilt. | 200 | 5a, 6a, 6c, 6d, 6e | offen |
 | S3 | `DELETE /api/logins/current` | Beendet die Anmeldung, mit der der Akteur gerade arbeitet (Ablauf 7 und 8). Keine Eingabefelder. Form: nur ein Text im Feld `message`, ohne `data`. Davor läuft dieselbe Prüfung wie bei S2. | 200 | 6b, 7b, 8a | offen |
 
