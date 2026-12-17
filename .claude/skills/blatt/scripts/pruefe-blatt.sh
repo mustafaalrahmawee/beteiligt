@@ -16,6 +16,11 @@ fi
 awk -v datei="$blatt" '
 function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
 function befund(z, t) { nbef++; print datei ":" z ": " t }
+# Ablauf, andere Wege und Fälle: „mehr, weil“ nennt den Grund, „einstellbar“ den Wert
+function zusatz_form() {
+  if (T ~ /mehr, weil/ && T !~ / · mehr, weil: [^ |]/) befund(FNR, "„mehr, weil“ ohne Grund, erwartet: „· mehr, weil: <Grund>“")
+  if (T ~ /einstellbar/ && T !~ / · einstellbar: [^ |]/) befund(FNR, "„einstellbar“ ohne Wert, erwartet: „· einstellbar: <Wert>“")
+}
 
 # ---------- docs/use-cases/use-cases.md: Regel-Register ----------
 FNR == NR {
@@ -95,12 +100,30 @@ FNR == NR {
   # Ablauf
   if (abschnitt == "Ablauf" && T ~ /^[0-9]+\. /) {
     k = T; sub(/\..*/, "", k); ablauf[++nablauf] = k + 0
+    zusatz_form()
   }
 
-  # Fälle (Liste oder Tabelle)
-  if (abschnitt == "Fälle" && (T ~ /^- [0-9]+[a-z]+ ·/ || T ~ /^\| *[0-9]+[a-z]+ *\|/)) {
-    nfall++
-    k = T; sub(/^[-| ]+/, "", k); sub(/[a-z].*/, "", k); mitfall[k + 0] = 1
+  # Andere Wege und Fälle (Liste oder Tabelle); beide teilen sich die Nummern
+  if ((abschnitt == "Andere Wege" || abschnitt == "Fälle") && (T ~ /^- [0-9]+[a-z]+ ·/ || T ~ /^\| *[0-9]+[a-z]+ *\|/)) {
+    k = T; sub(/^[-| ]+/, "", k); match(k, /^[0-9]+[a-z]+/); nr = substr(k, 1, RLENGTH)
+    if (nr in fallnr) befund(FNR, "Nummer " nr " kommt zweimal vor")
+    fallnr[nr] = 1
+    if (abschnitt == "Andere Wege") {
+      nweg++
+      if (T ~ /antwortet das System mit [45][0-9][0-9]/) befund(FNR, nr " antwortet mit einem Fehler, gehört unter „Fälle“")
+    } else {
+      nfall++
+      sub(/[a-z].*/, "", k); mitfall[k + 0] = 1
+    }
+    zusatz_form()
+  }
+
+  # Bewusst nicht behandelt
+  if (abschnitt == "Bewusst nicht behandelt" && T ~ /^- /) {
+    nnicht++
+    if (T !~ / · (später|gar nicht) · [^ ]/) befund(FNR, "erwartet: „<Nr> · <Problem> · später | gar nicht · <warum>“")
+    k = substr(T, 3)
+    if (match(k, /^[0-9]+[a-z]+/) && (substr(k, 1, RLENGTH) in fallnr)) befund(FNR, substr(k, 1, RLENGTH) " steht auch unter „Andere Wege“ oder „Fälle“")
   }
 
   # Regeln
@@ -160,7 +183,7 @@ END {
   ohne = ""
   for (i = 1; i <= nablauf; i++) if (!(ablauf[i] in mitfall)) ohne = ohne (ohne == "" ? "" : ", ") ablauf[i]
   printf "Nächste freie ID: BR-%03d\n", maxid + 1
-  printf "Anzahl: Fälle %d, Regeln %d, Schritte %d, Entscheidungen %d\n", nfall, nregel, nschritt, nentsch
+  printf "Anzahl: andere Wege %d, Fälle %d, bewusst nicht behandelt %d, Regeln %d, Schritte %d, Entscheidungen %d\n", nweg, nfall, nnicht, nregel, nschritt, nentsch
   print "Ohne Fall: " (ohne == "" ? "–" : ohne)
   print "Befunde: " nbef + 0
   exit (nbef > 0 ? 1 : 0)

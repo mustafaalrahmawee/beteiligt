@@ -1,13 +1,13 @@
 # Beteiligt
 
-<!-- Diese Datei hält die Use-Case-Liste, die Aufgaben ohne Use Case und das Regel-Register.
+<!-- Diese Datei hält die Use-Case-Liste, die Aufgaben ohne Use Case, das Regel-Register und die Daten.
 Was die App ist und erreichen soll, die Benutzergruppen (Akteure) und die Begriffe stehen in docs/idee.md. -->
 
 ## Use Cases
 
 <!-- Nur eine Zeile pro Use Case: Name, wer, Ziel. Details entstehen erst im Blatt.
 Die Reihenfolge der Zeilen ist die vorgeschlagene Reihenfolge des Bauens. Die Nummer sagt darüber nichts und wird nie neu verwendet.
-Aus: die Rollen, die die Aufgabe im breiten Workshop genannt haben; „Person“, wenn die Person den Use Case selbst eingetragen hat.
+Aus: die Rollen, die die Aufgabe in einem Workshop genannt haben; „Person“, wenn die Person den Use Case selbst eingetragen hat.
 Code: die wichtigsten Dateien des gebauten Use Case; daraus füllt der Analyst „Nutzt“ in späteren Blättern.
 Status: 💡 Idee · 📄 Blatt (setzt der Analyst) · ✅ fertig (setzt die Person nach der Abnahme) -->
 
@@ -45,7 +45,7 @@ Status: 💡 Idee · 📄 Blatt (setzt der Analyst) · ✅ fertig (setzt die Per
 
 ## Aufgaben ohne Use Case
 
-<!-- Aufgaben vom Whiteboard des breiten Workshops, aus denen kein Use Case wurde, mit dem Grund.
+<!-- Aufgaben aus einem Workshop, aus denen kein Use Case wurde, mit dem Grund.
 So geht keine Aufgabe verloren, wenn das Whiteboard neu beginnt. -->
 
 | Aufgabe | Grund |
@@ -83,3 +83,14 @@ die Tabelle selbst nach dem Register unter einer Überschrift „### BR-NNN · <
 | BR-015 | Wenn sich jemand abmeldet, dann endet nur die Anmeldung, mit der er gerade arbeitet. | Wer im Büro und unterwegs arbeitet, soll am anderen Gerät angemeldet bleiben. | Workshop (Entwurfsverfasser, Data Analyst) | nein | – |
 | BR-016 | Wenn sich jemand abmeldet, dann wird diese Anmeldung sofort gelöscht. | Niemand braucht beendete Anmeldungen. „Im Produkt wird nichts gelöscht“ meint den Inhalt der Verfahren, nicht die Anmeldungen. | Person | nein | – |
 | BR-017 | Wenn sich jemand anmeldet, dann werden die von selbst beendeten Anmeldungen seines Kontos gelöscht. | Wie bei BR-016; so bleiben auch Anmeldungen ohne Abmelden nicht liegen. | Person | nein | – |
+
+## Daten
+
+<!-- Jedes Ding, mit dem das Produkt arbeitet, steht genau einmal hier: woraus es besteht und was dafür gilt.
+In den Wörtern des Fachs, ohne Technik (keine Tabellennamen, keine Datentypen).
+Was dafür gilt: was Pflicht ist, was nur einmal vorkommen darf, wie viele es höchstens gibt, welche Werte erlaubt sind.
+Aus: die Use Cases, die das Ding angelegt oder um eine Angabe ergänzt haben. Blätter nennen nur, was sie neu dazubringen oder ändern.
+Beispiel: | Rechnung | Nummer, Datum, Betrag, Kunde | Nummer nur einmal vergeben; genau ein Kunde; Betrag ist Pflicht | UC-03, UC-07 | -->
+
+| Ding | Woraus es besteht | Was dafür gilt | Aus |
+|---|---|---|---|

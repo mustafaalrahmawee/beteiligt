@@ -5,6 +5,7 @@ Du schreibst die Liste „Use Cases“ und die Tabelle „Aufgaben ohne Use Case
 ## 1. Was vom Whiteboard gilt
 
 - Was unter „Einig“ steht, gilt.
+- Was unter „Von den Rollen entschieden“ steht, gilt. Hat die Person etwas darunter geschrieben, gilt das.
 - Was die Person in ein Feld „Wahl (Person)“ geschrieben hat, gilt, in ihrem Wortlaut. Es geht den Antworten der Rollen vor.
 - Schreibt die Person in ein Feld, dass etwas offen bleibt, entscheidest du es nicht selbst. Die betroffene Aufgabe kommt unter „Aufgaben ohne Use Case“ mit dem Grund „offen“ und der Nummer des Punkts.
 - Was unter „Vorgemerkt für den kleinen Workshop“ steht, kommt nicht in die Liste.

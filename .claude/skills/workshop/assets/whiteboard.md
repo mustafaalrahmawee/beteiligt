@@ -48,6 +48,12 @@ Runden: <1 | 2>
 
 - <worin alle einig sind>
 
+### Von den Rollen entschieden
+
+<!-- Was nach „Wer entscheidet“ in AGENTS.md nicht die Person entscheidet. Will sie es anders, schreibt sie es unter die Zeile. Gibt es nichts: „Nichts.“ -->
+
+- R1.1 · <worum es geht> · entschieden: <…> · von: <Rolle oder „Standard“> · Grund: <ein Satz>
+
 ### Widerspruch, entscheidet die Person
 
 <!-- Nur, was ändert, ob eine Aufgabe dazugehört, wer sie beginnt oder wann sie gebaut wird. Sonst: „Keiner.“ -->
@@ -62,10 +68,10 @@ Runden: <1 | 2>
 - O1.1 · <was offen ist> · betrifft <Nummern der Aufgaben>
   **Wahl (Person):**
 
-<!-- Für jede weitere Frage ein Abschnitt in derselben Form: „## Frage 2 · …“, W2.1, O2.1. -->
+<!-- Für jede weitere Frage ein Abschnitt in derselben Form: „## Frage 2 · …“, R2.1, W2.1, O2.1. -->
 
 ## Vorgemerkt für den kleinen Workshop
 
 <!-- Einzelheiten einer Aufgabe, die eine Rolle von selbst genannt hat. Eine Zeile je Angabe. Hier entscheidet die Person nichts. -->
 
-- <Nummer der Aufgabe> · <Rolle> · <Angabe in einem Satz>
+- <Nummer der Aufgabe | aus einem früheren Workshop: UC-NN> · <Rolle> · <Angabe in einem Satz>

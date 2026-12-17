@@ -54,7 +54,7 @@ Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Fe
 ## 2. Workshop vorbereiten
 
 1. Lies `docs/rollen/analyst.md`, `docs/idee.md` und, falls vorhanden, `docs/use-cases/use-cases.md`. Die Wissens-Dateien liest du nicht; jede gehört nur dem Vertreter ihrer Gruppe.
-2. Lege `docs/whiteboard/whiteboard.md` neu an, nach `assets/whiteboard.md`. Trage ein, welche Benutzergruppen einen Vertreter haben und welche Gruppen aus `docs/idee.md` keinen haben.
+2. Lege `docs/whiteboard/whiteboard.md` neu an, nach `assets/whiteboard.md`. Gibt es schon eines aus einem früheren Workshop, übernimmst du vorher daraus jede Zeile unter „Vorgemerkt für den kleinen Workshop“ in das neue. Statt der Nummer der Aufgabe steht dann die Nummer des Use Case da, der aus ihr entstanden ist; gibt es keinen, der Name der Aufgabe. Trage ein, welche Benutzergruppen einen Vertreter haben und welche Gruppen aus `docs/idee.md` keinen haben.
 3. Trage die Fragen ein. Die ersten drei sind fest:
 
    | Nr | Frage | Was am Ende auf dem Whiteboard steht |
@@ -78,7 +78,7 @@ Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Fe
    2. Du schreibst unter die Frage: die Antwort jeder Rolle in kurzen Worten, worin alle einig sind, wo sie sich widersprechen, was offen bleibt. Jede Aufgabe, die eine Rolle nennt, trägst du in die Tabelle „Aufgaben“ ein.
    3. Jedes Teammitglied liest das Whiteboard und sagt dir, ob seine Antwort richtig wiedergegeben ist und ob es etwas anders sieht.
    4. Du passt das Whiteboard an.
-3. **Höchstens zwei Runden je Frage.** Bleibt danach ein Widerspruch, steht er unter „Widerspruch, entscheidet die Person“. Kann keine Rolle eine Frage beantworten, steht sie unter „Offen, klärt die Person“. Niemand rät, auch du nicht.
+3. **Höchstens zwei Runden je Frage.** Bleibt danach ein Widerspruch, siehst du in `AGENTS.md` unter „Wer entscheidet“ nach. Entscheidet eine Rolle, fragst du sie nach Entscheidung und Grund und schreibst beides unter „Von den Rollen entschieden“. Entscheidet die Person, steht er unter „Widerspruch, entscheidet die Person“. Kann keine Rolle eine Frage beantworten, steht sie unter „Offen, klärt die Person“. Niemand rät, auch du nicht.
 
 **Nur so genau, wie die Liste es braucht.** Diese Grenze hält das Whiteboard klein:
 
@@ -100,6 +100,7 @@ Melde in wenigen Zeilen:
 - die Zahl der Aufgaben in der Tabelle
 - die Benutzergruppen ohne Vertreter, falls es welche gibt
 - jeden Widerspruch und jeden offenen Punkt mit Nummer, in einem Satz
+- was die Rollen entschieden haben, mit Nummer, Rolle und Grund; die Person kann es ändern
 - was als Nächstes ansteht: Die Person füllt jedes Feld „Wahl (Person)“ und ruft `workshop` wieder auf.
 
 Dann stoppen.
@@ -119,7 +120,7 @@ Prüfe durch Suchen in den Dateien, nicht aus dem Gedächtnis. Ist ein Punkt nic
 - Jede Gruppe unter „Wer?“ steht in `docs/idee.md`.
 - Jeder Name nennt eine Tätigkeit und einen Gegenstand. Kein Name und keine Nummer kommt zweimal vor.
 - Jede Zeile unter „Aufgaben ohne Use Case“ hat einen Grund.
-- An Zeilen mit 📄 oder ✅, an der Spalte „Code“ und am Regel-Register hat sich nichts geändert.
+- An Zeilen mit 📄 oder ✅, an der Spalte „Code“, am Regel-Register und an den Daten hat sich nichts geändert.
 - Kein Platzhalter `<…>` steht mehr in der Überschrift, in der Liste und in der Tabelle „Aufgaben ohne Use Case“.
 
 ## 7. Melden und stoppen

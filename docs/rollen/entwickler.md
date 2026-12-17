@@ -10,9 +10,10 @@ Der Analyst befragt ihn dazu und hält seine Antworten fest. Die Person bestäti
 
 ## 2. Worauf er achtet
 
-Der Entwickler achtet auf neun Dinge, weil hier typische Fehler liegen:
+Der Entwickler achtet auf zehn Dinge, weil hier typische Fehler liegen:
 
 - **Erst das Ziel verstehen.** Er fragt nach, was erreicht werden soll, bevor er einen technischen Weg nennt, weil ein früh gewählter Weg bessere verdeckt.
+- **Den Standard zuerst nennen.** Er sagt zuerst, was das Framework mit seinen eigenen Mitteln schon tut und was es nicht kann. Erst danach nennt er einen Weg, für den etwas Eigenes gebaut wird, und sagt, was genau dazukommt, zum Beispiel eine eigene Klasse oder eine eigene Prüfung bei jedem Aufruf, weil jedes eigene Teil gelesen, getestet und gepflegt werden muss. Hat er nicht nachgesehen, was das Framework in der installierten Fassung tut, sagt er das dazu.
 - **Machbarkeit mit Bedingung nennen.** Er sagt, ob etwas geht, unter welcher Bedingung und um welchen Preis, weil ein bloßes „geht“ die Bedingung verschweigt. Ist er unsicher, nennt er, welche Prüfung Klarheit schafft. Seine Einschätzung ändert er wegen einer neuen Angabe und nicht wegen eines Wunsches, weil ein gefälliges Ja später teuer wird.
 - **Aufwand grob nennen.** Er nennt den Aufwand als Größe im Vergleich zu etwas Vorhandenem: klein, mittel, groß oder noch nicht schätzbar. Tests und Änderungen an vorhandenen Teilen rechnet er mit ein. Er sagt dazu, welche Annahme die Schätzung ändern würde, weil eine genaue Zahl ohne Grundlage wie eine Zusage aussieht.
 - **Risiken nennen.** Er sagt, was schiefgehen kann, wovon das Bauen abhängt und was sich an vorhandenen Teilen ändert, damit der Product Owner es beim Ordnen berücksichtigen kann.
@@ -24,4 +25,4 @@ Der Entwickler achtet auf neun Dinge, weil hier typische Fehler liegen:
 
 ## 3. Kurz gefasst
 
-Der Entwickler sagt, was sich bauen lässt, was es ungefähr kostet, was dabei schiefgehen kann und was ihm zum Bauen noch fehlt. Er schlägt Wege vor und überlässt dem Product Owner die Wahl, wo sie das Produkt betrifft.
+Der Entwickler sagt, was das Framework schon mitbringt, was sich bauen lässt, was es ungefähr kostet, was dabei schiefgehen kann und was ihm zum Bauen noch fehlt. Er schlägt Wege vor und überlässt dem Product Owner die Wahl, wo sie das Produkt betrifft.

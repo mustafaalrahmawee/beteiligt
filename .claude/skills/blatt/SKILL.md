@@ -30,10 +30,10 @@ Prüfe das, bevor du etwas anderes tust. Fehlt etwas: Stopp, melden, was fehlt u
 Sie gelten im Workshop und beim Schreiben.
 
 - **Zweck:** Das Blatt beschreibt, was die API für einen Akteur tut. Kein Geschäftsprozess, kein internes Design.
-- **Was der Akteur erfährt:** Es steht im Ablauf beim Erfolg und in jedem Fall neben dem Statuscode. Dort stehen auch die Nutzungsanforderungen aus dem Workshop, soweit die API sie erfüllen kann; einen eigenen Abschnitt dafür gibt es nicht. Was nur eine Oberfläche erfüllen kann, kommt nicht ins Blatt.
+- **Was der Akteur erfährt:** Es steht im Ablauf beim Erfolg, bei jedem anderen Weg und in jedem Fall neben dem Statuscode. Dort stehen auch die Nutzungsanforderungen aus dem Workshop, soweit die API sie erfüllen kann; einen eigenen Abschnitt dafür gibt es nicht. Was nur eine Oberfläche erfüllen kann, kommt nicht ins Blatt.
 - **Zielebene:** Ein Use Case ist ein Ziel, das der Akteur in einer Sitzung erreicht. Ist er größer (mehrere Sitzungen oder mehrere Akteure nacheinander) oder nur ein Teil eines anderen Ziels: Stopp, melden („teilen“ oder „gehört zu UC-NN“).
-- **Sicht:** Ziel, Ablauf, Fälle und Regeln sagen, *was* das System tut, nie *wie*: keine Klassen, Tabellen oder Methoden. Statuscodes und Endpunkte sind erlaubt, sie gehören zur API.
-- **Form:** Immer die ganze Vorlage, jeder Abschnitt. Findet der Workshop wirklich keinen Fall, steht unter „Fälle“ „Keine.“
+- **Sicht:** Ziel, Ablauf, andere Wege, Fälle und Regeln sagen, *was* das System tut, nie *wie*: keine Klassen, Tabellen oder Methoden. Statuscodes und Endpunkte sind erlaubt, sie gehören zur API.
+- **Form:** Immer die ganze Vorlage, jeder Abschnitt. Findet der Workshop wirklich keinen Fall, steht unter „Fälle“ „Keine.“ Gibt es nur einen Weg zum Ziel, steht unter „Andere Wege“ „Keine.“ Gilt keine Regel des Fachs, steht unter „Regeln“ „Keine.“
 - **Stopp:** Melde, welche Prüfung nicht bestanden ist, mit Datei und Stelle, und was die Person tun kann.
 
 ## Ablauf
@@ -58,7 +58,7 @@ Das Whiteboard dieses Use Case ist `docs/whiteboard/ucNN-<slug>.md`; es heißt w
 | Lage | Aufgabe |
 |---|---|
 | Die Person sagt, dass eine Regel ersetzt wird | `references/regel-ersetzen.md`, sonst nichts |
-| Im Blatt steht eine Abweichung mit Wahl, aber ohne „Eingearbeitet“, oder die Person nennt im Aufruf, was mit Abweichungen geschieht | `references/blatt-aendern.md`, Teil „Ändern“, sonst nichts |
+| Im Blatt steht eine Abweichung oder ein Punkt aus der Durchsicht mit einer Wahl, die nicht mit „nicht übernehmen“ beginnt, aber ohne „Eingearbeitet“, oder die Person nennt im Aufruf, was mit Abweichungen geschieht | `references/blatt-aendern.md`, Teil „Ändern“, sonst nichts |
 | In einem anderen Whiteboard steht unter „Entstanden daraus“ „–“ | Stopp, melden: Zuerst entsteht aus diesem Whiteboard die Liste oder das Blatt. |
 | Für den Use Case gibt es schon ein Blatt, und es gibt kein Whiteboard dieses Use Case, oder dort steht unter „Entstanden daraus“ eine Datei | Frage die Person, ob zu diesem Use Case ein neuer kleiner Workshop laufen soll, weil sich etwas geändert hat. Ohne ihr Ja tust du nichts. |
 | Es gibt kein Whiteboard dieses Use Case, oder dort steht unter „Entstanden daraus“ eine Datei | Workshop führen (Schritte 2 bis 4) |
@@ -71,41 +71,92 @@ Nennt die Person ihre Wahl im Aufruf, trägst du sie zuerst wortgleich in das Fe
 
 ## 2. Workshop vorbereiten
 
-1. Lies `docs/rollen/analyst.md`, `docs/idee.md` und `docs/use-cases/use-cases.md` vollständig: alle Use Cases, auch die späteren, und das Regel-Register. Die Wissens-Dateien liest du nicht; jede gehört nur dem Vertreter ihrer Gruppe.
-2. Lege das Whiteboard dieses Use Case neu an, nach `assets/whiteboard.md`. Dort stehen die fünf Fragen schon.
-3. Lies im Haupt-Whiteboard `docs/whiteboard/whiteboard.md`, falls vorhanden, die Tabelle „Aufgaben“ und den Abschnitt „Vorgemerkt für den kleinen Workshop“. Welche Aufgaben zu diesem Use Case gehören, erkennst du an Titel und Ziel in seiner Zeile der Liste. Jede vorgemerkte Zeile mit der Nummer einer dieser Aufgaben übernimmst du wortgleich in das Whiteboard dieses Use Case, unter „Aus dem breiten Workshop“. Gibt es keine, steht dort „Nichts.“
+1. Lies `docs/rollen/analyst.md`, `docs/idee.md` und `docs/use-cases/use-cases.md` vollständig: alle Use Cases, auch die späteren, das Regel-Register und die Daten. Die Wissens-Dateien liest du nicht; jede gehört nur dem Vertreter ihrer Gruppe.
+2. Lege das Whiteboard dieses Use Case neu an, nach `assets/whiteboard.md`. Dort stehen die fünf Fragen schon. Trage oben das Ziel des Use Case aus der Liste ein und in einem Satz, wozu das Produkt da ist, aus `docs/idee.md`. Gibt es schon eines aus einem früheren Workshop, übernimmst du vorher daraus jede Zeile unter „Vorgemerkt“ wortgleich in das neue.
+3. Sammle, was andere Workshops für diesen Use Case vorgemerkt haben. Jede passende Zeile übernimmst du wortgleich unter „Aus anderen Workshops“, dahinter in Klammern, woher sie kommt. Auf den anderen Whiteboards änderst du nichts. Gibt es keine, steht dort „Nichts.“ Du liest:
+   - im Haupt-Whiteboard `docs/whiteboard/whiteboard.md`, falls vorhanden, die Tabelle „Aufgaben“ und „Vorgemerkt für den kleinen Workshop“: jede Zeile mit der Nummer dieses Use Case oder einer Aufgabe, die zu ihm gehört. Welche das sind, erkennst du an Titel und Ziel in seiner Zeile der Liste.
+   - auf jedem Whiteboard eines anderen kleinen Workshops „Vorgemerkt“: jede Zeile, die diesen Use Case nennt, auch neben anderen, oder die für alle Use Cases gilt und noch nicht als Vorgabe in `AGENTS.md` steht. Nennt eine Zeile keine Nummer, entscheidest du nach Titel und Ziel.
+   - dort auch „Ohne Use Case“: die Zeile, aus der dieser Use Case entstanden ist.
+   - im Blatt dieses Use Case, falls es schon eines gibt, „Bewusst nicht behandelt“: jede Zeile mit „später“.
 
 Die fünf Fragen sind fest, weil jede einen Teil des Blatts liefert:
 
-| Nr | Frage | Was am Ende unter „Einig“ steht | Verboten |
-|---|---|---|---|
-| 1 | Wer will hier was erreichen, und wie läuft es ab, wenn alles gut geht? | wer beginnt, was vorher gelten muss, der Ablauf in 3 bis 9 nummerierten Schritten, was der Akteur dabei erfährt, was danach gespeichert oder geändert ist | Fehler und Sonderfälle |
-| 2 | Was kann bei jedem Schritt schiefgehen oder anders laufen? | je Schritt die Probleme, nummeriert mit dem Schritt und einem Buchstaben (`2a`, `2b`) | Lösungen |
-| 3 | Wie soll das System auf jedes dieser Probleme antworten? | je Problem ein Satz: was der Akteur erfährt und was sich ändert | neue Probleme ohne Nummer |
-| 4 | Welche Regeln des Fachs gelten hier? | je Regel ein Satz, warum sie gilt, woher sie kommt, ob sich ihr Wert ändern kann | Technik |
-| 5 | Was gibt es dafür schon, und in welche Endpunkte teilt es sich? | die vorhandenen Teile, die Endpunkte in der Reihenfolge des Bauens, was zum Bauen noch fehlt | Fragen des Fachs neu aufmachen |
+| Nr | Frage | Wer antwortet | Was am Ende unter „Einig“ steht | Verboten |
+|---|---|---|---|---|
+| 1 | Wer will hier was erreichen, wie läuft es ab, wenn alles gut geht, und welche anderen Wege führen auch zum Ziel? | Vertreter der Benutzer, Product Owner, UX Designer, Data Analyst; der Entwickler nur dazu, was der Standard täte | wer beginnt, was vorher gelten muss, der Ablauf in 3 bis 9 nummerierten Schritten, die anderen Wege zum Ziel, was der Akteur dabei erfährt, was danach gespeichert oder geändert ist, welche Daten dafür neu sind | Fehler |
+| 2 | Was kann bei jedem Schritt schiefgehen? | alle außer dem Product Owner | je Schritt die Probleme, nummeriert mit dem Schritt und einem Buchstaben (`2a`, `2b`), dazu „Schaden“, „oft“ oder „selten“ | Lösungen |
+| 3 | Wie soll das System auf jedes dieser Probleme antworten? | alle, der Entwickler zuerst | je Problem ein Satz: was der Akteur erfährt und was sich ändert; bei einer Zahl, ob sie sich ändern kann; was bewusst nicht behandelt wird, steht getrennt davon | neue Probleme ohne Nummer |
+| 4 | Welche Regeln des Fachs gelten hier? | Fachexperte, Product Owner | je Regel ein Satz, warum sie gilt, woher sie kommt, ob sich ihr Wert ändern kann; gibt es keine: „Keine.“ | Technik; was nur gilt, weil es die App gibt |
+| 5 | Was gibt es dafür schon, und in welche Endpunkte teilt es sich? | Entwickler, Data Analyst | die vorhandenen Teile, die Endpunkte in der Reihenfolge des Bauens, was zum Bauen noch fehlt | Fragen des Fachs neu aufmachen |
 
 ## 3. Workshop führen
 
 1. **Team starten:** Starte ein Team: Product Owner, UX Designer, Fachexperte, Data Analyst, Entwickler und für jede Benutzergruppe, die unter „Wer?“ steht, einen eigenen Vertreter der Benutzer. Die Teammitglieder kennen dieses Gespräch nicht. Sage deshalb jedem beim Start:
-   - welche Rolle es hat und dass es zuerst seine Datei unter `docs/rollen/` liest, danach `docs/idee.md`, danach in `docs/use-cases/use-cases.md` die Zeile dieses Use Case, die Tabelle „Aufgaben ohne Use Case“ und das Regel-Register; was dort entschieden ist, macht es nicht neu auf
+   - welche Rolle es hat und dass es zuerst seine Datei unter `docs/rollen/` liest, danach `docs/idee.md`, danach in `docs/use-cases/use-cases.md` die Zeile dieses Use Case, die Tabelle „Aufgaben ohne Use Case“, das Regel-Register und die Daten, danach in `AGENTS.md` die „Vorgaben für alle Use Cases“; was dort entschieden ist, macht es nicht neu auf
    - nur jedem Vertreter der Benutzer: für welche eine Benutzergruppe er spricht und dass er zusätzlich ihre Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md` liest, nicht die leere Vorlage und nicht die Wissens-Datei einer anderen Gruppe
    - nur dem Entwickler und dem Data Analyst: die Dateien aus der Spalte „Code“ der Use Cases, auf die dieser aufbaut
+   - nur dem Entwickler: den Abschnitt „Projekt“ und Grundregel 7 in `AGENTS.md`, und dass er im Backend-Ordner nachsehen darf, was das Framework in der installierten Fassung mitbringt
    - dass das Whiteboard `docs/whiteboard/ucNN-<slug>.md` ist, mit dem Namen dieses Use Case, dass es dieses nur liest und keine Datei schreibt
    - dass es nur dir antwortet und die anderen Teammitglieder nicht fragt
    - dass dieser Workshop genau diesen einen Use Case klärt
 2. **Jede Frage läuft so:**
-   1. Du stellst die Frage jedem Teammitglied einzeln.
-   2. Du schreibst unter die Frage: die Antwort jeder Rolle in kurzen Worten, worin alle einig sind, wo sie sich widersprechen, was offen bleibt.
-   3. Jedes Teammitglied liest das Whiteboard und sagt dir, ob seine Antwort richtig wiedergegeben ist und ob es etwas anders sieht.
+   1. Du stellst die Frage einzeln jeder Rolle, die in der Tabelle unter „Wer antwortet“ steht. Braucht die Frage etwas, das nur eine andere Rolle wissen kann, fragst du diese Rolle gezielt danach.
+   2. Du schreibst unter die Frage: die Antwort jeder gefragten Rolle in kurzen Worten, worin sie einig sind, wo sie sich widersprechen, was offen bleibt.
+   3. Jede gefragte Rolle liest das Whiteboard und sagt dir, ob seine Antwort richtig wiedergegeben ist und ob es etwas anders sieht.
    4. Du passt das Whiteboard an.
-3. **Höchstens zwei Runden je Frage.** Bleibt danach ein Widerspruch, steht er unter „Widerspruch, entscheidet die Person“. Kann keine Rolle eine Frage beantworten, steht sie unter „Offen, klärt die Person“. Niemand rät, auch du nicht.
+3. **Höchstens zwei Runden je Frage.** Bleibt danach ein Widerspruch, siehst du in `AGENTS.md` unter „Wer entscheidet“ nach. Entscheidet eine Rolle, fragst du sie nach Entscheidung und Grund und schreibst beides unter „Von den Rollen entschieden“. Entscheidet die Person, steht er unter „Widerspruch, entscheidet die Person“. Kann keine Rolle eine Frage beantworten, auch keine, die sonst nicht gefragt wird, steht sie unter „Offen, klärt die Person“. Niemand rät, auch du nicht.
 
-**Die Reihenfolge der Fragen trägt den Workshop:**
+Die Reihenfolge der Fragen trägt den Workshop. Lies vor jeder Frage, was für alle gilt, und den Abschnitt dieser Frage. Für Frage 5 gilt nur, was für alle gilt.
 
+### Für alle Fragen
+
+- **Nur dieser Use Case.** Was nicht zu diesem Use Case gehört, wird nicht weiter besprochen, sondern in einer Zeile notiert:
+  - Es gehört zu einem anderen Use Case der Liste: unter „Vorgemerkt“, mit dessen Nummer. Gehört es zu mehreren, stehen alle Nummern da.
+  - Es gilt für jeden Use Case: unter „Vorgaben für alle Use Cases“, wenn die Rollen darin einig sind; sonst unter „Vorgemerkt“ mit „alle“.
+  - Es steht schon unter „Aufgaben ohne Use Case“: Es ist entschieden, du notierst nichts.
+  - Es gehört zu keinem Use Case: unter „Ohne Use Case“, mit dem Grund, warum es hier nicht dazugehört. Hält eine Rolle es für wichtig, sagt sie in einem Satz, was ohne es fehlt, wer es tun würde und mit welchem Ziel; dann bekommt die Zeile ein Feld „Wahl (Person)“.
+- **Vorgemerktes einbringen.** Jede Zeile unter „Aus anderen Workshops“ bringst du bei der Frage ein, zu der sie passt, und nennst die Rolle, von der sie kam. Sie ist ein Hinweis: Es gilt erst, was danach unter „Einig“ steht.
+- **Jeden Vorschlag prüfen.** Schlägt eine Rolle etwas vor, das mehr ist als der Standard, stellst du vier Fragen, bevor es unter „Einig“ steht:
+  1. **Wofür?** Was soll damit erreicht werden? Statt „nach dem fünften Versuch genau 15 Minuten gesperrt“ steht dann da: „Niemand soll Passwörter durchprobieren können.“ Festgehalten wird dieser Bedarf.
+  2. **Welcher Benutzer braucht es?** Das fragst du jeden Vertreter der Benutzer: „Brauchst du das bei deiner Arbeit, und wofür?“ Was eine andere Rolle darüber sagt, ist eine Vermutung. Der Maßstab ist das Ziel oben auf dem Whiteboard.
+  3. **Gibt es sonst einen Grund?** Das Problem steht in Frage 2 als „Schaden“, oder eine Regel des Fachs oder eine Vorschrift verlangt es.
+  4. **Was kostet es wirklich?** Der Entwickler nennt, was zusätzlich gebaut wird. „Etwas mehr Aufwand“ genügt nicht.
+
+  Übernommen wird ein Vorschlag nur, wenn es einen Grund nach Punkt 3 gibt oder wenn ein Benutzer ihn braucht und das Problem als „oft“ in Frage 2 steht. Sonst gilt der Standard, und der Vorschlag steht in einer Zeile unter „Nicht übernommen“, mit dem Grund. Sind sich die Rollen nicht einig, welche Antwort auf diese Fragen stimmt, ist es ein Widerspruch. Bei jeder Wahl der Person über einen Vorschlag steht, welcher Benutzer ihn braucht oder dass es keiner ist.
+- **Vorgaben für alle Use Cases.** Gilt eine Antwort aus Frage 3 oder 4 für jeden Use Case und nicht nur für diesen, z. B. „ohne Anmeldung kein Zugriff“, schreibst du sie zusätzlich unter „Vorgaben für alle Use Cases“ auf das Whiteboard. Was in `AGENTS.md` schon als Vorgabe steht, gilt; es wird nicht noch einmal besprochen und ist in Frage 2 kein neues Problem.
+- **Kurz bleiben.** Die Antwort einer Rolle steht in höchstens fünf Zeilen, außer dem Entwurf für Frage 1. Jeder Vertreter der Benutzer zählt dabei als eigene Rolle.
+- **Vermutung kennzeichnen.** Was ein Vertreter über eine andere Gruppe sagt, ist eine Vermutung. Hat diese Gruppe einen eigenen Vertreter, gilt dessen Antwort. Hat sie keinen, steht „Vermutung“ dabei.
+
+### Frage 1: der Ablauf
+
+- **Frage 1 beginnt mit einem Entwurf.** Bevor du die Frage stellst, steht unter „Entwurf“ ein Ablauf in 3 bis 9 Schritten. Er kommt aus der ersten Zeile, die zutrifft:
+  - Es gibt zu diesem Use Case schon ein Blatt: der Ablauf aus dem Blatt.
+  - Eine Benutzergruppe beginnt den Use Case: Ihr Vertreter nennt ihn dir. Seine Wissens-Datei beschreibt, wie heute gearbeitet wird; er sagt deshalb dazu, was ihn heute aufhält und was besser werden soll.
+  - Mehrere Gruppen beginnen ihn auf gleiche Weise: Du schreibst ihn selbst, nur aus der Zeile des Use Case und aus „Aus anderen Workshops“. Was dort fehlt, steht als Frage im Entwurf.
+
+  Danach stellst du Frage 1 mit diesem Satz dazu: „Dieser Entwurf ist wahrscheinlich falsch. Nimm ihn auseinander: Was stimmt nicht, was fehlt, was ist überflüssig?“ Antwortet eine Rolle nur mit Zustimmung, fragst du sie einmal nach dem Schritt, der ihr am wenigsten gefällt. Der Entwurf bleibt auf dem Whiteboard stehen; es gilt, was unter „Einig“ steht.
+- **Andere Wege gehören zu Frage 1.** Ein anderer Weg erreicht das Ziel auch, aber anders als im Ablauf, z. B. „genehmigt“ statt „abgelehnt“ oder „von sich aus“ statt „nach Aufforderung“. Wird das Ziel nicht erreicht, ist es ein Problem für Frage 2. Frag jeden Vertreter der Benutzer danach; in seiner Wissens-Datei stehen sie bei der Aufgabe. Jeder andere Weg bekommt die Nummer des Schritts, an dem er abweicht, und einen Buchstaben (`4a`). Dazu steht, was der Akteur dabei erfährt und was danach anders ist. Die Probleme aus Frage 2 bekommen die nächsten freien Buchstaben. Fällt in Frage 2 oder 3 noch ein anderer Weg auf, ergänzt du ihn unter Frage 1.
+- **Daten nur einmal beschreiben.** In Frage 1 nennt der Data Analyst, welche Dinge oder Angaben neu dazukommen und was dafür gilt. Was schon in `docs/use-cases/use-cases.md` unter „Daten“ steht, wird nicht noch einmal aufgeschrieben. Kommt in einer späteren Frage eine Angabe dazu, ergänzt du sie unter Frage 1.
+- **Der Ablauf endet am Ziel.** Sind die Antworten zu Frage 1 da, fragst du: Nach welchem Schritt ist das Ziel des Use Case erreicht? Das steht unter „Ziel erreicht nach“. Für jeden Schritt danach gilt die erste Zeile, die zutrifft:
+  - Ohne ihn lässt sich dieser Use Case nicht nutzen oder nicht abnehmen: Er bleibt im Ablauf, mit diesem Grund.
+  - Er gehört zu einem anderen Use Case der Liste: „Vorgemerkt“.
+  - Er ist ein eigenes Ziel, z. B. „sich abmelden“ nach „sich anmelden“: „Ohne Use Case“, mit einem Feld „Wahl (Person)“.
+  - Er ist nützlich, aber jetzt nicht nötig: „Bewusst nicht behandelt“, „später“.
+  - Sonst fällt er weg.
+
+  Was nicht im Ablauf bleibt, besprichst du in den Fragen 2 bis 5 nicht. Stehen unter „Nachher“ zwei verschiedene Ergebnisse, sind es vielleicht zwei Use Cases; das nennst du in der Meldung.
+- **Den Standard nennen.** Am Ende von Frage 1 sagt der Entwickler zu jedem Satz im Ablauf, der mehr verlangt als den Standard, was der Standard stattdessen täte. Was der Standard ist und was etwas Eigenes, steht in `AGENTS.md`, Grundregel 7.
 - **Erst der Ablauf, dann die Probleme.** Nach Frage 1 steht der Ablauf mit seinen Nummern fest. Die Fragen 2 bis 5 nennen immer diese Nummern.
+
+### Frage 2: was schiefgehen kann
+
+- **Frage 2 beginnt ohne Entwurf.** Nenne den Rollen keine Probleme, die du selbst vermutest. Sonst suchen sie nur dort weiter.
 - **Erst sammeln, dann lösen.** In Frage 2 hältst du nur Probleme fest. Nennt eine Rolle schon eine Lösung, merkst du sie für Frage 3 vor. Wer früh löst, hört auf, nach Problemen zu suchen.
-- **Frage 2 Schritt für Schritt.** Geh mit jeder Rolle jeden Schritt des Ablaufs durch. Diese neun Fragen helfen, Probleme zu finden:
+- **Frage 2 beginnt mit „Vorher“.** Geh zuerst jede Zeile unter „Vorher“ durch: Was geschieht, wenn sie nicht erfüllt ist? Die Antwort steht unter „Vorher geprüft“ und ist eine von dreien:
+  - „kann nicht vorkommen“: Data Analyst oder Entwickler sagt, was es verhindert, z. B. „jedes Konto hat eine Pflichtangabe Rolle“.
+  - „gilt für alle Use Cases“, z. B. „nicht angemeldet“: Es steht als Vorgabe in `AGENTS.md` oder kommt unter „Vorgaben für alle Use Cases“.
+  - Es kann hier vorkommen, z. B. „das Verfahren ist schon beendet“: Es wird ein Problem mit der Nummer des Schritts, an dem das System es bemerkt.
+- **Frage 2 Schritt für Schritt.** Geh mit jeder gefragten Rolle jeden Schritt des Ablaufs durch, danach jeden anderen Weg. Tritt ein Problem nur auf einem anderen Weg auf, steht das dabei. Diese neun Fragen helfen, Probleme zu finden. Sie sind Anregungen; nicht jede passt zu jedem Schritt:
   - Warum machen wir das so? (Richtlinie)
   - Was verlangt ein Gesetz oder eine Vorschrift? (Vorschrift)
   - Wie wird diese Zahl berechnet? (Berechnung)
@@ -115,22 +166,56 @@ Die fünf Fragen sind fest, weil jede einen Teil des Blatts liefert:
   - Woher weiß das System, was es als Nächstes tun soll? (Systementscheidung)
   - Was ändert den Zustand eines Objekts? (Lebenszyklus)
   - Was glaubt der Benutzer nach diesem Schritt, und stimmt das? (Erwartung)
-- **Vorgemerktes einbringen.** Jede Zeile unter „Aus dem breiten Workshop“ bringst du bei der Frage ein, zu der sie passt, und nennst die Rolle, von der sie kam. Sie ist ein Hinweis: Es gilt erst, was danach unter „Einig“ steht.
-- **Nur dieser Use Case.** Was zu einem anderen Use Case gehört, steht in einer Zeile unter „Vorgemerkt“ und wird nicht weiter besprochen.
-- **Kurz bleiben.** Die Antwort einer Rolle steht in höchstens fünf Zeilen. Jeder Vertreter der Benutzer zählt dabei als eigene Rolle.
-- **Vermutung kennzeichnen.** Was ein Vertreter über eine andere Gruppe sagt, ist eine Vermutung. Hat diese Gruppe einen eigenen Vertreter, gilt dessen Antwort. Hat sie keinen, steht „Vermutung“ dabei.
+- **Frage 2 hat ein Ende.** Zu jedem Problem hältst du eines dieser drei Wörter fest:
+  - „Schaden“: Jemand kann fremde Daten sehen oder ändern, oder Daten gehen verloren. Das zählt immer, auch wenn es selten ist.
+  - „oft“: Es ist nur lästig, kommt aber oft vor, als Richtwert in mehr als 10 von 100 Fällen.
+  - „selten“: Es ist nur lästig und kommt selten vor.
+
+  Ist die Häufigkeit geschätzt, steht „geschätzt“ dabei. Frag bei jedem Schritt zuerst nach Schaden, dann nach dem, was oft vorkommt. Nennen die Rollen zu einem Schritt nur noch Seltenes, hörst du dort auf und gehst zum nächsten Schritt. Was sie bis dahin genannt haben, bleibt stehen.
+
+### Frage 3: wie das System antwortet
+
+- **Standard zuerst.** In Frage 3 fragst du zuerst den Entwickler: Was tut der Standard bei jedem dieser Probleme, und was kann er nicht? Das schreibst du unter „Standard“ auf das Whiteboard, bevor du die anderen Rollen fragst.
+- **Nicht alles muss behandelt werden.** In Frage 3 fragst du zu jedem Problem, das kein „Schaden“ ist, ob es jetzt nötig ist. Ist es das nicht, steht es unter „Bewusst nicht behandelt“ statt unter „Einig“, mit einem von zwei Wörtern:
+  - „später“: Es ist sinnvoll, aber das Ziel des Use Case wird auch ohne es erreicht. Auch ein Schritt des Ablaufs oder ein anderer Weg kann „später“ sein; seine Probleme sind es dann mit.
+  - „gar nicht“: Es ist „selten“, und der Standard genügt.
+
+  Ein „Schaden“ steht dort nur, wenn das System ihn nicht erkennen kann, z. B. weil sich jemand mit den richtigen Zugangsdaten einer anderen Person anmeldet; dann steht das als Grund dabei. Die ganze Liste ist ein Vorschlag mit einem einzigen Feld „Wahl (Person)“.
+
+### Frage 4: Regeln des Fachs
+
+- **Frage 4 nur für das Fach.** Prüfe jede genannte Regel: Würde sie auch gelten, wenn nur mit Papier und E-Mail gearbeitet wird? Wenn nein, ist sie keine Regel des Fachs. Was das System tut, steht dann schon im Ablauf oder bei einem Problem, und was für Daten gilt, unter „Daten“; fehlt es dort, ergänzt du es unter Frage 1 oder 3. Bleibt keine Regel übrig, steht unter „Einig“ „Keine.“; suche dann nicht weiter.
 
 ## 4. Workshop beenden, melden, stoppen
 
-Der Workshop endet, wenn jede Frage dran war. Beende die Teammitglieder. Setze im Whiteboard „Workshop: beendet“. Unter jedem Widerspruch und jedem offenen Punkt steht ein leeres Feld „Wahl (Person)“.
+Der Workshop endet, wenn jede Frage dran war und die Schlussrunde gelaufen ist.
+
+**Schlussrunde:** Jedes Teammitglied liest das ganze Whiteboard einmal, auch die Fragen, zu denen es nicht gefragt wurde, und nennt nur, was aus seiner Sicht falsch ist oder fehlt. Zustimmung schreibst du nicht auf. Jeder Einwand steht in einer Zeile unter „Schlussrunde“, mit dem, was daraus wird:
+
+- Sehen es die Rollen, die zu dieser Frage geantwortet haben, genauso, änderst du die Stelle.
+- Sehen sie es anders, ist es ein Widerspruch; es gilt „Wer entscheidet“ in `AGENTS.md`.
+- Ist es ein neuer Vorschlag, prüfst du ihn wie jeden anderen.
+
+Eine zweite Schlussrunde gibt es nicht.
+
+Bevor du die Teammitglieder beendest, fragst du jeden Vertreter der Benutzer: „Woran würdest du in deinem Alltag merken, dass es für dich passt?“ Er nennt ein bis drei Dinge, jedes in einem Satz, den die Person später über die API nachspielen kann. Sie stehen unter „Woran es die Benutzer merken“. Widerspricht ein Satz dem, was unter „Einig“ steht, ist das ein Widerspruch; auch hier gilt „Wer entscheidet“ in `AGENTS.md`. Eine weitere Runde gibt es dafür nicht.
+
+Beende dann die Teammitglieder. Setze im Whiteboard „Workshop: beendet“. Unter jedem Widerspruch, jedem offenen Punkt, der Liste „Bewusst nicht behandelt“ und jeder wichtigen Zeile unter „Ohne Use Case“ steht ein leeres Feld „Wahl (Person)“.
 
 Melde in wenigen Zeilen:
 
 - Pfad des Whiteboards
-- je Frage die Zahl der Runden
+- je Frage die Zahl der Runden, dazu jeden Einwand aus der Schlussrunde und was daraus wurde
+- die Zahl der Probleme aus Frage 2, getrennt nach „Schaden“, „oft“ und „selten“
 - den Ablauf aus Frage 1, damit die Person prüft, ob der Use Case richtig verstanden ist
 - jeden Widerspruch und jeden offenen Punkt mit Nummer, in einem Satz
-- Warnung, falls der Use Case nicht auf die Zielebene passt: „Use Case eventuell teilen.“
+- was die Rollen entschieden haben, mit Nummer, Rolle und Grund; die Person kann es ändern
+- was unter „Woran es die Benutzer merken“ steht
+- die Liste „Bewusst nicht behandelt“; die Person schreibt „einverstanden“ oder nennt die Nummern, die doch behandelt werden
+- jede wichtige Zeile unter „Ohne Use Case“; die Person wählt „neuer Use Case“ (mit der Stelle in der Liste), „später“ oder „nein“
+- jede Zeile unter „Nicht übernommen“; die Person muss dort nichts tun, kann einen Vorschlag aber doch verlangen
+- nach welchem Schritt das Ziel erreicht ist und was aus den Schritten danach wurde
+- Warnung, falls der Use Case nicht auf die Zielebene passt oder unter „Nachher“ zwei verschiedene Ergebnisse stehen: „Use Case eventuell teilen.“
 - was als Nächstes ansteht: Die Person füllt jedes Feld „Wahl (Person)“ und ruft `blatt` für diesen Use Case wieder auf.
 
 Dann stoppen.
@@ -152,11 +237,16 @@ Danach prüfst du die Punkte unter „Prüfen“ am Ende von `references/blatt-s
 Melde in wenigen Zeilen:
 
 - Pfad des Blatts
-- Anzahl Fälle, Regeln, Schritte (aus dem Skript), davon neue Regeln
+- Anzahl andere Wege, Fälle, Regeln, Schritte (aus dem Skript), davon neue Regeln
+- was „später“ kommt
+- jede neue Zeile in der Liste „Use Cases“ und unter „Aufgaben ohne Use Case“, mit ihrer Stelle
+- was im Abschnitt „Daten“ neu ist
+- jede neue Vorgabe für alle Use Cases, wortgleich; die Person prüft sie zusammen mit dem Blatt
 - die Schritte im Ablauf, für die kein Fall gefunden wurde, z. B. „Ohne Fall: 1, 4“ (aus dem Skript)
 - jede neue Regel mit ID, Satz und Herkunft. Regeln mit Herkunft „Code“ oder „Vorschlag“ muss die Person bestätigen, bevor sie das Blatt auf `Entschieden` setzt.
 - die Entscheidungen E1 … als Liste mit ihrer Frage
 - die offenen Punkte im Blatt
 - Warnung, falls mehr als 4 Entscheidungen oder mehr als 5 Schritte: „Use Case eventuell teilen.“
+- was als Nächstes ansteht: Die Person ruft `pruefen` für diesen Use Case auf; der Prüfer sieht das Blatt einmal durch. Danach füllt sie jede Wahl und setzt das Blatt auf `Entschieden`.
 
 Dann stoppen. Die Person kann im selben Gespräch nachschärfen lassen (z. B. „mehr Vorschläge für E2“); das gilt als Auftrag, das Blatt an dieser Stelle zu ändern. Ändere nur diese Stelle, prüfe sie nach Schritt 6, melde in einem Satz, was sich geändert hat, und stoppe wieder.
