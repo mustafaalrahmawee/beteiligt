@@ -35,12 +35,9 @@ return [
     | are able to authenticate the request, Sanctum will use the bearer
     | token that's present on an incoming request for authentication.
     |
-    | Hier leer: Angemeldet ist nur, wer einen Nachweis mitschickt. Eine
-    | Sitzung im Browser ginge an BR-009 und BR-012 vorbei.
-    |
     */
 
-    'guard' => [],
+    'guard' => ['web'],
 
     /*
     |--------------------------------------------------------------------------

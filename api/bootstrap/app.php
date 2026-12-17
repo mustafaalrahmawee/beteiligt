@@ -1,11 +1,9 @@
 <?php
 
-use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -15,34 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Eine Anmeldeseite gibt es nicht; ohne das hier endet ein Aufruf ohne Anmeldung und ohne Accept-Header mit 500.
-        $middleware->redirectGuestsTo(null);
+        //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
-
-        $exceptions->render(function (ValidationException $exception, Request $request) {
-            if (! $request->is('api/*')) {
-                return null;
-            }
-
-            return response()->json([
-                'message' => 'Die Angaben sind nicht vollständig oder stimmen nicht.',
-                'code' => 'invalid_input',
-                'errors' => $exception->errors(),
-            ], $exception->status);
-        });
-
-        $exceptions->render(function (AuthenticationException $exception, Request $request) {
-            if (! $request->is('api/*')) {
-                return null;
-            }
-
-            return response()->json([
-                'message' => 'Sie sind nicht angemeldet. Der Aufruf wurde nicht ausgeführt, und es wurde nichts gespeichert. Bitte melden Sie sich neu an.',
-                'code' => 'unauthenticated',
-            ], 401);
-        });
     })->create();
