@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\FailedLoginCounter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -67,6 +68,23 @@ class AuthController extends Controller
         return response()->json([
             'data' => ['token' => $token, ...(new AccountResource($user))->resolve($request)],
         ], 201);
+    }
+
+    public function user(Request $request): AccountResource
+    {
+        // BR-008: Für jede Person gelten immer die Rolle und die Fachstelle, die gerade an ihrem Konto stehen.
+        return new AccountResource($request->user());
+    }
+
+    public function logout(Request $request): JsonResponse
+    {
+        // BR-015: Wenn sich jemand abmeldet, dann endet nur die Anmeldung, mit der er gerade arbeitet.
+        // BR-016: Wenn sich jemand abmeldet, dann wird diese Anmeldung sofort gelöscht.
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'message' => 'Sie sind abgemeldet. Beendet ist nur diese eine Anmeldung. Andere Anmeldungen Ihres Kontos gelten weiter.',
+        ]);
     }
 
     private function rejectWhileLocked(int $seconds): void
