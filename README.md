@@ -7,12 +7,18 @@ Gebaut wird das Projekt mit KI-Agenten in kleinen Schritten: Ein Agent baut gena
 anderer prüft ihn gegen die Anforderung, und dazwischen entscheide ich.
 
 **Zum Einstieg: [docs/ENGINEERING.md](docs/ENGINEERING.md)** zeigt in zehn Minuten, wie der Ablauf
-funktioniert, was die Prüfung gefunden hat und wo man jede Behauptung nachlesen kann.
+funktioniert, was die Prüfung gefunden hat, was nicht gut war und wo man jede Behauptung nachlesen
+kann.
 
 ## Stand
 
-In Arbeit. Gebaut und geprüft ist der erste Endpunkt, `POST /api/logins` (Anmelden). 29 Use Cases
-stehen in der [Liste](docs/use-cases/use-cases.md). Behörde, Zahlen und Benutzer sind ausgedacht.
+In Arbeit. Der erste Use Case, „Am Produkt anmelden“, war mit drei Endpunkten gebaut und geprüft. Der
+Code war mir aber zu aufwendig. Deshalb habe ich den Ablauf verbessert und den Use Case zurückgesetzt;
+als Nächstes entsteht er neu. Der erste Durchlauf steht im
+[Commit 9bcf785](https://github.com/mustafaalrahmawee/beteiligt/tree/9bcf785).
+
+29 Use Cases stehen in der [Liste](docs/use-cases/use-cases.md). Behörde, Zahlen und Benutzer sind
+ausgedacht.
 
 ## Technik
 
@@ -30,13 +36,9 @@ docker compose up -d
 docker compose exec api php artisan migrate --seed
 ```
 
-Anmelden mit einem Testkonto:
-
-```bash
-curl -X POST http://localhost:8000/api/logins \
-  -H 'Content-Type: application/json' -H 'Accept: application/json' \
-  -d '{"email":"bauaufsicht@test.example","password":"beteiligt-test"}'
-```
+Zurzeit läuft damit nur das Grundgerüst, ein Endpunkt des Produkts ist noch nicht wieder gebaut. Das
+Anmelden aus dem ersten Durchlauf lässt sich im Commit 9bcf785 ausprobieren; der Befehl steht dort in
+der README.
 
 Tests:
 
