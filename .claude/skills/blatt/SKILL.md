@@ -91,20 +91,19 @@ Die fünf Fragen sind fest, weil jede einen Teil des Blatts liefert:
 
 ## 3. Workshop führen
 
-1. **Team starten:** Starte ein Team: Product Owner, UX Designer, Fachexperte, Data Analyst, Entwickler und für jede Benutzergruppe, die unter „Wer?“ steht, einen eigenen Vertreter der Benutzer. Die Teammitglieder kennen dieses Gespräch nicht. Sage deshalb jedem beim Start:
-   - welche Rolle es hat und dass es zuerst seine Datei unter `docs/rollen/` liest, danach `docs/idee.md`, danach in `docs/use-cases/use-cases.md` die Zeile dieses Use Case, die Tabelle „Aufgaben ohne Use Case“, das Regel-Register und die Daten, danach in `AGENTS.md` die „Vorgaben für alle Use Cases“; was dort entschieden ist, macht es nicht neu auf
-   - nur jedem Vertreter der Benutzer: für welche eine Benutzergruppe er spricht und dass er zusätzlich ihre Wissens-Datei `docs/rollen/wissen-<benutzergruppe>.md` liest, nicht die leere Vorlage und nicht die Wissens-Datei einer anderen Gruppe
-   - nur dem Entwickler und dem Data Analyst: die Dateien aus der Spalte „Code“ der Use Cases, auf die dieser aufbaut
-   - nur dem Entwickler: den Abschnitt „Projekt“ und Grundregel 7 in `AGENTS.md`, und dass er im Backend-Ordner nachsehen darf, was das Framework in der installierten Fassung mitbringt
-   - dass das Whiteboard `docs/whiteboard/ucNN-<slug>.md` ist, mit dem Namen dieses Use Case, dass es dieses nur liest und keine Datei schreibt
-   - dass es nur dir antwortet und die anderen Teammitglieder nicht fragt
-   - dass dieser Workshop genau diesen einen Use Case klärt
+1. **Kein Team starten.** Jede Frage geht als ein einziger Aufruf des Werkzeugs `Workflow` mit dem Skript `.claude/skills/blatt/scripts/frage.js` (als `scriptPath`, ganzer Pfad) an die Rollen. Jede Rolle startet dafür neu, liest ihre Dateien und das Whiteboard und antwortet für sich. Was jede Rolle liest und welche Regeln für sie gelten, steht im Skript. In `args` gibst du nur an:
+   - `projekt` (ganzer Pfad), `useCase` (Nummer und Titel), `whiteboard` (`docs/whiteboard/ucNN-<slug>.md`)
+   - `modell`, wenn die Person im Aufruf eines für die Rollen nennt; sonst lässt du es weg
+   - `frage`: was alle gefragten Rollen beantworten, mit dem, was in diesem Skill für die Frage gilt
+   - `rollen`: wer gefragt wird, nach der Tabelle in Schritt 2. Namen: `product-owner`, `vertreter-der-benutzer`, `ux-designer`, `fachexperte`, `data-analyst`, `entwickler`. Den Vertreter der Benutzer gibt es für jede Benutzergruppe unter „Wer?“ einmal, mit `gruppe`.
+   - je Rolle, wenn nötig, `zusatz` (was nur sie gefragt wird) und `dateien` (was nur sie zusätzlich liest): Entwickler und Data Analyst bekommen die Dateien aus der Spalte „Code“ der Use Cases, auf die dieser aufbaut
 2. **Jede Frage läuft so:**
-   1. Du stellst die Frage einzeln jeder Rolle, die in der Tabelle unter „Wer antwortet“ steht. Braucht die Frage etwas, das nur eine andere Rolle wissen kann, fragst du diese Rolle gezielt danach.
-   2. Du schreibst unter die Frage: die Antwort jeder gefragten Rolle in kurzen Worten, worin sie einig sind, wo sie sich widersprechen, was offen bleibt.
-   3. Jede gefragte Rolle liest das Whiteboard und sagt dir, ob seine Antwort richtig wiedergegeben ist und ob es etwas anders sieht.
-   4. Du passt das Whiteboard an.
-3. **Höchstens zwei Runden je Frage.** Bleibt danach ein Widerspruch, siehst du in `AGENTS.md` unter „Wer entscheidet“ nach. Entscheidet eine Rolle, fragst du sie nach Entscheidung und Grund und schreibst beides unter „Von den Rollen entschieden“. Entscheidet die Person, steht er unter „Widerspruch, entscheidet die Person“. Kann keine Rolle eine Frage beantworten, auch keine, die sonst nicht gefragt wird, steht sie unter „Offen, klärt die Person“. Niemand rät, auch du nicht.
+   1. Das Whiteboard ist auf dem neuesten Stand, bevor du fragst. Eine Rolle weiß nur, was in ihren Dateien und auf dem Whiteboard steht; an frühere Aufrufe erinnert sie sich nicht.
+   2. Du startest den Aufruf und wartest, bis er fertig ist. Dann liest du die ganze Ausgabe-Datei; die Meldung selbst kann gekürzt sein. Steht eine Rolle unter `ohneAntwort`, fragst du nur sie noch einmal.
+   3. Du schreibst unter die Frage: die Antwort jeder gefragten Rolle in kurzen Worten, worin sie einig sind, wo sie sich widersprechen, was offen bleibt. Was du weglässt, ist für die nächste Frage verloren.
+   4. Fragen an verschiedene Rollen, die nicht aufeinander aufbauen, stellst du im selben Aufruf, jede als `zusatz`.
+3. **Eine zweite Runde gibt es nur, wo sie nötig ist**, und nur mit den Rollen, die es betrifft: wenn sich Rollen widersprechen, wenn du eine Antwort nicht verstehst oder wenn ein Vorschlag zu prüfen ist. In Frage 3 liest der Entwickler immer noch einmal, was unter „Einig“ steht, und sagt, was davon nicht stimmt oder etwas Eigenes verlangt. Ob ihre Antworten richtig wiedergegeben sind, prüfen die Rollen in der Schlussrunde.
+4. **Höchstens zwei Runden je Frage.** Bleibt danach ein Widerspruch, siehst du in `AGENTS.md` unter „Wer entscheidet“ nach. Entscheidet eine Rolle, fragst du sie nach Entscheidung und Grund und schreibst beides unter „Von den Rollen entschieden“. Entscheidet die Person, steht er unter „Widerspruch, entscheidet die Person“. Kann keine Rolle eine Frage beantworten, auch keine, die sonst nicht gefragt wird, steht sie unter „Offen, klärt die Person“. Niemand rät, auch du nicht.
 
 Die Reihenfolge der Fragen trägt den Workshop. Lies vor jeder Frage, was für alle gilt, und den Abschnitt dieser Frage. Für Frage 5 gilt nur, was für alle gilt.
 
@@ -176,6 +175,12 @@ Die Reihenfolge der Fragen trägt den Workshop. Lies vor jeder Frage, was für a
 ### Frage 3: wie das System antwortet
 
 - **Standard zuerst.** In Frage 3 fragst du zuerst den Entwickler: Was tut der Standard bei jedem dieser Probleme, und was kann er nicht? Das schreibst du unter „Standard“ auf das Whiteboard, bevor du die anderen Rollen fragst.
+- **Drei Dinge immer nachsehen.** Im selben Aufruf sieht der Entwickler im Code und in der installierten Fassung des Frameworks nach, auch wenn kein Problem danach fragt:
+  - Was kommt wirklich zurück, wenn jemand ohne gültige Anmeldung aufruft, auch wenn er kein bestimmtes Format verlangt?
+  - Verrät eine Antwort durch ihren Inhalt oder ihre Dauer etwas, das der Akteur nicht wissen darf, z. B. ob es ein Konto gibt?
+  - Steht ein Passwort oder ein anderes Geheimnis irgendwo lesbar: in einer Antwort, in einem Protokoll, gespeichert oder im Code?
+
+  Was schon als Vorgabe in `AGENTS.md` steht oder zu diesem Use Case nicht passt, lässt er weg. Findet er ein Problem, das in Frage 2 fehlt, bekommt es dort die nächste freie Nummer.
 - **Nicht alles muss behandelt werden.** In Frage 3 fragst du zu jedem Problem, das kein „Schaden“ ist, ob es jetzt nötig ist. Ist es das nicht, steht es unter „Bewusst nicht behandelt“ statt unter „Einig“, mit einem von zwei Wörtern:
   - „später“: Es ist sinnvoll, aber das Ziel des Use Case wird auch ohne es erreicht. Auch ein Schritt des Ablaufs oder ein anderer Weg kann „später“ sein; seine Probleme sind es dann mit.
   - „gar nicht“: Es ist „selten“, und der Standard genügt.
@@ -190,7 +195,7 @@ Die Reihenfolge der Fragen trägt den Workshop. Lies vor jeder Frage, was für a
 
 Der Workshop endet, wenn jede Frage dran war und die Schlussrunde gelaufen ist.
 
-**Schlussrunde:** Jedes Teammitglied liest das ganze Whiteboard einmal, auch die Fragen, zu denen es nicht gefragt wurde, und nennt nur, was aus seiner Sicht falsch ist oder fehlt. Zustimmung schreibst du nicht auf. Jeder Einwand steht in einer Zeile unter „Schlussrunde“, mit dem, was daraus wird:
+**Schlussrunde:** Jedes Teammitglied liest das ganze Whiteboard einmal, auch die Fragen, zu denen es nicht gefragt wurde, und nennt nur, was aus seiner Sicht falsch ist oder fehlt, auch wo seine eigene Antwort falsch wiedergegeben ist. Das ist ein einziger Aufruf mit allen Rollen. Zustimmung schreibst du nicht auf. Jeder Einwand steht in einer Zeile unter „Schlussrunde“, mit dem, was daraus wird:
 
 - Sehen es die Rollen, die zu dieser Frage geantwortet haben, genauso, änderst du die Stelle.
 - Sehen sie es anders, ist es ein Widerspruch; es gilt „Wer entscheidet“ in `AGENTS.md`.
@@ -198,9 +203,9 @@ Der Workshop endet, wenn jede Frage dran war und die Schlussrunde gelaufen ist.
 
 Eine zweite Schlussrunde gibt es nicht.
 
-Bevor du die Teammitglieder beendest, fragst du jeden Vertreter der Benutzer: „Woran würdest du in deinem Alltag merken, dass es für dich passt?“ Er nennt ein bis drei Dinge, jedes in einem Satz, den die Person später über die API nachspielen kann. Sie stehen unter „Woran es die Benutzer merken“. Widerspricht ein Satz dem, was unter „Einig“ steht, ist das ein Widerspruch; auch hier gilt „Wer entscheidet“ in `AGENTS.md`. Eine weitere Runde gibt es dafür nicht.
+Im selben Aufruf fragst du jeden Vertreter der Benutzer als `zusatz`: „Woran würdest du in deinem Alltag merken, dass es für dich passt?“ Er nennt ein bis drei Dinge, jedes in einem Satz, den die Person später über die API nachspielen kann. Sie stehen unter „Woran es die Benutzer merken“. Widerspricht ein Satz dem, was unter „Einig“ steht, ist das ein Widerspruch; auch hier gilt „Wer entscheidet“ in `AGENTS.md`. Eine weitere Runde gibt es dafür nicht.
 
-Beende dann die Teammitglieder. Setze im Whiteboard „Workshop: beendet“. Unter jedem Widerspruch, jedem offenen Punkt, der Liste „Bewusst nicht behandelt“ und jeder wichtigen Zeile unter „Ohne Use Case“ steht ein leeres Feld „Wahl (Person)“.
+Setze dann im Whiteboard „Workshop: beendet“. Unter jedem Widerspruch, jedem offenen Punkt, der Liste „Bewusst nicht behandelt“ und jeder wichtigen Zeile unter „Ohne Use Case“ steht ein leeres Feld „Wahl (Person)“.
 
 Melde in wenigen Zeilen:
 
