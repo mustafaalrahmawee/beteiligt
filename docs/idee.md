@@ -113,18 +113,6 @@ Keine.
 
 ## 8. Offene Fragen
 
-Hier nicht erfragt, das klären eigene Interviews:
-
-- **Mit jeder Gruppe aus Abschnitt 4:** wie sie heute arbeitet, wie ihre Aufgaben ablaufen, auch wenn etwas schiefgeht, und was sie vom Produkt braucht.
-- **Mit einem Fachexperten:** die Regeln im Fach. Im Gespräch schon genannt, aber nicht geprüft:
-  - Das vereinfachte Baugenehmigungsverfahren steht in § 63 LBO. Im Gespräch als Quelle genannt: schleswig-holstein.de, Organisations_Verfahrenserlass.pdf, Seite 24.
-  - Das reguläre Baugenehmigungsverfahren steht in § 64 LBO. Im Gespräch als Quelle genannt: schleswig-holstein.de, Organisations_Verfahrenserlass.pdf, Seite 26.
-  - Die Anzeige ist gesetzlich vorgeschrieben. Im Gespräch als Quelle genannt: schleswig-holstein.de, Organisations_Verfahrenserlass.pdf, Seite 21.
-  - § 69 Abs. 1 LBO Schleswig-Holstein regelt die grundsätzlichen Voraussetzungen für die Beteiligung von Fachstellen.
-  - Die Bauaufsicht darf auf eine erneute Beteiligung einer Fachstelle verzichten, wenn alle folgenden Voraussetzungen erfüllt sind: Die Änderungen betreffen das Fachgebiet der jeweiligen Fachstelle nicht. Eine erneute Beteiligung ist gesetzlich nicht vorgeschrieben. Die Genehmigungsfähigkeit kann ohne eine erneute Stellungnahme beurteilt werden. Es müssen keine Auflagen aus der früheren Stellungnahme übernommen werden.
-  - Die Bauaufsicht muss ihre Entscheidung über den Verzicht für jede Fachstelle einzeln treffen und den Verzicht begründen und dokumentieren.
-  - Bestehen Zweifel, muss die Fachstelle erneut beteiligt werden.
-
 Wer im Einzelnen was darf, klären die Workshops.
 
 Offen geblieben:
