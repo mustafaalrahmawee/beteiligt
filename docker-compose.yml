@@ -1,0 +1,42 @@
+# Lokale Umgebung für Beteiligt: API (Laravel) und MySQL.
+# Start:  docker compose up -d     (vom Projektordner aus)
+# API:    http://localhost:8000/api
+# MySQL:  localhost:3306, Datenbank "beteiligt", Benutzer "beteiligt" / "secret"
+# Tests:  eigene Datenbank "beteiligt_test" (docker/mysql/testdatenbank.sql)
+# Die Zugangsdaten gelten nur lokal; beide Ports sind nur von diesem Rechner aus erreichbar.
+
+services:
+  api:
+    image: serversideup/php:8.4-cli
+    # Läuft mit der Benutzer-ID des Hosts, damit neue Dateien in api/ dem Host-Benutzer gehören.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /var/www/html
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    volumes:
+      - ./api:/var/www/html
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: beteiligt
+      MYSQL_USER: beteiligt
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_daten:/var/lib/mysql
+      - ./docker/mysql/testdatenbank.sql:/docker-entrypoint-initdb.d/testdatenbank.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql_daten:
