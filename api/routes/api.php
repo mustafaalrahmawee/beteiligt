@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+// Jeder Endpunkt hier verlangt eine gültige Anmeldung (bootstrap/app.php). Eine Ausnahme steht ausdrücklich an der Route.
+Route::post('/login', [AuthController::class, 'login'])->withoutMiddleware('auth:sanctum');
+Route::get('/user', [AuthController::class, 'user']);
+Route::post('/logout', [AuthController::class, 'logout']);

@@ -114,4 +114,48 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Anmelden
+    |--------------------------------------------------------------------------
+    |
+    | lifetime: Dauer einer Anmeldung in Minuten. Das Ende wird beim Anmelden
+    | gespeichert, eine Änderung hier gilt deshalb nur für neue Anmeldungen.
+    | "expiration" in config/sanctum.php bleibt leer, weil es auch laufende
+    | Anmeldungen ändern würde.
+    |
+    | max_attempts, decay_seconds: So viele Fehlversuche sind je E-Mail-Adresse
+    | und Netzadresse erlaubt, gezählt in Sekunden ab dem ersten Fehlversuch.
+    |
+    */
+
+    'login' => [
+        'lifetime' => (int) env('AUTH_LOGIN_LIFETIME', 600),
+        'max_attempts' => (int) env('AUTH_LOGIN_MAX_ATTEMPTS', 5),
+        'decay_seconds' => (int) env('AUTH_LOGIN_DECAY_SECONDS', 60),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Mindestdauer einer Ablehnung
+    |--------------------------------------------------------------------------
+    |
+    | In Mikrosekunden. Sie muss länger sein als ein Passwortvergleich, sonst
+    | verrät die Dauer, ob es zu einer E-Mail-Adresse ein Benutzerkonto gibt.
+    |
+    */
+
+    'timebox_duration' => (int) env('AUTH_TIMEBOX_DURATION', 500000),
+
+    /*
+    |--------------------------------------------------------------------------
+    | E-Mail-Adresse der Administration
+    |--------------------------------------------------------------------------
+    |
+    | An sie verweisen die Meldungen, wenn das Anmelden nicht gelingt.
+    |
+    */
+
+    'admin_email' => env('AUTH_ADMIN_EMAIL', 'administration@example.com'),
+
 ];

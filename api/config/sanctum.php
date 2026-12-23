@@ -37,7 +37,9 @@ return [
     |
     */
 
-    'guard' => ['web'],
+    // Leer: Als Anmeldung gilt nur der Zugangsschlüssel. Mit 'web' gälte auch ein „Angemeldet bleiben“-Cookie,
+    // und zwar vor dem Zugangsschlüssel; dieser ließe sich dann nicht abmelden.
+    'guard' => [],
 
     /*
     |--------------------------------------------------------------------------
@@ -51,6 +53,18 @@ return [
     */
 
     'expiration' => null,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Zuletzt benutzt
+    |--------------------------------------------------------------------------
+    |
+    | Wann eine Anmeldung zuletzt benutzt wurde, wird nicht gespeichert:
+    | Niemand braucht es, und es ist eine Angabe über Beschäftigte.
+    |
+    */
+
+    'last_used_at' => false,
 
     /*
     |--------------------------------------------------------------------------

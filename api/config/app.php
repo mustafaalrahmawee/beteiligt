@@ -78,7 +78,8 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    // Fest, nicht über .env: Alle Meldungen an den Benutzer sind auf Deutsch (Texte in lang/).
+    'locale' => 'de',
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 

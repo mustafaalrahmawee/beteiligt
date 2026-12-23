@@ -18,8 +18,10 @@ return new class extends Migration
             $table->string('token', 64)->unique();
             $table->text('abilities')->nullable();
             $table->timestamp('last_used_at')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
-            $table->timestamps();
+            // Beginn (created_at) und Ende (expires_at) sind Pflichtangaben jeder Anmeldung.
+            $table->timestamp('expires_at')->index();
+            $table->timestamp('created_at');
+            $table->timestamp('updated_at')->nullable();
         });
     }
 
