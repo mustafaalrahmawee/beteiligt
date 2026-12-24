@@ -28,6 +28,8 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'first_password_set_at' => 'datetime',
+            'last_invited_at' => 'datetime',
             'password' => 'hashed',
             'role' => Role::class,
         ];

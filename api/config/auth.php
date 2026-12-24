@@ -90,6 +90,11 @@ return [
     | generating more password reset tokens. This prevents the user from
     | quickly generating a very large amount of password reset tokens.
     |
+    | invitations: Einladungen, mit denen ein neuer Benutzer sein erstes Passwort
+    | setzt, mit eigener Dauer (in Minuten, 10080 = 7 Tage) und eigener Wartezeit
+    | (in Sekunden) bis zur nächsten Einladung. Eine geänderte Dauer gilt auch
+    | für Einladungen, die schon verschickt sind.
+    |
     */
 
     'passwords' => [
@@ -99,7 +104,25 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+
+        'invitations' => [
+            'provider' => 'users',
+            'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => (int) env('AUTH_INVITATION_EXPIRE', 10080),
+            'throttle' => (int) env('AUTH_INVITATION_THROTTLE', 60),
+        ],
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Mindestlänge eines Passworts
+    |--------------------------------------------------------------------------
+    |
+    | So viele Zeichen braucht ein Passwort, das ein Benutzer selbst setzt.
+    |
+    */
+
+    'password_min_length' => (int) env('AUTH_PASSWORD_MIN_LENGTH', 12),
 
     /*
     |--------------------------------------------------------------------------

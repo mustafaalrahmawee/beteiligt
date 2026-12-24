@@ -5,6 +5,7 @@ return [
 
     '400' => 'Der Aufruf ist fehlerhaft und wurde nicht ausgeführt.',
     '401' => 'Sie sind nicht angemeldet. Der Aufruf wurde nicht ausgeführt. Bitte melden Sie sich neu an.',
+    '403' => 'Diese Aufgabe dürfen Sie mit Ihrer Rolle nicht ausführen. Es wurde nichts geändert.',
     '404' => 'Unter dieser Adresse gibt es nichts. Bitte prüfen Sie den Pfad des Aufrufs.',
     '405' => 'Diese Methode ist unter dieser Adresse nicht erlaubt. Bitte prüfen Sie die Methode des Aufrufs, z. B. GET oder POST.',
     '413' => 'Der Aufruf enthält zu viele Daten und wurde nicht ausgeführt.',

@@ -1,9 +1,10 @@
-# Lokale Umgebung für Beteiligt: API (Laravel) und MySQL.
+# Lokale Umgebung für Beteiligt: API (Laravel), MySQL und Mailpit.
 # Start:  docker compose up -d     (vom Projektordner aus)
 # API:    http://localhost:8000/api
 # MySQL:  localhost:3306, Datenbank "beteiligt", Benutzer "beteiligt" / "secret"
+# E-Mail: http://localhost:8025 (Mailpit fängt jede E-Mail ab, keine verlässt diesen Rechner)
 # Tests:  eigene Datenbank "beteiligt_test" (docker/mysql/testdatenbank.sql)
-# Die Zugangsdaten gelten nur lokal; beide Ports sind nur von diesem Rechner aus erreichbar.
+# Die Zugangsdaten gelten nur lokal; alle Ports sind nur von diesem Rechner aus erreichbar.
 
 services:
   api:
@@ -19,6 +20,8 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+      mailpit:
+        condition: service_started
 
   mysql:
     image: mysql:8.4
@@ -37,6 +40,12 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    # E-Mails nimmt Mailpit auf Port 1025 an; den erreicht nur der Dienst api.
+    ports:
+      - "127.0.0.1:8025:8025"
 
 volumes:
   mysql_daten:
