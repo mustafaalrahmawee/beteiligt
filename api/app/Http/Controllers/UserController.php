@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Role;
+use App\Http\Requests\InviteUserRequest;
 use App\Http\Requests\SetPasswordRequest;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Resources\InvitationResource;
@@ -39,25 +40,7 @@ class UserController extends Controller
             throw ValidationException::withMessages(['email' => __('invitation.email_taken')]);
         }
 
-        $token = Password::broker('invitations')->createToken($user);
-
-        $expiresAt = $user->last_invited_at->addMinutes(config('auth.passwords.invitations.expire'));
-
-        $user->notify(new InvitationNotification($token, $expiresAt));
-
-        $message = __('invitation.created', [
-            'name' => $user->name,
-            'role' => $user->role->value,
-            'email' => $user->email,
-            'end' => $expiresAt->copy()->timezone('Europe/Berlin')->isoFormat('DD.MM.YYYY [um] HH:mm [Uhr]'),
-            'min' => config('auth.password_min_length'),
-        ]);
-
-        if ($user->role === Role::Fachstelle) {
-            $message .= ' '.__('invitation.office_missing');
-        }
-
-        return (new InvitationResource($user))->additional(['message' => $message]);
+        return $this->sendInvitation($user, 'invitation.created');
     }
 
     /**
@@ -84,5 +67,58 @@ class UserController extends Controller
         return response()->json(['message' => __('invitation.password_set', [
             'email' => $request->validated('email'),
         ])]);
+    }
+
+    /**
+     * Stellt für ein Benutzerkonto ohne eigenes Passwort eine neue Einladung aus. Eine frühere gilt danach nicht mehr.
+     */
+    public function invite(InviteUserRequest $request): InvitationResource|JsonResponse
+    {
+        $user = User::where('email', $request->validated('email'))->firstOrFail();
+
+        // Wer eine Einladung für ein Konto mit eigenem Passwort in der Hand hätte, könnte es übernehmen.
+        if ($user->first_password_set_at) {
+            throw ValidationException::withMessages(['email' => __('invitation.password_exists')]);
+        }
+
+        if (Password::broker('invitations')->getRepository()->recentlyCreatedToken($user)) {
+            return response()->json(['message' => __('invitation.too_soon', [
+                'seconds' => config('auth.passwords.invitations.throttle'),
+            ])], 429);
+        }
+
+        $user->forceFill([
+            'last_invited_at' => now(),
+            'last_invited_by' => $request->user()->id,
+        ])->save();
+
+        return $this->sendInvitation($user, 'invitation.renewed');
+    }
+
+    /**
+     * Erzeugt die Einladung, verschickt sie an den neuen Benutzer und bestätigt es der Administration.
+     */
+    private function sendInvitation(User $user, string $textKey): InvitationResource
+    {
+        // createToken() löscht dabei eine frühere Einladung.
+        $token = Password::broker('invitations')->createToken($user);
+
+        $expiresAt = $user->last_invited_at->addMinutes(config('auth.passwords.invitations.expire'));
+
+        $user->notify(new InvitationNotification($token, $expiresAt));
+
+        $message = __($textKey, [
+            'name' => $user->name,
+            'role' => $user->role->value,
+            'email' => $user->email,
+            'end' => $expiresAt->copy()->timezone('Europe/Berlin')->isoFormat('DD.MM.YYYY [um] HH:mm [Uhr]'),
+            'min' => config('auth.password_min_length'),
+        ]);
+
+        if ($user->role === Role::Fachstelle) {
+            $message .= ' '.__('invitation.office_missing');
+        }
+
+        return (new InvitationResource($user))->additional(['message' => $message]);
     }
 }

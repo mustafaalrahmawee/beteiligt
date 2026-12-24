@@ -14,3 +14,4 @@ Route::post('/password', [UserController::class, 'setPassword'])->withoutMiddlew
 
 // Nur für die Administration. Die Rolle wird vor den Angaben geprüft.
 Route::post('/users', [UserController::class, 'store'])->can('administrate');
+Route::post('/invitations', [UserController::class, 'invite'])->can('administrate');
